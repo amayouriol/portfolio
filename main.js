@@ -351,7 +351,7 @@ function wireTour() {
   const root = $('#tour'); if (!root) return;
   const stage = $('#story'), pin = $('.tour-pin', root), scr = $$('.scr', root), dots = $$('.tour-dots button', root), n = CHAPTERS.length;
   let shown = 0, goal = 0, raf = 0;
-  const size = () => { const h = Math.min(470, pin.clientHeight - 112) + 'px'; scr.forEach((el) => { el.style.height = h; }); };
+  const size = () => { const h = Math.min(370, pin.clientHeight - 112) + 'px'; scr.forEach((el) => { el.style.height = h; }); };
   const place = () => {
     const w = scr[0].offsetWidth, R = w * 1.25;
     scr.forEach((el, i) => {
