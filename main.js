@@ -468,38 +468,25 @@ ${tabbed(secs.map((s) => s[0]), secs.map((s) => `<p>${esc(s[1])}</p>`), 'Case st
   });
 }
 
+/* Experience: one ordered page. Work, skills, volunteering and education each get their own labelled section. */
 function experienceHTML() {
   const bullets = (items) => `<ul class="pts">${items.map((t) => `<li>${t}</li>`).join('')}</ul>`;
-  const short = ['Deputy Manager', 'Assistant Manager', 'Deputy Assistant', 'Analyst'];
   const firms = [['bcp', 'BCP', '2020–2026'], ['bbva', 'BBVA', '2020'], ['ey', 'EY', '2018–2020']];
-  const side = (mark, name, when) => `<div class="zs-media zs-side badge">${mark}<b>${name}</b><span>${when}</span></div>`;
-  const top = (kicker) => `<div class="zs-top"><span class="zs-n">${kicker}</span><!--back--></div>`;
-  const screens = firms.map(([logo, name, when]) => {
-    const roles = JOBS.filter((j) => j.logo === logo);
-    const body = roles.length > 1
-      ? tabbed(roles.map((r, i) => short[i]), roles.map((r) => `<span class="when">${r.org}</span><h3>${r.role}</h3>${bullets(r.items)}`), name + ' roles')
-      : `<span class="when">${roles[0].org}</span><h3>${roles[0].role}</h3>${bullets(roles[0].items)}`;
-    return `${side(logoBadge(logo, 86), name, when)}<div class="zs-text">${top('WORK · ' + name)}${body}</div>`;
-  });
+  const work = firms.map(([logo, name, when]) => `<div class="xp-card xp-firm">
+<div class="xp-co">${logoBadge(logo, 52)}<b>${name}</b><span class="when">${when}</span></div>
+<div class="xp-roles">${JOBS.filter((j) => j.logo === logo).map((r) => `<div class="xp-role"><h4>${r.role}</h4><span class="when">${r.org}</span>${bullets(r.items)}</div>`).join('')}</div></div>`).join('');
   const caps = CAPS.map((c, i) => `<li class="chip" style="--i:${i}">${c}</li>`).join('');
-  screens.push(`<div class="zs-wide">${top('MVP-8 // TOP SKILLS')}<div id="skills" class="hp-unit"><div class="hp-field"><div class="hp-cone" aria-hidden="true"></div><div class="hp-globe" aria-hidden="true"><i></i><i></i><i></i><i></i></div><ul class="chips">${caps}</ul></div><div class="hp-base" aria-hidden="true"><i></i></div></div></div>`);
-  const v = VOLUNTEER[0];
-  const wif = `<img class="wif" src="${v.logo}" alt="${esc(v.org)}" width="150">`;
-  screens.push(`${side(wif, v.org, v.when)}<div class="zs-text">${top('VOLUNTEERING')}<h3>${v.role}</h3><p>${v.text}</p></div>`);
-  screens.push(`<div class="zs-wide">${top('EDUCATION')}<div class="schools">${EDU.map((e) => `<div>${logoBadge(e.logo, 52, false)}<h3>${e.school}</h3><p>${e.a}</p><span class="when">${e.b}</span></div>`).join('')}</div></div>`);
-  const tile = (mark, name, note) => `<span class="tile">${mark}<i class="hc tl"></i><i class="hc tr"></i><i class="hc bl"></i><i class="hc br"></i></span><span>${name} →</span><em>${note}</em>`;
-  const orbit = '<svg class="orb" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="9"/><ellipse cx="32" cy="32" rx="28" ry="11"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(120 32 32)"/></svg>';
-  const tiles = [
-    tile(logoBadge('bcp', 60), 'BCP', '2020–2026'), tile(logoBadge('bbva', 60), 'BBVA', '2020'), tile(logoBadge('ey', 60), 'EY', '2018–2020'),
-    tile(orbit, 'Skills', 'Top strengths'), tile(`<img class="wif" src="${v.logo}" alt="" width="96">`, 'Volunteering', v.when), tile(logoBadge('haas', 60, false), 'Education', 'Haas · ESAN · EM')
-  ];
-  return zoomSection({
-    id: 'experience', label: 'Experience', cls: 'ice', names: ['BCP', 'BBVA', 'EY', 'Skills', 'Volunteering', 'Education'], tiles, screens, back: 'Overview', arriving: 'THE ARCHIVE',
-    planet: 'repeating-linear-gradient(174deg,rgba(100,135,160,.2) 0 12px,transparent 12px 50px),radial-gradient(ellipse 80% 30vh at 50% 0,#dfeaef 0,#c2d5df 30%,#bcd0da 55%,#d6e3ea 80%,#DFEAF0 100%)',
-    halo: '0 -2px 12px rgba(195,228,242,.6),0 -18px 60px rgba(150,200,225,.22)', fade: '#DFEAF0',
-    title: 'Product results, earned inside a bank.',
-    sub: 'Andrea doesn’t just analyze problems. She finds the real one, ships the fix with engineers, proves it worked, and gets people to use it. Six years of that across BCP, BBVA and EY, with the numbers to back it.'
-  });
+  const skills = `<div id="skills" class="hp-unit"><div class="hp-field"><div class="hp-cone" aria-hidden="true"></div><div class="hp-globe" aria-hidden="true"><i></i><i></i><i></i><i></i></div><ul class="chips">${caps}</ul></div><div class="hp-base" aria-hidden="true"><i></i></div></div>`;
+  const vol = VOLUNTEER.map((v) => `<div class="xp-card xp-vol"><img class="wif" src="${v.logo}" alt="${esc(v.org)}" width="130" loading="lazy"><div><h4>${v.role}</h4><span class="when">${v.org} · ${v.when}</span><p>${v.text}</p></div></div>`).join('');
+  const edu = `<div class="xp-schools">${EDU.map((e) => `<div class="xp-card">${logoBadge(e.logo, 48, false)}<h4>${e.school}</h4><p>${e.a}</p><span class="when">${e.b}</span></div>`).join('')}</div>`;
+  const parts = [['work', 'Work', work], ['skills', 'Skills', skills], ['volunteering', 'Volunteering', vol], ['education', 'Education', edu]];
+  return `<section id="experience" class="xp ice" aria-label="Experience">
+${planetHeader('repeating-linear-gradient(174deg,rgba(100,135,160,.2) 0 12px,transparent 12px 50px),radial-gradient(ellipse 80% 30vh at 50% 0,#dfeaef 0,#c2d5df 30%,#bcd0da 55%,#d6e3ea 80%,#DFEAF0 100%)', '0 -2px 12px rgba(195,228,242,.6),0 -18px 60px rgba(150,200,225,.22)', '#DFEAF0', 'THE ARCHIVE')}
+<div class="pf-head"><h2 class="pg-h">Product results, earned inside a bank.</h2>
+<p class="pg-p">Andrea doesn’t just analyze problems. She finds the real one, ships the fix with engineers, proves it worked, and gets people to use it. Six years of that across BCP, BBVA and EY, with the numbers to back it.</p>
+<nav class="xp-nav" aria-label="Experience sections">${parts.map(([k, t]) => `<button type="button" data-jump="xp-${k}">${t}</button>`).join('')}</nav></div>
+<div class="xp-body">${parts.map(([k, t, body]) => `<section class="xp-part" id="xp-${k}" aria-labelledby="xp-${k}-h"><h3 class="xp-h" id="xp-${k}-h">${t}</h3>${body}</section>`).join('')}</div>
+</section>`;
 }
 
 /* One-screen sections: one wheel, trackpad, swipe or arrow-key gesture moves one step.
@@ -915,7 +902,7 @@ function enterSection(id) {
   S.view = id;
   setSky(id);
   if (id === 'story') setTimeout(wireTour, 0);
-  if (id === 'portfolio' || id === 'projects' || id === 'experience') setTimeout(() => wireZoom(id), 0);
+  if (id === 'portfolio' || id === 'projects') setTimeout(() => wireZoom(id), 0);
   clearTimeout(autoTimer); clearTimeout(holoTimer);
   main.innerHTML = SECTION[id]();
   dock.hidden = false; dockSpacer.hidden = false;
@@ -923,6 +910,12 @@ function enterSection(id) {
   paintDock();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
+
+/* jump to a part of the page */
+main.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-jump]'); if (!b) return;
+  document.getElementById(b.dataset.jump).scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+});
 
 /* tabs inside a screen */
 main.addEventListener('click', (e) => {
