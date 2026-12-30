@@ -7,6 +7,7 @@ const CONFIG = {
   linkedin: 'https://www.linkedin.com/in/amayouriol',
   github: 'https://github.com/amayouriol',
   substack: 'https://substack.com/@amayo286',
+  x: 'https://x.com/amayo286',
   photo: 'assets/andrea.jpg' // TODO: drop Andrea's photo here (3:4 works best)
 };
 
@@ -133,9 +134,9 @@ const VOLUNTEER = [
   }
 ];
 const EDU = [
-  { logo: 'haas', school: 'UC Berkeley — Haas School of Business', a: 'MBA Candidate', b: 'Class of 2028' },
-  { logo: 'esan', school: 'Universidad ESAN', a: 'Economics and International Business', b: 'Undergraduate degree' },
-  { logo: 'emstrasbourg', school: 'EM Strasbourg Business School', a: 'European Management', b: 'International academic exchange' }
+  { logo: 'haas', school: 'UC Berkeley — Haas School of Business', a: 'MBA Candidate', b: 'Expected May 2028' },
+  { logo: 'esan', school: 'Universidad ESAN', a: 'Bachelor’s in Economics and International Business', b: 'June 2019' },
+  { logo: 'emstrasbourg', school: 'EM Strasbourg Business School', a: 'European Management · international exchange', b: 'December 2017' }
 ];
 const SLOTS = [
   { thumb: 'crm', n: 'PROJECT 01', t: 'Women in Finance: one portal for the whole mentorship cycle', d: [
@@ -160,6 +161,7 @@ const droidIcon = `<img class="mvp" alt="" aria-hidden="true" src="data:image/sv
 
 /* ================= visuals: icons, logo badges, project thumbnails ================= */
 const ICONS = {
+  x: '<path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>',
   email: '<path d="M3 6.5h18v11H3z M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>',
   linkedin: '<path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>',
   github: '<path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.202-.01-.862-.016-1.69-3.338.726-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>',
@@ -479,19 +481,21 @@ function experienceHTML() {
   const bullets = (items) => `<ul class="pts">${items.map((t) => `<li>${t}</li>`).join('')}</ul>`;
   const item = (badge, body) => `<div class="tl-item"><span class="tl-node">${badge}</span><div class="xp-card">${body}</div></div>`;
   const part = (k, t, rows) => `<section class="tl-part" id="xp-${k}" aria-labelledby="xp-${k}-h"><h3 class="xp-h" id="xp-${k}-h">${t}</h3>${rows}</section>`;
+  const beside = (badge, body) => `<div class="side-item"><span class="dot">${badge}</span><div class="xp-card">${body}</div></div>`;
   const work = JOBS.map((j) => item(logoBadge(j.logo, 44), `<span class="when">${j.org}</span><h4>${j.role}</h4>${bullets(j.items)}`)).join('');
-  const vol = VOLUNTEER.map((v) => item('<span class="logo tl-wif">WIF</span>', `<span class="when">${v.org} · ${v.when}</span><h4>${v.role}</h4><div class="xp-vol"><img class="wif" src="${v.logo}" alt="${esc(v.org)}" width="120" loading="lazy"><p>${v.text}</p></div>`)).join('');
-  const edu = EDU.map((e) => item(logoBadge(e.logo, 44, false), `<span class="when">${e.b}</span><h4>${e.school}</h4><p>${e.a}</p>`)).join('');
+  const vol = VOLUNTEER.map((v) => beside(`<img class="dot-img" src="${v.logo}" alt="${esc(v.org)}" loading="lazy">`, `<span class="when">${v.org} · ${v.when}</span><h4>${v.role}</h4><p>${v.text}</p>`)).join('');
+  const edu = EDU.map((e) => beside(logoBadge(e.logo, 56, false), `<span class="when">${e.b}</span><h4>${e.school}</h4><p>${e.a}</p>`)).join('');
   const caps = CAPS.map((c, i) => `<li class="chip" style="--i:${i}">${c}</li>`).join('');
   return `<section id="experience" class="xp ice" aria-label="Experience">
 ${planetHeader('repeating-linear-gradient(174deg,rgba(100,135,160,.2) 0 12px,transparent 12px 50px),radial-gradient(ellipse 80% 30vh at 50% 0,#dfeaef 0,#c2d5df 30%,#bcd0da 55%,#d6e3ea 80%,#DFEAF0 100%)', '0 -2px 12px rgba(195,228,242,.6),0 -18px 60px rgba(150,200,225,.22)', '#DFEAF0', 'THE ARCHIVE')}
 <div class="pf-head"><h2 class="pg-h">Product results, earned inside a bank.</h2>
 <p class="pg-p">Andrea doesn’t just analyze problems. She finds the real one, ships the fix with engineers, proves it worked, and gets people to use it. Six years of that across BCP, BBVA and EY, with the numbers to back it.</p>
-<nav class="xp-nav" aria-label="Experience sections">${[['work', 'Work'], ['volunteering', 'Volunteering'], ['education', 'Education'], ['skills', 'Skills']].map(([k, t]) => `<button type="button" data-jump="xp-${k}">${t}</button>`).join('')}</nav></div>
+<nav class="xp-nav" aria-label="Experience sections">${[['work', 'Work'], ['skills', 'Skills'], ['volunteering', 'Volunteering'], ['education', 'Education']].map(([k, t]) => `<button type="button" data-jump="xp-${k}">${t}</button>`).join('')}</nav></div>
 <div class="xp-body">
-<div class="tl"><i class="tl-line" aria-hidden="true"><i class="tl-fill"></i></i>${part('work', 'Work', work)}${part('volunteering', 'Volunteering', vol)}${part('education', 'Education', edu)}</div>
-<aside class="xp-side" id="xp-skills" aria-labelledby="xp-skills-h"><h3 class="xp-h" id="xp-skills-h">Skills</h3>
-<div id="skills" class="hp-unit"><div class="hp-field"><div class="hp-cone" aria-hidden="true"></div><div class="hp-globe" aria-hidden="true"><i></i><i></i><i></i><i></i></div><ul class="chips">${caps}</ul></div><div class="hp-base" aria-hidden="true"><i></i></div></div></aside>
+<div class="tl"><i class="tl-line" aria-hidden="true"><i class="tl-fill"></i></i>${part('work', 'Work', work)}</div>
+<div class="xp-side"><section id="xp-skills" aria-labelledby="xp-skills-h"><h3 class="xp-h" id="xp-skills-h">Skills</h3>
+<div id="skills" class="hp-unit"><div class="hp-field"><div class="hp-cone" aria-hidden="true"></div><div class="hp-globe" aria-hidden="true"><i></i><i></i><i></i><i></i></div><ul class="chips">${caps}</ul></div><div class="hp-base" aria-hidden="true"><i></i></div></div></section>
+${part('volunteering', 'Volunteering', vol)}${part('education', 'Education', edu)}</div>
 </div>
 </section>`;
 }
@@ -638,7 +642,8 @@ function contactHTML() {
     { label: 'EMAIL', ic: 'email', value: CONFIG.email, href: CONFIG.email && 'mailto:' + CONFIG.email },
     { label: 'LINKEDIN', ic: 'linkedin', value: 'LinkedIn', href: CONFIG.linkedin },
     { label: 'GITHUB', ic: 'github', value: 'GitHub', href: CONFIG.github },
-    { label: 'SUBSTACK', ic: 'substack', value: 'Substack', href: CONFIG.substack }
+    { label: 'SUBSTACK', ic: 'substack', value: 'Substack', href: CONFIG.substack },
+    { label: 'X (TWITTER)', ic: 'x', value: '@amayo286', href: CONFIG.x }
   ].filter((l) => l.href).map((l) => `<a class="clink" href="${esc(l.href)}"${l.label === 'EMAIL' ? '' : ' target="_blank" rel="noopener"'}><span style="display:inline-flex;align-items:center;gap:12px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.16em;color:#E39B36">${icon(l.ic, 20)}${l.label}</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(20px,3.4vw,32px);letter-spacing:-.025em">${esc(l.value)} ↗</span></a>`).join('');
   return `<section id="contact" aria-label="Contact" style="position:relative;overflow:hidden;display:flex;align-items:center;min-height:calc(100dvh - 46px);box-sizing:border-box;padding:72px 24px">
 <div aria-hidden="true" style="position:absolute;left:50%;top:50%;width:min(90vw,820px);aspect-ratio:1/1;margin:calc(min(90vw,820px) / -2) 0 0 calc(min(90vw,820px) / -2);border-radius:50%;border:1px solid rgba(231,232,228,.1);animation:spin 70s linear infinite"><i style="position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#E39B36;box-shadow:0 0 14px #E39B36"></i></div>
