@@ -468,3 +468,11 @@ p.pg-p,.story1-text p.pg-p{font-size:12.5px;line-height:1.45}
 .zs-text dd,.zs-text p{font-size:12.5px;line-height:1.4}
 .zs-media .holo{min-height:180px}
 }
+
+/* Portfolio title sits inside the planet, at the same height as on the other pages */
+.pf-head{padding-top:var(--pgt)}
+.pf1 .ph-wrap .planet{top:6%}
+.pf1 .pf-head h2.pg-h{margin-bottom:8px}
+.pf1 .zoom{margin-top:clamp(14px,2.4vh,28px)}
+@media (max-height:700px) and (min-width:861px){.pf-head{padding-top:clamp(170px,30vh,var(--pgt))}}
+@media (max-width:860px){.pf-head{padding-top:var(--pgt)}.pf1 .ph-wrap{height:560px}.pf1 .ph-wrap .planet{top:8%}}
