@@ -44,21 +44,6 @@ const PLX = { D: 4, A: 8, B: 16, C: 28, E: 44 };
 const starsPlx = (...k) => k.map((x) => `<div class="plx" data-depth="${PLX[x]}" style="position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.7,.2,1)"><div style="${SF[x]}"></div></div>`).join('');
 const stars = (...k) => k.map((x) => `<div style="${SF[x]}"></div>`).join('');
 
-function bits(seed) {
-  const r = rnd(seed), T = ['dial', 'btn', 'vent', 'switch', 'screen', 'dial', 'btn', 'btn', 'vent', 'screen', 'switch', 'dial', 'btn', 'vent', 'dial'];
-  const C = ['#E39B36', '#65B9D0', '#C7594F', '#7FAF7B', '#E8C943'];
-  return T.map((k) => {
-    const c = C[Math.floor(r() * C.length)];
-    const box = { height: 54, display: 'grid', placeItems: 'center', background: '#171a19', border: '1px solid #2f3533', borderRadius: 3, boxShadow: 'inset 0 0 8px #000,0 1px 0 rgba(255,255,255,.05)', overflow: 'hidden' };
-    let inner = {};
-    if (k === 'dial') inner = { display: 'block', width: 42, height: 42, borderRadius: '50%', background: 'radial-gradient(circle,#0b0d0d 0 9px,#2a2f2d 10px 12px,transparent 13px),conic-gradient(from -135deg,' + c + ' 0 ' + Math.floor(20 + r() * 50) + '%,#2a2f2d 0 75%,transparent 0)', boxShadow: '0 0 0 2px #050606' };
-    if (k === 'btn') inner = { display: 'block', width: 26, height: 26, borderRadius: 4, background: c, boxShadow: '0 0 10px ' + c + ',inset 0 -4px 0 rgba(0,0,0,.35)', opacity: 0.9 };
-    if (k === 'vent') inner = { display: 'block', width: '100%', height: '100%', background: 'repeating-linear-gradient(0deg,#050606 0 3px,#2f3533 3px 6px)' };
-    if (k === 'switch') inner = { display: 'block', width: 30, height: 12, background: '#050606', border: '1px solid #4a504d', borderRadius: 2, boxShadow: 'inset ' + (r() > 0.5 ? '12px' : '-12px') + ' 0 0 -4px #aab0ab' };
-    if (k === 'screen') inner = { display: 'block', width: '84%', height: '70%', background: 'repeating-linear-gradient(0deg,rgba(127,175,123,.7) 0 2px,transparent 2px 6px),#031013', border: '2px solid #050606', boxShadow: '0 0 0 1px #3a403e' };
-    return { box: st(box), inner: st(inner) };
-  });
-}
 
 /* ================= content ================= */
 const DEST = [
@@ -657,16 +642,9 @@ function contactHTML() {
 
 /* ================= home ================= */
 function homeHTML() {
-  const L = bits(5), R = bits(9);
-  const left = L.map((b, i) => `<div style="${b.box}">${i === 1 ? '<button type="button" id="replay" class="replay" aria-label="Replay intro animation" title="Replay intro">↻</button>' : `<i style="${b.inner}"></i>`}</div>`).join('');
-  const right = R.map((b) => `<div style="${b.box}"><i style="${b.inner}"></i></div>`).join('');
   const keys = DEST.map((d, i) => `<button type="button" class="key" data-i="${i}" style="--k:${i}" aria-label="${esc(d.t + ' — ' + d.s)}">
-<span style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span style="font-family:'DM Mono',monospace;font-size:13px;color:#E39B36;letter-spacing:.1em">${d.n}</span><span class="led"></span></span>
-<span class="kscope" aria-hidden="true">${navIcon(d.id)}</span>
-<span style="display:block;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px;letter-spacing:-.02em;margin-bottom:6px">${d.t}</span>
-<span style="display:block;font-size:12px;line-height:1.35;color:#aeb2ad">${d.s}</span></button>`).join('');
-  const ring = [0, 0.8, 1.6].map((d) => `<i style="position:absolute;inset:0;border-radius:50%;border:2px solid #65B9D0;animation:ping 2.4s ease-out ${d}s infinite"></i>`).join('');
-  return `<div id="homeWrap" style="position:relative;height:100vh;overflow:hidden">
+<span class="key-n">${d.n}</span><span class="key-dial" aria-hidden="true">${navIcon(d.id)}</span><span class="key-t">${d.t}</span><span class="key-s">${d.s}</span></button>`).join('');
+  return `<div id="homeWrap" style="position:relative;height:100vh;height:100dvh;overflow:hidden">
 ${shipsHTML()}
 <div id="beam" aria-hidden="true"></div>
 <section id="home" aria-label="Home" style="position:relative;overflow:hidden;background:transparent;touch-action:none">
@@ -683,20 +661,13 @@ ${shipsHTML()}
 <button type="button" id="skipIntro" class="skipintro" aria-label="Skip intro">Skip intro <span aria-hidden="true">›››</span></button>
 <div id="hero"></div>
 </section>
-<section id="deck" aria-label="Navigation deck" style="position:relative;background:linear-gradient(transparent 0,transparent 74%,#0b0d0d 75%);overflow:hidden">
-<div id="scene" style="position:absolute;left:50%;top:0;width:1200px;height:400px;transform-origin:50% 0">
-<div aria-hidden="true" style="position:absolute;left:-100px;top:90px;width:1400px;height:600px;border-radius:700px 700px 0 0 / 210px 210px 0 0;border-top:3px solid #8a918d;background:repeating-linear-gradient(90deg,transparent 0 179px,rgba(0,0,0,.45) 179px 180px),linear-gradient(#3a403e,#1d2221 14%,#101312 50%,#0b0d0d);box-shadow:0 -10px 30px rgba(0,0,0,.7),inset 0 12px 20px rgba(255,255,255,.04)"></div>
-<div style="position:absolute;left:6px;top:212px;width:140px;height:190px;overflow:hidden;z-index:3;transform-origin:left center;transform:perspective(700px) rotateY(24deg);background:linear-gradient(#262b29,#0e1110);border:1px solid #4a504d;border-radius:90px 6px 6px 22px;box-shadow:inset 0 0 24px #000,0 10px 24px rgba(0,0,0,.6);padding:16px 10px 10px 16px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;flex-direction:column;align-items:center;gap:6px;background:#031013;border:2px solid #050606;border-radius:6px;box-shadow:0 0 0 1px #3a403e,inset 0 0 14px #000;padding:8px 6px"><div aria-hidden="true" style="position:relative;width:58px;height:58px;display:grid;place-items:center">${ring}<i style="position:relative;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a0,#E8C943 50%,#8a6a10);box-shadow:0 0 12px rgba(232,201,67,.8)"></i></div><div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.08em;color:#65B9D0"><span style="color:#E8C943">● CALL</span><br>TRANSMISSION</div></div><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px">${left}</div></div>
-<div aria-hidden="true" style="position:absolute;right:6px;top:212px;width:140px;height:190px;overflow:hidden;z-index:3;transform-origin:right center;transform:perspective(700px) rotateY(-24deg);background:linear-gradient(#262b29,#0e1110);border:1px solid #4a504d;border-radius:6px 90px 22px 6px;box-shadow:inset 0 0 24px #000,0 10px 24px rgba(0,0,0,.6);padding:16px 16px 10px 10px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;flex-direction:column;justify-content:center;gap:4px;background:#031013;border:2px solid #050606;border-radius:6px;box-shadow:0 0 0 1px #3a403e,inset 0 0 14px #000;padding:8px 8px;min-height:92px;font-family:'DM Mono',monospace"><div style="font-size:10px;letter-spacing:.14em;color:#666B68">DEST. CODE</div><div id="routeCode" style="font-size:24px;letter-spacing:.06em;color:#E8C943">RT-––</div><div id="routeStatus" style="font-size:11px;letter-spacing:.06em;color:#666B68">AWAITING INPUT</div></div><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px">${right}</div></div>
-<div role="group" aria-label="Navigation deck controls" style="position:absolute;left:150px;top:112px;width:900px;height:288px;background:#7a817d;border-radius:450px 450px 0 0 / 70px 70px 0 0;z-index:4;box-shadow:0 -8px 24px rgba(0,0,0,.6)">
-<div style="position:absolute;inset:3px 3px 0 3px;border-radius:447px 447px 0 0 / 67px 67px 0 0;background:linear-gradient(#2a2f2d,#151918 30%,#0b0d0d);padding:38px 44px 0;display:flex;flex-direction:column;gap:12px">
-<div style="display:flex;align-items:center;gap:14px;min-height:34px">
-<div aria-hidden="true" style="display:flex;gap:8px;align-items:center"><span style="width:8px;height:8px;border-radius:50%;background:#65B9D0;box-shadow:0 0 8px #65B9D0"></span><span style="width:8px;height:8px;border-radius:50%;background:#7FAF7B;box-shadow:0 0 8px #7FAF7B"></span><span id="ledAmber" style="width:8px;height:8px;border-radius:50%;background:#2a2f2d"></span><span id="ledRed" style="width:8px;height:8px;border-radius:50%;background:#2a2f2d"></span></div>
-<div aria-live="polite" role="status" style="flex:1;background:#050607;border:1px solid #3a403e;border-radius:3px;padding:6px 10px;font-family:'DM Mono',monospace;font-size:13px;line-height:1.4;color:#E7E8E4">${droidIcon}<span style="color:#65B9D0;letter-spacing:.1em;margin-right:8px">MVP-8</span><span id="droidText" aria-hidden="true"></span><span id="droidCaret" class="caret" aria-hidden="true">▌</span><span id="droidSr" class="sr">Where to, pilot? I recommend the projects.</span></div>
-</div>
-<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px">${keys}</div>
-<div aria-hidden="true" style="height:7px;background:repeating-linear-gradient(90deg,#050606 0 4px,#252a28 4px 7px)"></div>
-</div></div>
+<section id="deck" aria-label="Navigation deck">
+<i id="emitter" aria-hidden="true"></i>
+<div class="con" role="group" aria-label="Navigation deck controls">
+<div class="con-screen" aria-live="polite" role="status">${droidIcon}<span class="con-who">MVP-8</span><span class="con-say"><span id="droidText" aria-hidden="true"></span><span id="droidCaret" class="caret" aria-hidden="true">▌</span></span><span id="droidSr" class="sr">Where to, pilot? I recommend the projects.</span></div>
+<div class="con-keys">${keys}</div>
+<div class="con-status"><button type="button" id="replay" class="replay" aria-label="Replay intro animation">↻ Replay intro</button>
+<div class="con-route" aria-hidden="true"><i id="ledAmber"></i><span id="routeCode">RT-––</span><span id="routeStatus">AWAITING INPUT</span><i id="ledRed"></i></div></div>
 </div>
 </section>
 </div>`;
@@ -726,24 +697,27 @@ ${corners}
 }
 
 /* geometry that depends on viewport (ported from heroStyle/beamStyle/deckK) */
-const deckK = () => Math.max(0.42, Math.min(innerWidth / 1200, innerHeight * 0.52 / 400, 1.3));
 function layoutHome() {
   const home = $('#home'); if (!home) return;
-  const W = innerWidth, H = innerHeight, k = Math.min(1, (H * 0.48 - 16) / 420), kd = deckK();
-  home.style.height = '48%';
-  const hero = $('#hero');
+  const W = innerWidth, H = innerHeight, deck = $('#deck');
+  const hh = Math.max(220, H - deck.offsetHeight);
+  home.style.height = hh + 'px';
+  const hero = $('#hero'), card = hero.firstElementChild;
+  let k = 1;
+  // shrink the card only as far as needed to sit fully above the console
+  for (let i = 0; card && i < 3; i++) {
+    hero.style.width = 100 / k + '%';
+    k = Math.max(0.4, Math.min(1, (hh - 24) / card.offsetHeight));
+  }
   hero.style.cssText = st({
     position: 'absolute', top: 0, left: '50%', marginLeft: -(50 / k) + '%', width: (100 / k) + '%', height: (100 / k) + '%', zIndex: 3, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '12px 48px', padding: '16px 24px 8px', overflow: 'hidden', transformOrigin: '50% 0',
     transform: 'scale(' + (S.descended ? k : k * 0.55) + ')', opacity: S.descended ? 1 : 0, pointerEvents: S.descended ? 'auto' : 'none', transition: 'opacity 1.8s ease,transform 2.4s cubic-bezier(.16,.8,.3,1)'
   });
-  const deck = $('#deck'); deck.style.height = 400 * kd + 'px';
-  $('#scene').style.transform = 'translateX(-50%) scale(' + kd + ')';
   const beam = $('#beam');
   if (!S.holo) { beam.style.cssText = ''; return; }
-  const hh = H * 0.48, kh = Math.min(1, (H * 0.48 - 16) / 420);
-  const sx = (W - 1200 * kd) / 2 + 80 * kd, sy = hh + 245 * kd;
-  const pw = Math.min(1040 * kh, W), pl = W / 2 - pw / 2, by = Math.min(hh - 6, (hh + 360 * kh) / 2) - 4;
-  const x1 = pl + pw * 0.04, x2 = pl + pw * 0.36, d = Math.hypot(sx - x1, sy - by);
+  const sx = W / 2, sy = deck.offsetTop + 4;
+  const pw = Math.min(1040 * k, W), by = hh - 8;
+  const x1 = W / 2 - pw * 0.34, x2 = W / 2 + pw * 0.34, d = Math.hypot(sx - x1, sy - by);
   const first = !beam.style.cssText;
   beam.style.cssText = 'position:absolute;inset:0;z-index:2;pointer-events:none;clip-path:polygon(' + sx + 'px ' + sy + 'px,' + x1 + 'px ' + by + 'px,' + x2 + 'px ' + by + 'px);background:radial-gradient(circle at ' + sx + 'px ' + sy + 'px,rgba(150,215,235,.85) 0,rgba(101,185,208,.35) ' + (d * 0.6) + 'px,rgba(101,185,208,.1) ' + d + 'px);' + (first ? 'animation:beamOn 1.4s ease both' : '');
 }
@@ -886,13 +860,10 @@ function enterHome({ instant }) {
 const SECTION = { story: storyHTML, projects: projectsHTML, experience: experienceHTML, portfolio: portfolioHTML, contact: contactHTML };
 
 function buildDock() {
-  dock.innerHTML = `<nav class="docknav" aria-label="Navigation deck" style="width:100%;background:linear-gradient(#2c3230,#0f1211 40%,#050606);border-top:2px solid #8a918d;border-radius:50% 50% 0 0 / 30px 30px 0 0;padding:20px clamp(16px,4vw,56px) 10px;display:flex;flex-direction:column;gap:10px;box-shadow:0 -14px 34px rgba(0,0,0,.75)">
-<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:stretch">
-<button type="button" class="homebtn" data-i="-1" aria-label="Home — back to the start"><i aria-hidden="true" style="position:absolute;top:7px;width:6px;height:6px;border-radius:50%;background:#65B9D0;box-shadow:0 0 8px #65B9D0"></i><span style="margin-top:8px">HOME</span></button>
-${DEST.map((d, i) => `<button type="button" class="dkey" data-i="${i}" aria-label="${esc(d.t + ' — ' + d.s)}"><span style="display:flex;justify-content:space-between;align-items:center;gap:8px">${navIcon(d.id)}<span style="margin-right:auto;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;letter-spacing:-.01em">${d.t}</span><span class="led"></span></span></button>`).join('')}
-</div>
-<div class="lamps" aria-hidden="true">${'<i></i>'.repeat(24)}</div>
-<div class="dockfoot" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.06em;color:#8d928e;border-top:1px solid rgba(231,232,228,.12);padding-top:8px"><span>Andrea Mayo © 2026</span><span style="display:inline-flex;align-items:center">${droidIcon}Built with curiosity. Navigated by MVP-8.</span></div>
+  dock.innerHTML = `<nav class="docknav" aria-label="Navigation deck">
+<div class="dk-row"><button type="button" class="dkey dk-home" data-i="-1" aria-label="Home — back to the start">Home</button>
+${DEST.map((d, i) => `<button type="button" class="dkey" data-i="${i}" aria-label="${esc(d.t + ' — ' + d.s)}">${navIcon(d.id)}<span>${d.t}</span></button>`).join('')}</div>
+<p class="dk-foot">Andrea Mayo © 2026 · Built with curiosity, navigated by MVP-8</p>
 </nav>
 <button type="button" class="minibar" aria-label="Open the navigation console" aria-expanded="false"><span class="where"></span><span class="up">▲ <b>Console</b></span><span class="perch" aria-hidden="true">${droidIcon}</span></button>`;
   $$('[data-i]', dock).forEach((b) => b.addEventListener('click', () => { travel(+b.dataset.i); foldDock(true); }));
@@ -915,7 +886,7 @@ function foldDock(folded) {
 }
 
 function paintDock() {
-  $$('.dkey', dock).forEach((b) => {
+  $$('.dkey:not(.dk-home)', dock).forEach((b) => {
     const cur = DEST[+b.dataset.i].id === S.view;
     b.classList.toggle('cur', cur);
     if (cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
