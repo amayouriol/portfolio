@@ -664,6 +664,7 @@ ${shipsHTML()}
 <section id="deck" aria-label="Navigation deck">
 <i id="emitter" aria-hidden="true"></i>
 <div class="con" role="group" aria-label="Navigation deck controls">
+<div class="con-call" aria-hidden="true"><span class="rings"><i></i><i></i><i></i><b></b></span><span class="lbl"><em>● Incoming call</em>Transmission</span></div>
 <div class="con-screen" aria-live="polite" role="status">${droidIcon}<span class="con-who">MVP-8</span><span class="con-say"><span id="droidText" aria-hidden="true"></span><span id="droidCaret" class="caret" aria-hidden="true">▌</span></span><span id="droidSr" class="sr">Where to, pilot? I recommend the projects.</span></div>
 <div class="con-keys">${keys}</div>
 <div class="con-status"><button type="button" id="replay" class="replay" aria-label="Replay intro animation">↻ Replay intro</button>
@@ -707,7 +708,7 @@ function layoutHome() {
   // shrink the card only as far as needed to sit fully above the console
   for (let i = 0; card && i < 3; i++) {
     hero.style.width = 100 / k + '%';
-    k = Math.max(0.4, Math.min(1, (hh - 24) / card.offsetHeight));
+    k = Math.max(0.4, Math.min(1, (hh - Math.min(110, hh * 0.18)) / card.offsetHeight));
   }
   hero.style.cssText = st({
     position: 'absolute', top: 0, left: '50%', marginLeft: -(50 / k) + '%', width: (100 / k) + '%', height: (100 / k) + '%', zIndex: 3, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '12px 48px', padding: '16px 24px 8px', overflow: 'hidden', transformOrigin: '50% 0',
@@ -716,7 +717,7 @@ function layoutHome() {
   const beam = $('#beam');
   if (!S.holo) { beam.style.cssText = ''; return; }
   const sx = W / 2, sy = deck.offsetTop + 4;
-  const pw = Math.min(1040 * k, W), by = hh - 8;
+  const pw = Math.min(1040 * k, W), by = hh / 2 + (card ? card.offsetHeight * k / 2 : hh / 3) - 4;
   const x1 = W / 2 - pw * 0.34, x2 = W / 2 + pw * 0.34, d = Math.hypot(sx - x1, sy - by);
   const first = !beam.style.cssText;
   beam.style.cssText = 'position:absolute;inset:0;z-index:2;pointer-events:none;clip-path:polygon(' + sx + 'px ' + sy + 'px,' + x1 + 'px ' + by + 'px,' + x2 + 'px ' + by + 'px);background:radial-gradient(circle at ' + sx + 'px ' + sy + 'px,rgba(150,215,235,.85) 0,rgba(101,185,208,.35) ' + (d * 0.6) + 'px,rgba(101,185,208,.1) ' + d + 'px);' + (first ? 'animation:beamOn 1.4s ease both' : '');

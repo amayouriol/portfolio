@@ -626,3 +626,16 @@ box-shadow:0 -18px 50px rgba(0,0,0,.7),0 -2px 26px rgba(101,185,208,.22),inset 0
 .minibar{justify-content:center}
 .minibar .up{margin-right:0}
 @media (max-width:640px){.dk-row{gap:6px}.dkey{min-height:36px;padding:0 13px;font-size:12.5px}.dkey .nico{display:none}.dk-foot{display:none}}
+
+/* incoming call */
+#beam{animation:beamFlicker 2.6s steps(1) infinite}
+@keyframes beamFlicker{0%,100%{opacity:1}8%{opacity:.55}10%{opacity:1}46%{opacity:.75}48%{opacity:1}}
+.con-call{position:absolute;left:34px;top:18px;display:flex;align-items:center;gap:10px;font:10px/1.5 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#65B9D0}
+.con-call em{display:block;font-style:normal;color:#E8C943;animation:blink 1.4s steps(1) infinite}
+.con-call .rings{position:relative;width:50px;height:50px;display:grid;place-items:center}
+.con-call .rings i{position:absolute;inset:0;border-radius:50%;border:2px solid #65B9D0;animation:ping 2.4s ease-out infinite}
+.con-call .rings i:nth-child(2){animation-delay:.8s}
+.con-call .rings i:nth-child(3){animation-delay:1.6s}
+.con-call .rings b{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a0,#E8C943 50%,#8a6a10);box-shadow:0 0 12px rgba(232,201,67,.8)}
+@media (min-width:761px){.con-screen{max-width:min(760px,calc(100% - 370px))}}
+@media (max-width:760px){.con-call{position:static;justify-content:center;margin-bottom:8px;font-size:9px}.con-call em{display:inline;margin-right:6px}.con-call .rings{width:26px;height:26px}.con-call .rings b{width:10px;height:10px}}
