@@ -122,10 +122,9 @@ const JOBS = [
 ];
 const CAPS = ['Problem framing', 'Analytical thinking', 'Cross-functional leadership', 'Execution', 'Building with AI', 'Executive communication'];
 const VOLUNTEER = [
-  { logo: 'assets/logos/wif.png', org: 'Women in Finance', role: 'Product Manager, Volunteer', when: '2025–2026', items: [
-    'Built a recruiting portal for a 12-person nonprofit using AI coding tools.',
-    'Cut mentee selection from 20+ days to about 10.'
-  ] }
+  { logo: 'assets/logos/wif.png', org: 'Women in Finance', role: 'Product Manager, Volunteer', when: '2025–2026',
+    text: 'Built a recruiting portal for a 12-person nonprofit with AI coding tools. Mentee selection went from 20+ days to about 10.'
+  }
 ];
 const EDU = [
   { logo: 'haas', school: 'UC Berkeley — Haas School of Business', a: 'MBA Candidate', b: 'Class of 2028' },
@@ -134,15 +133,23 @@ const EDU = [
 ];
 const SLOTS = [
   { thumb: 'crm', n: 'PROJECT 01', t: 'Women in Finance: one portal for the whole mentorship cycle', d: [
-      ['The problem', 'A nonprofit ran applications in one shared spreadsheet. People blocked each other.'],
-      ['What she built', 'A team portal for reviews, interviews and mentor matching, with AI summaries.'],
-      ['The impact', 'Mentee selection fell from 20+ days to about 10.']
-    ], tags: ['0-to-1 product', 'Prioritization', 'Workflow automation', 'Claude Code', 'Codex', 'Vercel'], href: 'wif-mentorship-crm.html', cta: 'View demo' },
-  { thumb: 'lyrics', n: 'PROJECT 02', t: 'Fill the Lyrics: a YouTube lyrics game', d: 'Play a song from YouTube and fill in the missing words, by typing or by voice. Improved through weekly build-and-test rounds.', tags: ['YouTube', 'Lyrics sync', 'Voice input', 'Game design', 'Vercel'], href: 'https://lyrics-game-two.vercel.app/' },
-  { thumb: 'ledger', n: 'PROJECT 03 · IN PROGRESS', t: 'Buddi: personal and shared money, in one ledger', d: 'A phone app to track your own spending and money shared with friends. AI drafts entries from voice, text or receipt photos, and you confirm them.', tags: ['PWA', 'Supabase', 'PostgreSQL + RLS', 'Gemini', 'Product spec'], href: 'https://amayouriol.github.io/buddi-finance/', cta: 'View app' }
+    ['The problem', 'A 12-person nonprofit ran its mentorship applications out of one shared spreadsheet. Coordinators blocked each other, comments broke the rows, and picking mentees took 20+ days.'],
+    ['What she built', 'She scoped and shipped a team portal that runs the cycle end to end: applicant profiles with AI summaries, reviews and interviews done in parallel, automatic reviewer assignment, mentor matching, and the event calendar, task board and director dashboard around it.'],
+    ['The impact', 'Mentee selection fell from 20+ days to about 10, and the whole team now works in one system instead of one spreadsheet.']
+  ], tags: ['0-to-1 product', 'Prioritization', 'Workflow automation', 'Claude Code', 'Codex', 'Vercel'], href: 'wif-mentorship-crm.html', cta: 'View demo' },
+  { thumb: 'lyrics', n: 'PROJECT 02', t: 'Fill the Lyrics: a YouTube lyrics game', d: 'A game that plays a song from YouTube and blanks out words in its synced lyrics for the player to fill in by typing or by voice. Built through weekly build-test-fix cycles: she tuned difficulty (one blank per two lines up to 3–4 per line), cut repeated words, and added scoring and language filters.', tags: ['YouTube', 'Lyrics sync', 'Voice input', 'Game design', 'Vercel'], href: 'https://lyrics-game-two.vercel.app/' },
+  { thumb: 'ledger', n: 'PROJECT 03 · IN PROGRESS', t: 'Buddi: personal and shared money, in one ledger', d: 'A phone-first app for tracking personal spending and money shared with friends, who stay names in the ledger and never need an account. She wrote the MVP spec: one-tap phone sign-in, a split-bill flow that gets the accounting right (repayments never count as income or spending), and AI that drafts entries from voice, text or receipt photos but never saves without her review.', tags: ['PWA', 'Supabase', 'PostgreSQL + RLS', 'Gemini', 'Product spec'], href: 'https://amayouriol.github.io/buddi-finance/', cta: 'View app' }
 ];
 const ORBIT = [{ label: 'Business', a: -125, r: 50 }, { label: 'Technology', a: -25, r: 34 }, { label: 'People', a: 60, r: 50 }, { label: 'Data', a: 155, r: 34 }];
 
+const NAV_ICON = {
+  story: '<circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-24 12 12)"/>',
+  projects: '<circle cx="12" cy="12" r="3.4"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M5.3 5.3l2.8 2.8M15.9 15.9l2.8 2.8M18.7 5.3l-2.8 2.8M8.1 15.9l-2.8 2.8"/>',
+  experience: '<path d="M4 6h16M4 12h16M4 18h16"/><path d="M7 4v4M15 10v4M10 16v4"/>',
+  portfolio: '<path d="M12 3 20 7.5v9L12 21 4 16.5v-9Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',
+  contact: '<path d="M5 9a9 9 0 0 0 10 10ZM10 14l5-5"/><path d="M14 4a6 6 0 0 1 6 6M14 7.5a2.5 2.5 0 0 1 2.5 2.5"/>'
+};
+const navIcon = (id) => `<svg class="nico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${NAV_ICON[id]}</svg>`;
 const droidIcon = '<span aria-hidden="true" style="position:relative;display:inline-block;flex:0 0 auto;width:26px;height:30px;vertical-align:middle;margin-right:8px"><i style="position:absolute;left:12px;top:0;width:1px;height:4px;background:#8a8f8b"></i><i style="position:absolute;left:3px;top:3px;width:20px;height:10px;border-radius:20px 20px 0 0;background:linear-gradient(135deg,#b4b8b3,#6f7570)"></i><i style="position:absolute;left:10px;top:5px;width:6px;height:6px;border-radius:50%;background:#65B9D0;box-shadow:0 0 6px #65B9D0"></i><i style="position:absolute;left:4px;top:13px;width:18px;height:13px;border-radius:2px 2px 4px 4px;background:linear-gradient(90deg,#8f948f,#aeb2ad 40%,#5b6260)"></i><i style="position:absolute;left:6px;top:15px;width:14px;height:2px;background:#65B9D0"></i><i style="position:absolute;left:0;top:13px;width:4px;height:15px;border-radius:2px;background:#4a504d"></i><i style="position:absolute;left:22px;top:13px;width:4px;height:15px;border-radius:2px;background:#4a504d"></i></span>';
 
 /* ================= visuals: icons, logo badges, project thumbnails ================= */
@@ -239,40 +246,39 @@ function thumb(kind) {
       + R(224, 76, 56, 10, { rx: 5, stroke: GN }) + T(252, 83, 'DRAFT READY', { size: 4.8, anchor: 'middle', fill: GN, ls: 0.4 })
       + bar(219, 92, 66, 6, W) + bar(219, 102, 40, 6, W) + R(219, 116, 66, 16, { rx: 8, fill: 'rgba(101,185,208,.22)' }) + T(226, 126.5, 'CONFIRM', { size: 6, fill: B, ls: 0.8 }) + P('M270 124 l3.5 3.5 l7 -8', { stroke: GN, sw: 2, cls: 'hpop' }));
   }
-  return `<div class="holo"><svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">${g}</svg><span class="holo-sweep"></span><span class="holo-tag"><i></i>${HOLO_LABEL[kind] || ''}</span><i class="hc tl"></i><i class="hc tr"></i><i class="hc bl"></i><i class="hc br"></i></div>`;
+  const art = `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">${g}</svg>`;
+  return `<div class="holo"><i class="holo-floor"></i><i class="holo-cone"></i><i class="holo-emit"></i><div class="holo-3d"><div class="holo-ghost">${art}</div><div class="holo-front">${art}</div></div><span class="holo-sweep"></span><span class="holo-tag"><i></i>${HOLO_LABEL[kind] || ''}</span><i class="hc tl"></i><i class="hc tr"></i><i class="hc bl"></i><i class="hc br"></i></div>`;
 }
 
 /* small fighter-style ships crossing at three depths (far = tiny, slow, dim; near = larger, faster, bright) */
-const HULL = 'url(#sh-hull)', WING = 'url(#sh-wing)', LENS = 'url(#sh-lens)';
-const SHIP_DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sh-wing" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#c9cec8"/><stop offset=".45" stop-color="#858b86"/><stop offset="1" stop-color="#353a38"/></linearGradient><radialGradient id="sh-hull" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#f4f5ef"/><stop offset=".35" stop-color="#b4b8b3"/><stop offset=".75" stop-color="#646a66"/><stop offset="1" stop-color="#2b302e"/></radialGradient><radialGradient id="sh-lens" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#e9fbff"/><stop offset=".4" stop-color="#65B9D0"/><stop offset="1" stop-color="#0b2e3a"/></radialGradient></defs></svg>';
+const SHIP_DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sh-wing" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#d3d8d4"/><stop offset=".45" stop-color="#848b88"/><stop offset="1" stop-color="#2f3534"/></linearGradient><linearGradient id="sh-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b5351"/><stop offset="1" stop-color="#15191a"/></linearGradient><radialGradient id="sh-hull" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#f4f5ef"/><stop offset=".35" stop-color="#b4b8b3"/><stop offset=".75" stop-color="#646a66"/><stop offset="1" stop-color="#2b302e"/></radialGradient></defs></svg>';
+const WING = 'url(#sh-wing)', DARK = 'url(#sh-dark)', HULL = 'url(#sh-hull)';
 const SHIP_SVG = {
-  tie: `<svg viewBox="0 0 40 24"><path d="M7 1 11 4V20L7 23 3 20V4ZM33 1 37 4V20L33 23 29 20V4Z" fill="${WING}" stroke="#c9cec8" stroke-width=".4"/><path d="M7 3V21M33 3V21M3.5 12H10.5M29.5 12H36.5" stroke="#2b302e" stroke-width=".6"/><path d="M11 11H29V13H11Z" fill="${WING}"/><circle cx="20" cy="12" r="5.2" fill="${HULL}"/><circle cx="20" cy="12" r="2.2" fill="${LENS}"/></svg>`,
-  xw: `<svg viewBox="0 0 40 24"><path d="M13 11 27 3 29 4.5 20 11.5ZM13 13 27 21 29 19.5 20 12.5Z" fill="${WING}"/><path d="M1 12 14 10.2 36 10.8 39 12 36 13.2 14 13.8Z" fill="${HULL}"/><path d="M2 12H38" stroke="#f4f5ef" stroke-width=".35" opacity=".7"/><circle cx="28" cy="12" r="1.6" fill="${LENS}"/><circle cx="2.5" cy="12" r="2.8" fill="#E39B36" opacity=".35"/><circle cx="3" cy="12" r="1.3" fill="#ffd08a"/></svg>`,
-  fr: `<svg viewBox="0 0 40 24"><path d="M30 8H39V10H30ZM30 14H39V16H30Z" fill="${WING}"/><ellipse cx="18" cy="12" rx="15" ry="9" fill="${HULL}"/><ellipse cx="18" cy="12" rx="10.5" ry="6.2" fill="none" stroke="#2b302e" stroke-width=".5"/><path d="M4 12H32" stroke="#2b302e" stroke-width=".5"/><circle cx="14" cy="12" r="3.5" fill="${LENS}"/><rect x="0" y="9.5" width="4.5" height="5" rx="2" fill="#65B9D0" opacity=".45"/><rect x="1.2" y="10.5" width="2.4" height="3" rx="1" fill="#d9f6ff"/></svg>`
+  // twin hexagonal panels around a ball cockpit
+  tie: `<svg viewBox="0 0 60 48"><path d="M5 2 12 1 17 13V35L12 47 5 46 1 33V15Z" fill="${DARK}" stroke="${WING}" stroke-width="1.6"/><path d="M9 2V46M1 15 17 35M17 13 1 33M1 24H17" stroke="#8f9692" stroke-width=".7" fill="none"/><path d="M17 22H24V26H17ZM36 22H45V26H36Z" fill="${WING}"/><circle cx="30" cy="24" r="9" fill="${HULL}"/><path d="M27 19H33L36 22V26L33 29H27L24 26V22Z" fill="#0b1618" stroke="#c9cec8" stroke-width=".8"/><path d="M30 19V29M24 24H36M27 19 33 29M33 19 27 29" stroke="#8f9692" stroke-width=".6"/><path d="M48 1 55 2 59 15V33L55 46 48 47 43 35V13Z" fill="${DARK}" stroke="${WING}" stroke-width="1.6"/><path d="M51 2V46M43 13 59 33M59 15 43 35M43 24H59" stroke="#8f9692" stroke-width=".7" fill="none"/></svg>`,
+  // four wings in an X, long nose, a cannon on every tip
+  xw: `<svg viewBox="0 0 80 48"><path d="M26 22 8 5 16 4 40 21ZM26 26 8 43 16 44 40 27Z" fill="${WING}"/><path d="M30 22 19 10 27 10 44 22ZM30 26 19 38 27 38 44 26Z" fill="${DARK}"/><path d="M6 4.5H34M6 43.5H34M17 10H42M17 38H42" stroke="${WING}" stroke-width="1.3"/><path d="M6 4.5H34M6 43.5H34" stroke="#c9cec8" stroke-width=".7"/><path d="M13 8 16 10M13 40 16 38" stroke="#C7594F" stroke-width="2.4"/><path d="M20 19H46L78 23.4V24.6L46 29H20Z" fill="${WING}"/><path d="M22 24H76" stroke="#f4f5ef" stroke-width=".5" opacity=".7"/><path d="M44 20.5 53 21.6 55 24H42Z" fill="#0b2e3a" stroke="#9fd8ee" stroke-width=".6"/><path d="M62 22.6 68 23.2V24.8L62 25.4Z" fill="#C7594F"/><rect x="15" y="17.5" width="14" height="5" rx="2.5" fill="${HULL}"/><rect x="15" y="25.5" width="14" height="5" rx="2.5" fill="${HULL}"/><circle cx="14" cy="20" r="4" fill="#E39B36" opacity=".35"/><circle cx="14" cy="28" r="4" fill="#E39B36" opacity=".35"/><circle cx="15" cy="20" r="1.7" fill="#ffd9a0"/><circle cx="15" cy="28" r="1.7" fill="#ffd9a0"/></svg>`,
+  // the long wedge-shaped cruiser, like a pyramid lying down
+  sd: `<svg viewBox="0 0 240 90"><path d="M238 52 12 28 40 52Z" fill="${WING}"/><path d="M238 52 40 52 14 72Z" fill="${DARK}"/><path d="M12 28 40 52 14 72 4 62V36Z" fill="#3a4140"/><path d="M238 52 40 52" stroke="#e8ebe6" stroke-width=".7"/><path d="M28 34 190 49M46 44 160 50M40 58 150 54M30 63 96 58" stroke="#4d5552" stroke-width=".6"/><path d="M44 36 104 42 96 47 50 45Z" fill="#9aa19d"/><path d="M52 30 82 34 80 41 56 39Z" fill="${WING}"/><path d="M63 22H71L73 33 62 32Z" fill="#6f7673"/><path d="M50 16 86 19 84 24 52 23Z" fill="${WING}" stroke="#d3d8d4" stroke-width=".5"/><circle cx="56" cy="14" r="3.2" fill="${HULL}"/><circle cx="79" cy="16" r="3.2" fill="${HULL}"/><path d="M58 20.5h2M64 21h2M70 21.4h2M76 21.8h2M70 45h2M84 46h2M104 48h2M128 49h2M60 55h2M82 54h2" stroke="#ffe9a8" stroke-width="1"/><g fill="#65B9D0" opacity=".5"><circle cx="5" cy="42" r="7"/><circle cx="5" cy="56" r="7"/><circle cx="5" cy="49" r="5"/></g><g fill="#e9fbff"><circle cx="6" cy="42" r="3"/><circle cx="6" cy="56" r="3"/><circle cx="6" cy="49" r="2"/></g></svg>`
 };
-/* Flights cross each other: TIE fighters fly in formation, diagonally down-right; every other
-   ship type goes the opposite way (up-left, level, or down-left) at its own angle and speed.
-   from/to are [vw, vh] and sit off-screen at both ends; s = scale at start/end (coming nearer or drifting away). */
+/* Every flight keeps to its own horizontal lane (y, in vh), so no two paths can ever cross. */
 const FLIGHTS = [
-  // far layer: small, slow, dim
-  { depth: 8, kind: 'tie', fleet: 3, w: 12, op: 0.5, from: [-6, 3], to: [108, 31], dur: 120, delay: -52, s: [0.8, 1] },
-  { depth: 8, kind: 'xw', fleet: 1, w: 15, op: 0.45, from: [62, -6], to: [30, 52], dur: 95, delay: -30, s: [0.9, 1.1] },
-  { depth: 8, kind: 'fr', fleet: 1, w: 18, op: 0.45, from: [106, 21], to: [-8, 13], dur: 130, delay: -70, s: [1, 1] },
-  // mid layer
-  { depth: 22, kind: 'fr', fleet: 1, w: 46, op: 0.85, from: [112, 40], to: [-14, 10], dur: 80, delay: -24, s: [0.8, 1.15] },
-  { depth: 22, kind: 'xw', fleet: 2, w: 28, op: 0.85, from: [110, 46], to: [-10, 24], dur: 55, delay: -36, s: [0.9, 1.1] },
-  // near layer: the TIE squad
-  { depth: 40, kind: 'tie', fleet: 4, w: 34, op: 1, from: [-10, 2], to: [110, 46], dur: 38, delay: -9, s: [0.7, 1.25], glow: true }
+  { kind: 'sd', y: 7, dir: 1, w: 320, op: 0.95, dur: 110, at: 0.2, depth: 10, fleet: 1 },
+  { kind: 'tie', y: 24, dir: -1, w: 48, op: 0.95, dur: 44, at: 0.1, depth: 24, fleet: 3 },
+  { kind: 'sd', y: 36, dir: -1, w: 140, op: 0.6, dur: 150, at: 0.7, depth: 8, fleet: 1 },
+  { kind: 'xw', y: 48, dir: 1, w: 92, op: 1, dur: 36, at: 0.4, depth: 34, fleet: 3 },
+  { kind: 'tie', y: 61, dir: 1, w: 22, op: 0.7, dur: 70, at: 0.8, depth: 14, fleet: 2 },
+  { kind: 'xw', y: 61, dir: 1, w: 22, op: 0.7, dur: 70, at: 0.3, depth: 14, fleet: 1 }
 ];
-const FORMATION = { 1: [[0, 0]], 2: [[0, 0], [-1.3, 0.7]], 3: [[0, 0], [-1.2, -0.7], [-1.2, 0.7]], 4: [[0, 0], [-1.2, -0.75], [-1.2, 0.75], [-2.4, 0]] };
+const FORMATION = { 1: [[0, 0]], 2: [[0, 0], [-1.5, 0.5]], 3: [[0, 0], [-1.35, -0.85], [-1.35, 0.85]] };
 function shipsHTML() {
-  const W = innerWidth || 1280, H = innerHeight || 800;
+  const small = (innerWidth || 1280) < 700 ? 0.6 : 1;
   const layers = {};
-  FLIGHTS.forEach((f, n) => {
-    const ang = Math.atan2((f.to[1] - f.from[1]) * H / 100, (f.to[0] - f.from[0]) * W / 100) * 180 / Math.PI;
-    const glow = f.glow ? 'filter:drop-shadow(0 0 6px rgba(101,185,208,.45));' : '';
-    const ships = FORMATION[f.fleet].map(([x, y], i) => `<div style="position:absolute;left:${(x * f.w).toFixed(1)}px;top:${(y * f.w * 0.6).toFixed(1)}px;width:${f.w}px;transform:translate(-50%,-50%)"><div class="shipbody" style="opacity:${f.op};${glow}animation-delay:${-((n * 7 + i * 5) % 9) / 3}s">${SHIP_SVG[f.kind]}</div></div>`).join('');
-    (layers[f.depth] = layers[f.depth] || []).push(`<div class="flight" style="--x0:${f.from[0]}vw;--y0:${f.from[1]}vh;--x1:${f.to[0]}vw;--y1:${f.to[1]}vh;--s0:${f.s[0]};--s1:${f.s[1]};animation-duration:${f.dur}s;animation-delay:${f.delay}s"><div style="transform:rotate(${ang.toFixed(1)}deg)">${ships}</div></div>`);
+  FLIGHTS.forEach((f) => {
+    const w = f.w * small, from = f.dir > 0 ? -45 : 145, to = f.dir > 0 ? 145 : -45;
+    const flip = f.dir < 0 && f.kind !== 'tie' ? 'scaleX(-1)' : 'none';
+    const ships = FORMATION[f.fleet].map(([x, y], i) => `<div style="position:absolute;left:${(x * w).toFixed(1)}px;top:${(y * w * 0.7).toFixed(1)}px;width:${w}px;transform:translate(-50%,-50%)"><div class="shipbody" style="opacity:${f.op};filter:drop-shadow(0 0 6px rgba(101,185,208,.3));animation-duration:${f.kind === 'sd' ? 9 : 3}s;animation-delay:${-i * 1.1}s">${SHIP_SVG[f.kind]}</div></div>`).join('');
+    (layers[f.depth] = layers[f.depth] || []).push(`<div class="flight" style="--x0:${from}vw;--y0:${f.y}vh;--x1:${to}vw;--y1:${f.y}vh;--s0:1;--s1:1;animation-duration:${f.dur}s;animation-delay:${-f.at * f.dur}s"><div style="transform:${flip}">${ships}</div></div>`);
   });
   const groups = Object.entries(layers).map(([d, items]) => `<div class="plx" data-depth="${d}" style="position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.7,.2,1)">${items.join('')}</div>`).join('');
   return `<div data-ships aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden">${SHIP_DEFS}${groups}</div>`;
@@ -288,10 +294,10 @@ const GRID_BG = 'background-image:linear-gradient(rgba(231,232,228,.035) 1px,tra
 const H2 = 'margin:0 0 22px;font-family:\'Space Grotesk\',sans-serif;font-weight:600;font-size:clamp(36px,6vw,68px);line-height:.98;letter-spacing:-.04em';
 
 function planetHeader(planetBg, shadow, fade, label) {
-  return `<div aria-hidden="true" style="position:relative;overflow:hidden;height:clamp(300px,48vh,480px);margin:0 -24px;background:linear-gradient(#020405 0,#050e17 55%,#08182a 100%)">
-${stars('A', 'B')}
+  return `<div aria-hidden="true" class="ph-wrap">
+<div class="ph-space">
 <div class="planet" style="background:${planetBg};--halo:${shadow}"><i class="planet-tex"></i><i class="planet-shade"></i></div>
-<div style="position:absolute;left:-60%;width:220%;top:76%;height:140%;border-radius:50%;background:${fade};filter:blur(22px)"></div>
+</div>
 <div style="position:absolute;left:clamp(20px,4vw,56px);top:28px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.24em;color:#E8C943">ARRIVING — ${label}</div>
 </div>`;
 }
@@ -300,7 +306,7 @@ ${stars('A', 'B')}
 const STORY = { variant: 'route', orbit: false };
 function readmeHTML() {
   const col = (h, items) => `<div><h3>${h}</h3><ul>${items.map((t) => `<li><i></i><span>${t}</span></li>`).join('')}</ul></div>`;
-  return `<div class="rd tilt"><div class="rd-head"><span>PERSONAL README · ANDREA MAYO</span><span class="rd-live"><i></i>LIVE</span></div>
+  return `<div class="rd"><div class="rd-head"><span>PERSONAL README · ANDREA MAYO</span><span class="rd-live"><i></i>LIVE</span></div>
 <div class="rd-grid">${col('Who she is', ['Peruvian. Asking “why?” since she was little.', 'Economics, then banking at EY, BBVA and BCP.', 'Now at Berkeley Haas, looking for 2027 internships in Product, Strategy &amp; Ops.'])}${col('What she cares about', ['Client obsession.', 'Seeing the direct impact of her work.', 'A culture that questions the status quo.'])}${col('How she works', ['Asks before assuming.', 'Adapts fast, keeps order.', 'Builds for the people who use it.', 'Moves from insight to action.'])}</div></div>`;
 }
 
@@ -316,7 +322,7 @@ function routeHTML() {
     why: `<circle cx="32" cy="32" r="26" fill="none" stroke="${C}" stroke-width="1.2" stroke-dasharray="2 6" class="hf"/><polygon points="${starPts(32, 32, 17, 7)}" fill="rgba(232,201,67,.22)" stroke="${A}" stroke-width="1.6" stroke-linejoin="round" class="hp"/>${[[32, 4, 32, 9], [32, 55, 32, 60], [4, 32, 9, 32], [55, 32, 60, 32]].map(([a, b, c, d]) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${B}" stroke-width="1.6" stroke-linecap="round"/>`).join('')}`
   };
   const nodes = CHAPTERS.map((c, i) => `<button type="button" class="rnode${i === 0 ? ' on' : ''}" data-go="${i}" aria-label="Go to chapter ${c.n}: ${esc(c.t)}"><b>${c.n}</b><span>${c.k}</span></button>`).join('');
-  const cards = CHAPTERS.map((c, i) => `<article class="stop tilt${i === 0 ? ' on' : ''}" aria-label="Chapter ${c.n}: ${esc(c.t)}"><i class="sc"></i>
+  const cards = CHAPTERS.map((c, i) => `<article class="stop${i === 0 ? ' on' : ''}" aria-label="Chapter ${c.n}: ${esc(c.t)}"><i class="sc"></i>
 <div class="stop-top"><span class="stop-no" aria-hidden="true">${c.n}</span><svg class="stop-glyph" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${GLYPH[c.g]}</svg></div>
 <div class="stop-kick">Chapter ${c.n} / ${String(CHAPTERS.length).padStart(2, '0')}</div>
 <h3>${c.t}</h3>
@@ -366,7 +372,7 @@ function storyHTML() {
     return `<div style="${pos}"><i style="${dot}"></i><span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:#F1F0EA;padding:2px 5px;white-space:nowrap">${o.label}</span></div>`;
   }).join('');
   const chapters = STORY.variant === 'readme' ? readmeHTML() : routeHTML();
-  return `<section id="story" aria-label="Her Story" style="background:radial-gradient(ellipse 420px 240px at 10% 700px,rgba(227,155,54,.11),transparent 70%),radial-gradient(ellipse 520px 280px at 90% 1000px,rgba(201,120,58,.10),transparent 70%),radial-gradient(ellipse 360px 220px at 28% 1500px,rgba(227,155,54,.09),transparent 70%),radial-gradient(ellipse 480px 260px at 80% 1900px,rgba(201,120,58,.08),transparent 70%),repeating-linear-gradient(165deg,transparent 0 260px,rgba(201,120,58,.08) 260px 261px,transparent 261px 400px),repeating-linear-gradient(112deg,transparent 0 420px,rgba(201,120,58,.06) 420px 421px,transparent 421px 640px),#F1F0EA;color:#161918;padding:0 24px clamp(40px,6vw,80px)">
+  return `<section id="story" aria-label="Her Story" style="background:radial-gradient(ellipse 420px 240px at 10% 700px,rgba(227,155,54,.11),transparent 70%),radial-gradient(ellipse 520px 280px at 90% 1000px,rgba(201,120,58,.10),transparent 70%),radial-gradient(ellipse 360px 220px at 28% 1500px,rgba(227,155,54,.09),transparent 70%),radial-gradient(ellipse 480px 260px at 80% 1900px,rgba(201,120,58,.08),transparent 70%),repeating-linear-gradient(165deg,transparent 0 260px,rgba(201,120,58,.08) 260px 261px,transparent 261px 400px),repeating-linear-gradient(112deg,transparent 0 420px,rgba(201,120,58,.06) 420px 421px,transparent 421px 640px);color:#161918;padding:0 24px clamp(40px,6vw,80px)">
 ${planetHeader('repeating-linear-gradient(172deg,rgba(176,98,40,.16) 0 12px,transparent 12px 54px),radial-gradient(ellipse 80% 30vh at 50% 0,#e6cfa6 0,#d9bd90 28%,#cdb48e 52%,#e3d6bf 80%,#F1F0EA 100%)', '0 -2px 12px rgba(230,150,80,.45),0 -18px 60px rgba(215,125,60,.18)', '#F1F0EA', 'ORIGIN')}
 <div style="max-width:1120px;margin:0 auto;padding-top:clamp(36px,5vw,64px)">
 <div style="display:grid;grid-template-columns:${STORY.orbit ? 'repeat(auto-fit,minmax(min(100%,340px),1fr))' : '1fr'};gap:56px;align-items:center">
@@ -392,10 +398,10 @@ ${orbit}
 
 function projectsHTML() {
   const cards = PROJECTS.map((p, i) => {
-    const secs = p.secs.map(([name, body], j) => `<div style="display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-top:1px solid #242928"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#E39B36;padding-top:3px">${String(j + 1).padStart(2, '0')}</span><div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;margin-bottom:4px">${name}</div><div style="font-size:14.5px;line-height:1.55;color:#c4c6c1">${esc(body)}</div></div></div>`).join('');
+    const secs = [['Overview', p.summary], ...p.secs].map(([name, body], j) => `<div style="display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-top:1px solid #242928"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#E39B36;padding-top:3px">${String(j + 1).padStart(2, '0')}</span><div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;margin-bottom:4px">${name}</div><div style="font-size:14.5px;line-height:1.55;color:#c4c6c1">${esc(body)}</div></div></div>`).join('');
     const metrics = p.metrics.map((m) => `<div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:27px;letter-spacing:-.03em;color:#E8C943;line-height:1">${m.v}</div><div style="font-size:12.5px;line-height:1.4;color:#9a9e99;margin-top:6px">${m.t}</div></div>`).join('');
     const tags = p.tags.map((t) => `<span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.06em;border:1px solid #3a403e;color:#c4c6c1;padding:5px 9px">${t}</span>`).join('');
-    return `<article class="panel tilt" style="position:relative;padding:0 26px 26px">
+    return `<article style="background:#111516;border:1px solid #242928;position:relative;padding:0 26px 26px">
 <div class="thumb" style="margin:0 -26px 24px;height:150px;border-bottom:1px solid #242928">${thumb(p.thumb)}</div>
 <i style="position:absolute;left:-1px;top:-1px;width:14px;height:14px;border-left:2px solid #E39B36;border-top:2px solid #E39B36;z-index:1"></i>
 <div style="display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.16em;color:#666B68;margin-bottom:16px"><span>CASE ${String(i + 1).padStart(2, '0')}</span><span style="color:#7FAF7B">● ANONYMIZED</span></div>
@@ -411,8 +417,8 @@ ${secs}
 </div>
 </article>`;
   }).join('');
-  return `<section id="projects" aria-label="How She Works" style="background-color:#080A0B;padding:0 24px clamp(40px,6vw,80px);${GRID_BG}">
-${planetHeader('repeating-linear-gradient(176deg,rgba(0,0,0,.28) 0 10px,transparent 10px 40px),radial-gradient(circle,rgba(240,170,70,.95) 0 1.2px,transparent 1.7px) 0 0/38px 26px,radial-gradient(circle,rgba(232,201,67,.75) 0 1px,transparent 1.5px) 17px 11px/53px 31px,radial-gradient(ellipse 80% 30vh at 50% 0,#454a47 0,#2a2e2c 25%,#161918 55%,#0c0e0d 80%,#080A0B 100%)', '0 -2px 12px rgba(227,155,54,.5),0 -16px 60px rgba(227,155,54,.16)', '#080A0B', 'THE FORGE')}
+  return `<section id="projects" aria-label="How She Works" style="padding:0 24px clamp(40px,6vw,80px);${GRID_BG}">
+${planetHeader('repeating-linear-gradient(176deg,rgba(0,0,0,.28) 0 10px,transparent 10px 40px),radial-gradient(ellipse 80% 30vh at 50% 0,#454a47 0,#2a2e2c 25%,#161918 55%,#0c0e0d 80%,#080A0B 100%)', '0 -2px 12px rgba(227,155,54,.5),0 -16px 60px rgba(227,155,54,.16)', '#080A0B', 'THE FORGE')}
 <div style="max-width:1180px;margin:0 auto;padding-top:clamp(36px,5vw,64px)">
 <h2 style="${H2};max-width:780px">How she approaches difficult problems.</h2>
 <p style="margin:0 0 56px;font-size:clamp(16px,2vw,19px);line-height:1.65;color:#b8bbb6;max-width:640px">The outcomes matter. So does the path to get there: understanding the problem, aligning people, making trade-offs, and learning from what happens next.</p>
@@ -426,30 +432,32 @@ function experienceHTML() {
   const SG = "font-family:'Space Grotesk',sans-serif";
   const jobs = JOBS.map((j, i) => {
     const current = i === 0;
-    return `<li class="job">
+    return `<li style="position:relative;padding:0 0 42px 64px">
 <span class="node${current ? ' open' : ''}">${logoBadge(j.logo, 38)}</span>
-<div class="job-card tilt"><div style="${MONO};font-size:12px;letter-spacing:.16em;color:#b9701a;margin-bottom:6px">${j.org}</div>
+<div style="${MONO};font-size:12px;letter-spacing:.16em;color:#b9701a;margin-bottom:6px">${j.org}</div>
 <h3 style="margin:0 0 8px;${SG};font-weight:600;font-size:clamp(21px,3vw,26px);letter-spacing:-.025em;line-height:1.15">${j.role}</h3>
-<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">${j.items.map((t) => `<li style="display:grid;grid-template-columns:14px 1fr;font-size:15.5px;line-height:1.55;color:#2f3432"><i style="width:6px;height:6px;background:#E39B36;margin-top:8px"></i><span>${t}</span></li>`).join('')}</ul></div>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">${j.items.map((t) => `<li style="display:grid;grid-template-columns:14px 1fr;font-size:15.5px;line-height:1.55;color:#2f3432"><i style="width:6px;height:6px;background:#E39B36;margin-top:8px"></i><span>${t}</span></li>`).join('')}</ul>
 </li>`;
   }).join('');
   const caps = CAPS.map((c, i) => `<li class="chip" style="--i:${i}">${c}</li>`).join('');
-  const vol = VOLUNTEER.map((v) => `<div class="paper tilt" style="padding:20px;margin-top:12px"><img src="${v.logo}" alt="${esc(v.org)}" width="150" loading="lazy" style="display:block;height:auto;background:#fff;padding:12px 14px;border-radius:6px;margin-bottom:14px;box-shadow:inset 0 0 0 1px rgba(22,25,24,.14)"><div style="${SG};font-weight:600;font-size:22px;letter-spacing:-.025em;line-height:1.15">${v.role}</div><div style="${MONO};font-size:12px;color:#666B68;margin:6px 0 12px">${v.org} · ${v.when}</div><ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">${v.items.map((t) => `<li style="display:grid;grid-template-columns:14px 1fr;font-size:15.5px;line-height:1.55;color:#2f3432"><i style="width:6px;height:6px;background:#E39B36;margin-top:8px"></i><span>${t}</span></li>`).join('')}</ul></div>`).join('');
-  const edu = EDU.map((e) => `<div class="paper tilt" style="padding:18px 20px;margin-top:12px;display:flex;gap:16px;align-items:flex-start">${logoBadge(e.logo, 48, false)}<div style="min-width:0"><div style="${SG};font-weight:600;font-size:22px;letter-spacing:-.025em;line-height:1.15;margin-bottom:6px">${e.school}</div><div style="font-size:15px;color:#2f3432;line-height:1.5">${e.a}</div><div style="${MONO};font-size:12px;color:#666B68;margin-top:4px">${e.b}</div></div></div>`).join('');
-  return `<section id="experience" aria-label="Experience" style="background:#F1F0EA;color:#161918;padding:0 24px clamp(40px,6vw,80px)">
+  const vol = VOLUNTEER.map((v) => `<div style="display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(22,25,24,.2)"><img src="${v.logo}" alt="${esc(v.org)}" width="104" loading="lazy" style="display:block;height:auto;background:#fff;padding:10px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(22,25,24,.14)"><div style="flex:1 1 220px;min-width:0"><div style="${SG};font-weight:600;font-size:20px;letter-spacing:-.025em;line-height:1.2">${v.role}</div><div style="${MONO};font-size:12px;color:#666B68;margin:4px 0 8px">${v.org} · ${v.when}</div><p style="margin:0;font-size:15px;line-height:1.55;color:#2f3432">${v.text}</p></div></div>`).join('');
+  const edu = EDU.map((e) => `<div style="padding:20px 0;border-bottom:1px solid rgba(22,25,24,.2);display:flex;gap:16px;align-items:flex-start">${logoBadge(e.logo, 48, false)}<div style="min-width:0"><div style="${SG};font-weight:600;font-size:22px;letter-spacing:-.025em;line-height:1.15;margin-bottom:6px">${e.school}</div><div style="font-size:15px;color:#2f3432;line-height:1.5">${e.a}</div><div style="${MONO};font-size:12px;color:#666B68;margin-top:4px">${e.b}</div></div></div>`).join('');
+  return `<section id="experience" aria-label="Experience" style="color:#161918;padding:0 24px clamp(40px,6vw,80px)">
 ${planetHeader('repeating-linear-gradient(174deg,rgba(100,135,160,.2) 0 12px,transparent 12px 50px),radial-gradient(ellipse 80% 30vh at 50% 0,#dfeaef 0,#c2d5df 30%,#bcd0da 55%,#dfe6e8 80%,#F1F0EA 100%)', '0 -2px 12px rgba(195,228,242,.6),0 -18px 60px rgba(150,200,225,.22)', '#F1F0EA', 'THE ARCHIVE')}
 <div style="max-width:1180px;margin:0 auto;padding-top:clamp(36px,5vw,64px)">
 <h2 style="${H2};max-width:880px">Product results, earned inside a bank.</h2>
-<p style="margin:0 0 64px;font-size:clamp(17px,2vw,20px);line-height:1.65;color:#2f3432;max-width:720px">Six years across BCP, BBVA and EY: finding the real problem, shipping the fix and getting people to use it.</p>
+<p style="margin:0 0 64px;font-size:clamp(17px,2vw,20px);line-height:1.65;color:#2f3432;max-width:720px">Andrea doesn’t just analyze problems. She finds the real one, ships the fix with engineers, proves it worked, and gets people to use it. Six years of that across BCP, BBVA and EY, with the numbers to back it.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:56px;align-items:start">
 <ol style="list-style:none;margin:0;padding:0;position:relative"><i aria-hidden="true" style="position:absolute;left:19px;top:20px;bottom:20px;width:1px;background:#161918;opacity:.25"></i>${jobs}</ol>
 <div style="display:flex;flex-direction:column;gap:40px">
-<div id="skills" class="pc">
-<div class="pc-screen tilt">
-<div style="display:flex;justify-content:space-between;${MONO};font-size:11px;letter-spacing:.16em;color:#65B9D0"><span>MVP-8 // TOP SKILLS</span><span style="color:#7FAF7B">● ONLINE</span></div>
+<div id="skills" class="hp-unit">
+<div class="hp-head"><span>MVP-8 // TOP SKILLS</span><span style="color:#7FAF7B">● PROJECTING</span></div>
+<div class="hp-field">
+<div class="hp-cone" aria-hidden="true"></div>
+<div class="hp-globe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <ul class="chips">${caps}</ul>
 </div>
-<div class="pc-neck" aria-hidden="true"></div><div class="pc-base" aria-hidden="true"></div>
+<div class="hp-base" aria-hidden="true"><i></i></div>
 </div>
 <div><h3 style="margin:0 0 6px;${MONO};font-weight:500;font-size:12px;letter-spacing:.2em;color:#b9701a">VOLUNTEERING</h3>${vol}</div>
 <div><h3 style="margin:0 0 6px;${MONO};font-weight:500;font-size:12px;letter-spacing:.2em;color:#b9701a">EDUCATION</h3>${edu}</div>
@@ -461,9 +469,9 @@ ${planetHeader('repeating-linear-gradient(174deg,rgba(100,135,160,.2) 0 12px,tra
 
 function portfolioHTML() {
   const slots = SLOTS.map((s) => s.d
-    ? `<article class="panel tilt" style="grid-column:1/-1;display:flex;flex-wrap:wrap;min-height:190px"><div class="thumb" style="flex:1 1 260px;max-width:100%;min-height:170px;border-right:1px solid #242928">${thumb(s.thumb)}</div><div style="flex:3 1 340px;padding:26px 24px;display:flex;flex-direction:column;gap:14px"><span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.16em;color:#E39B36">${s.n}</span><h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.025em;line-height:1.1">${s.t}</h3>${Array.isArray(s.d) ? `<div style="display:flex;flex-direction:column;gap:12px">${s.d.map(([k, v]) => `<div style="display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline"><span style="flex:0 0 108px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#65B9D0">${k}</span><span style="flex:1 1 240px;font-size:15.5px;line-height:1.6;color:#b8bbb6">${v}</span></div>`).join('')}</div>` : `<p style="margin:0;font-size:15.5px;line-height:1.6;color:#b8bbb6">${s.d}</p>`}<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto">${s.href ? `<a class="hbtn" href="${s.href}" target="_blank" rel="noopener" style="margin-right:8px;color:#E8C943">${s.cta || 'Play it'} ↗</a>` : ''}${s.tags.map((t) => `<span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.06em;border:1px solid #3a403e;color:#c4c6c1;padding:5px 9px">${t}</span>`).join('')}</div></div></article>`
+    ? `<article style="grid-column:1/-1;background:#111516;border:1px solid #242928;display:flex;flex-wrap:wrap;min-height:190px"><div class="thumb" style="flex:1 1 260px;max-width:100%;min-height:170px;border-right:1px solid #242928">${thumb(s.thumb)}</div><div style="flex:3 1 340px;padding:26px 24px;display:flex;flex-direction:column;gap:14px"><span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.16em;color:#E39B36">${s.n}</span><h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.025em;line-height:1.1">${s.t}</h3>${Array.isArray(s.d) ? `<div style="display:flex;flex-direction:column;gap:12px">${s.d.map(([k, v]) => `<div style="display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline"><span style="flex:0 0 108px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#65B9D0">${k}</span><span style="flex:1 1 240px;font-size:15.5px;line-height:1.6;color:#b8bbb6">${v}</span></div>`).join('')}</div>` : `<p style="margin:0;font-size:15.5px;line-height:1.6;color:#b8bbb6">${s.d}</p>`}<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto">${s.href ? `<a class="hbtn" href="${s.href}" target="_blank" rel="noopener" style="margin-right:8px;color:#E8C943">${s.cta || 'Play it'} ↗</a>` : ''}${s.tags.map((t) => `<span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.06em;border:1px solid #3a403e;color:#c4c6c1;padding:5px 9px">${t}</span>`).join('')}</div></div></article>`
     : `<div style="border:1px dashed #666B68;padding:26px 22px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:24px"><span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.16em;color:#E39B36">${s.n}</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:22px;letter-spacing:-.02em">${s.t}</span></div>`).join('');
-  return `<section id="portfolio" aria-label="Portfolio" style="background-color:#080A0B;padding:0 24px clamp(40px,6vw,80px);${GRID_BG}">
+  return `<section id="portfolio" aria-label="Portfolio" style="padding:0 24px clamp(40px,6vw,80px);${GRID_BG}">
 ${planetHeader('repeating-linear-gradient(170deg,rgba(101,185,208,.14) 0 10px,transparent 10px 44px),radial-gradient(ellipse 80% 30vh at 50% 0,#33808a 0,#1f5663 25%,#133a46 50%,#0c242d 76%,#080A0B 100%)', '0 -2px 12px rgba(101,185,208,.6),0 -18px 60px rgba(101,185,208,.2)', '#080A0B', 'THE WORKBENCH')}
 <div style="max-width:1180px;margin:0 auto;padding-top:clamp(36px,5vw,64px)">
 <h2 style="${H2};max-width:820px">Personal projects &amp; experiments.</h2>
@@ -480,8 +488,7 @@ function contactHTML() {
     { label: 'GITHUB', ic: 'github', value: 'GitHub', href: CONFIG.github },
     { label: 'SUBSTACK', ic: 'substack', value: 'Substack', href: CONFIG.substack }
   ].filter((l) => l.href).map((l) => `<a class="clink" href="${esc(l.href)}"${l.label === 'EMAIL' ? '' : ' target="_blank" rel="noopener"'}><span style="display:inline-flex;align-items:center;gap:12px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.16em;color:#E39B36">${icon(l.ic, 20)}${l.label}</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(20px,3.4vw,32px);letter-spacing:-.025em">${esc(l.value)} ↗</span></a>`).join('');
-  return `<section id="contact" aria-label="Contact" style="position:relative;background:#020405;overflow:hidden;padding:clamp(100px,14vw,170px) 24px">
-<div style="${SF.C2}"></div>
+  return `<section id="contact" aria-label="Contact" style="position:relative;overflow:hidden;padding:clamp(100px,14vw,170px) 24px">
 <div aria-hidden="true" style="position:absolute;left:50%;top:50%;width:min(90vw,820px);aspect-ratio:1/1;margin:calc(min(90vw,820px) / -2) 0 0 calc(min(90vw,820px) / -2);border-radius:50%;border:1px solid rgba(231,232,228,.1);animation:spin 70s linear infinite"><i style="position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#E39B36;box-shadow:0 0 14px #E39B36"></i></div>
 <div style="position:relative;max-width:760px;margin:0 auto;text-align:center">
 <h2 style="${H2.replace('clamp(36px,6vw,68px)', 'clamp(36px,6.4vw,72px)')}">Every good journey starts with a conversation.</h2>
@@ -498,11 +505,11 @@ function homeHTML() {
   const right = R.map((b) => `<div style="${b.box}"><i style="${b.inner}"></i></div>`).join('');
   const keys = DEST.map((d, i) => `<button type="button" class="key" data-i="${i}" style="--k:${i}" aria-label="${esc(d.t + ' — ' + d.s)}">
 <span style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span style="font-family:'DM Mono',monospace;font-size:13px;color:#E39B36;letter-spacing:.1em">${d.n}</span><span class="led"></span></span>
+<span class="kscope" aria-hidden="true">${navIcon(d.id)}</span>
 <span style="display:block;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px;letter-spacing:-.02em;margin-bottom:6px">${d.t}</span>
 <span style="display:block;font-size:12px;line-height:1.35;color:#aeb2ad">${d.s}</span></button>`).join('');
   const ring = [0, 0.8, 1.6].map((d) => `<i style="position:absolute;inset:0;border-radius:50%;border:2px solid #65B9D0;animation:ping 2.4s ease-out ${d}s infinite"></i>`).join('');
-  return `<div id="homeWrap" style="position:relative;height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#0a1012 0,#020405 70%)">
-${starsPlx('D', 'A', 'B', 'C', 'E')}
+  return `<div id="homeWrap" style="position:relative;height:100vh;overflow:hidden">
 ${shipsHTML()}
 <div id="beam" aria-hidden="true"></div>
 <section id="home" aria-label="Home" style="position:relative;overflow:hidden;background:transparent;touch-action:none">
@@ -542,8 +549,8 @@ function heroHTML() {
   const link = (href, label, ic) => href ? `<a class="hbtn" href="${esc(href)}"${label === 'Email' ? '' : ' target="_blank" rel="noopener"'}>${icon(ic)}${label}</a>` : '';
   const photo = `<img class="photo" src="${esc(CONFIG.photo)}" alt="Portrait of Andrea Mayo" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'Add ${esc(CONFIG.photo)}'}))">`;
   const corners = ['top:-1px;left:-1px;border-width:2px 0 0 2px', 'top:-1px;right:-1px;border-width:2px 2px 0 0', 'bottom:-1px;left:-1px;border-width:0 0 2px 2px', 'bottom:-1px;right:-1px;border-width:0 2px 2px 0'].map((c) => `<i style="position:absolute;${c};width:12px;height:12px;border-color:#65B9D0;border-style:solid"></i>`).join('');
-  return `<div class="tilt tilt-holo" style="position:relative;width:min(1040px,100%)">
-<div class="holocard" style="position:relative;padding:14px 26px 18px;border:1px solid rgba(101,185,208,.55);background:linear-gradient(rgba(101,185,208,.10),rgba(101,185,208,.03));box-shadow:0 0 40px rgba(101,185,208,.18),inset 0 0 40px rgba(101,185,208,.06);transform-origin:50% 100%;animation:holoIn 1.6s ease both">
+  return `<div style="position:relative;width:min(1040px,100%)">
+<div style="position:relative;padding:14px 26px 18px;border:1px solid rgba(101,185,208,.55);background:linear-gradient(rgba(9,28,36,.9),rgba(3,11,15,.86));box-shadow:0 0 40px rgba(101,185,208,.18),inset 0 0 40px rgba(101,185,208,.06);transform-origin:50% 100%;animation:holoIn 1.6s ease both">
 <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(101,185,208,.07) 0 1px,transparent 1px 3px)"></div>
 ${corners}
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 40px">
@@ -693,6 +700,7 @@ function startCrawl() {
 
 function enterHome({ instant }) {
   S.view = 'home';
+  setSky('home');
   main.innerHTML = homeHTML();
   dock.hidden = true; dockSpacer.hidden = true;
   S.descended = instant; S.holo = instant; S.hot = -1; S.active = -1;
@@ -724,8 +732,9 @@ function buildDock() {
   dock.innerHTML = `<nav class="docknav" aria-label="Navigation deck" style="width:100%;background:linear-gradient(#2c3230,#0f1211 40%,#050606);border-top:2px solid #8a918d;border-radius:50% 50% 0 0 / 30px 30px 0 0;padding:20px clamp(16px,4vw,56px) 10px;display:flex;flex-direction:column;gap:10px;box-shadow:0 -14px 34px rgba(0,0,0,.75)">
 <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:stretch">
 <button type="button" class="homebtn" data-i="-1" aria-label="Home — back to the start"><i aria-hidden="true" style="position:absolute;top:7px;width:6px;height:6px;border-radius:50%;background:#65B9D0;box-shadow:0 0 8px #65B9D0"></i><span style="margin-top:8px">HOME</span></button>
-${DEST.map((d, i) => `<button type="button" class="dkey" data-i="${i}" aria-label="${esc(d.t + ' — ' + d.s)}"><span style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;letter-spacing:-.01em">${d.t}</span><span class="led"></span></span></button>`).join('')}
+${DEST.map((d, i) => `<button type="button" class="dkey" data-i="${i}" aria-label="${esc(d.t + ' — ' + d.s)}"><span style="display:flex;justify-content:space-between;align-items:center;gap:8px">${navIcon(d.id)}<span style="margin-right:auto;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;letter-spacing:-.01em">${d.t}</span><span class="led"></span></span></button>`).join('')}
 </div>
+<div class="lamps" aria-hidden="true">${'<i></i>'.repeat(24)}</div>
 <div class="dockfoot" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.06em;color:#8d928e;border-top:1px solid rgba(231,232,228,.12);padding-top:8px"><span>Andrea Mayo © 2026</span><span style="display:inline-flex;align-items:center">${droidIcon}Built with curiosity. Navigated by MVP-8.</span></div>
 </nav>`;
   $$('button', dock).forEach((b) => b.addEventListener('click', () => travel(+b.dataset.i)));
@@ -747,6 +756,7 @@ function syncDockSpacer() {
 
 function enterSection(id) {
   S.view = id;
+  setSky(id);
   if (id === 'story') setTimeout(wireRoute, 0);
   clearTimeout(autoTimer); clearTimeout(holoTimer);
   main.innerHTML = SECTION[id]();
@@ -769,21 +779,62 @@ main.addEventListener('click', (e) => {
   });
 });
 
-/* cards lean toward the pointer and catch the light (mouse only) */
-let tilted = null;
-function untilt() { if (tilted) { tilted.style.removeProperty('transform'); tilted.classList.remove('is-tilted'); tilted = null; } }
-addEventListener('pointermove', (e) => {
-  if (e.pointerType !== 'mouse' || reduced()) return;
-  const el = e.target.closest && e.target.closest('.tilt');
-  if (el !== tilted) untilt();
-  if (!el) return;
-  const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-  const max = Math.min(4, 1500 / r.width);                       // wide cards lean less
-  tilted = el; el.classList.add('is-tilted');
-  el.style.transform = 'perspective(1100px) rotateX(' + ((0.5 - y) * max).toFixed(2) + 'deg) rotateY(' + ((x - 0.5) * max).toFixed(2) + 'deg) translateY(-3px)';
-  el.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); el.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-}, { passive: true });
-document.addEventListener('pointerleave', untilt);
+/* ================= star sky: one canvas behind every tab ================= */
+const SKY = (() => {
+  const cv = $('#sky'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, stars = [], light = false, mx = 0, my = 0, shoot = null, next = 4000;
+  const sprite = (rgb) => {
+    const c = document.createElement('canvas'); c.width = c.height = 32;
+    const g = c.getContext('2d'), r = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+    r.addColorStop(0, 'rgba(' + rgb + ',1)'); r.addColorStop(0.18, 'rgba(' + rgb + ',.9)'); r.addColorStop(0.4, 'rgba(' + rgb + ',.18)'); r.addColorStop(1, 'rgba(' + rgb + ',0)');
+    g.fillStyle = r; g.fillRect(0, 0, 32, 32); return c;
+  };
+  const NIGHT = [sprite('255,255,255'), sprite('160,215,240'), sprite('255,214,150')];
+  const DAY = [sprite('70,76,74'), sprite('46,120,140'), sprite('180,110,30')];
+  const size = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const r = rnd(97), n = Math.round(Math.min(520, W * H / 2600));
+    stars = Array.from({ length: n }, () => {
+      const z = Math.pow(r(), 2.4), k = r();
+      return { x: r() * W, y: r() * H, z, s: 1.6 + z * 9, c: k > 0.86 ? 2 : k > 0.66 ? 1 : 0, a: 0.35 + r() * 0.65, f: 0.4 + r() * 2, o: r() * 6.3, flare: z > 0.82 && r() > 0.4 };
+    });
+  };
+  const wrap = (v, m) => ((v % m) + m) % m;
+  const draw = (now) => {
+    const t = reduced() ? 0 : now / 1000, set = light ? DAY : NIGHT, sc = reduced() ? 0 : scrollY;
+    ctx.clearRect(0, 0, W, H);
+    for (const s of stars) {
+      const d = 0.15 + s.z, x = wrap(s.x - t * 3 * d - mx * 40 * d, W), y = wrap(s.y - sc * 0.12 * d - my * 26 * d, H);
+      const a = s.a * (0.72 + 0.28 * Math.sin(t * s.f + s.o)) * (light ? 0.55 : 1);
+      ctx.globalAlpha = a; ctx.drawImage(set[s.c], x - s.s / 2, y - s.s / 2, s.s, s.s);
+      if (s.flare) { ctx.globalAlpha = a * 0.45; ctx.drawImage(set[s.c], x - s.s * 1.5, y - 0.6, s.s * 3, 1.2); ctx.drawImage(set[s.c], x - 0.6, y - s.s * 1.5, 1.2, s.s * 3); }
+    }
+    if (!light && !reduced()) {                       // now and then, a shooting star
+      if (!shoot && now > next) shoot = { x: Math.random() * W * 0.8, y: Math.random() * H * 0.45, t: now };
+      if (shoot) {
+        const p = (now - shoot.t) / 900, hx = shoot.x + p * 320, hy = shoot.y + p * 130;
+        const g = ctx.createLinearGradient(hx - 120, hy - 49, hx, hy);
+        g.addColorStop(0, 'rgba(160,215,240,0)'); g.addColorStop(1, 'rgba(235,248,255,.9)');
+        ctx.globalAlpha = Math.max(0, Math.sin(Math.PI * Math.min(1, p))); ctx.strokeStyle = g; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(hx - 120, hy - 49); ctx.lineTo(hx, hy); ctx.stroke();
+        if (p >= 1) { shoot = null; next = now + 4000 + Math.random() * 7000; }
+      }
+    }
+    ctx.globalAlpha = 1;
+  };
+  const loop = (now) => { draw(now); if (!reduced()) requestAnimationFrame(loop); };
+  addEventListener('resize', () => { size(); if (reduced()) draw(0); });
+  addEventListener('scroll', () => { if (reduced()) draw(0); }, { passive: true });
+  addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; } }, { passive: true });
+  size(); requestAnimationFrame(loop);
+  return { theme(isLight) { light = isLight; if (reduced()) draw(0); } };
+})();
+function setSky(view) {
+  const light = view === 'story' || view === 'experience';
+  document.body.style.background = light ? '#F1F0EA' : view === 'projects' || view === 'portfolio' ? '#080A0B' : '#020405';
+  SKY.theme(light);
+}
 
 /* ================= travel (hyperspace) ================= */
 /* The jump: ~1.9s. Stars stretch into streaks that accelerate out of the center (0 to 1.0s), a white flash
