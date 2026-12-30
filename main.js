@@ -392,8 +392,8 @@ function storyHTML() {
   if (STORY.variant === 'tour') return `<section id="story" class="story1" aria-label="Her Story">
 ${planetHeader('repeating-linear-gradient(172deg,rgba(176,98,40,.16) 0 12px,transparent 12px 54px),radial-gradient(ellipse 80% 30vh at 50% 0,#e6cfa6 0,#d9bd90 28%,#cdb48e 52%,#e3d6bf 80%,#F1F0EA 100%)', '0 -2px 12px rgba(230,150,80,.45),0 -18px 60px rgba(215,125,60,.18)', '#F1F0EA', 'ORIGIN')}
 <div class="story1-grid"><div class="story1-text">
-<h2>Curious by nature. Organized by habit.</h2>
-<p>Curious enough to question everything, organized enough to fix it. Andrea went from economics to banking, building the tools and systems teams actually use. Now she is bringing that to Product, Strategy &amp; Ops.</p>
+<h2 class="pg-h">Curious by nature. Organized by habit.</h2>
+<p class="pg-p">Curious enough to question everything, organized enough to fix it. Andrea went from economics to banking, building the tools and systems teams actually use. Now she is bringing that to Product, Strategy &amp; Ops.</p>
 </div>${tourHTML()}</div></section>`;
   const orbit = ORBIT.map((o, i) => {
     const rad = o.a * Math.PI / 180;
@@ -449,9 +449,9 @@ ${secs}
   }).join('');
   return `<section id="projects" aria-label="How She Works" style="padding:0 24px clamp(40px,6vw,80px);${GRID_BG}">
 ${planetHeader('repeating-linear-gradient(176deg,rgba(0,0,0,.28) 0 10px,transparent 10px 40px),radial-gradient(ellipse 80% 30vh at 50% 0,#454a47 0,#2a2e2c 25%,#161918 55%,#0c0e0d 80%,#080A0B 100%)', '0 -2px 12px rgba(227,155,54,.5),0 -16px 60px rgba(227,155,54,.16)', '#080A0B', 'THE FORGE')}
-<div style="max-width:1180px;margin:0 auto;padding-top:clamp(36px,5vw,64px)">
-<h2 style="${H2};max-width:780px">How she approaches difficult problems.</h2>
-<p style="margin:0 0 56px;font-size:clamp(16px,2vw,19px);line-height:1.65;color:#b8bbb6;max-width:640px">The outcomes matter. So does the path to get there: understanding the problem, aligning people, making trade-offs, and learning from what happens next.</p>
+<div class="pg">
+<h2 class="pg-h">How she approaches difficult problems.</h2>
+<p class="pg-p" style="margin-bottom:56px;color:#b8bbb6">The outcomes matter. So does the path to get there: understanding the problem, aligning people, making trade-offs, and learning from what happens next.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:20px;align-items:start">${cards}</div>
 </div>
 </section>`;
@@ -474,9 +474,9 @@ function experienceHTML() {
   const edu = EDU.map((e) => `<div style="padding:20px 0;border-bottom:1px solid rgba(22,25,24,.2);display:flex;gap:16px;align-items:flex-start">${logoBadge(e.logo, 48, false)}<div style="min-width:0"><div style="${SG};font-weight:600;font-size:22px;letter-spacing:-.025em;line-height:1.15;margin-bottom:6px">${e.school}</div><div style="font-size:15px;color:#2f3432;line-height:1.5">${e.a}</div><div style="${MONO};font-size:12px;color:#666B68;margin-top:4px">${e.b}</div></div></div>`).join('');
   return `<section id="experience" aria-label="Experience" style="color:#161918;padding:0 24px clamp(40px,6vw,80px)">
 ${planetHeader('repeating-linear-gradient(174deg,rgba(100,135,160,.2) 0 12px,transparent 12px 50px),radial-gradient(ellipse 80% 30vh at 50% 0,#dfeaef 0,#c2d5df 30%,#bcd0da 55%,#dfe6e8 80%,#F1F0EA 100%)', '0 -2px 12px rgba(195,228,242,.6),0 -18px 60px rgba(150,200,225,.22)', '#F1F0EA', 'THE ARCHIVE')}
-<div style="max-width:1180px;margin:0 auto;padding-top:clamp(36px,5vw,64px)">
-<h2 style="${H2};max-width:880px">Product results, earned inside a bank.</h2>
-<p style="margin:0 0 64px;font-size:clamp(17px,2vw,20px);line-height:1.65;color:#2f3432;max-width:720px">Andrea doesn’t just analyze problems. She finds the real one, ships the fix with engineers, proves it worked, and gets people to use it. Six years of that across BCP, BBVA and EY, with the numbers to back it.</p>
+<div class="pg">
+<h2 class="pg-h">Product results, earned inside a bank.</h2>
+<p class="pg-p" style="margin-bottom:64px;color:#2f3432">Andrea doesn’t just analyze problems. She finds the real one, ships the fix with engineers, proves it worked, and gets people to use it. Six years of that across BCP, BBVA and EY, with the numbers to back it.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:56px;align-items:start">
 <ol style="list-style:none;margin:0;padding:0;position:relative"><i aria-hidden="true" style="position:absolute;left:19px;top:20px;bottom:20px;width:1px;background:#161918;opacity:.25"></i>${jobs}</ol>
 <div style="display:flex;flex-direction:column;gap:40px">
@@ -535,10 +535,11 @@ function wireSteps(stage, can, go) {
 function wireZoom() {
   const stage = $('#portfolio'); if (!stage) return;
   const slides = $$('.zs', stage), dots = $$('.tour-dots button', stage), sky = $('.ph-space', stage), n = slides.length;
-  let shown = 0, goal = 0, raf = 0;
+  let shown = 0, goal = 0, raf = 0;            // both keep counting; the slide is their remainder
+  const mod = (v) => ((v % n) + n) % n;
   const place = () => {
     slides.forEach((el, i) => {
-      const d = i - shown, a = Math.abs(d), still = reduced();
+      const d = mod(i - shown + n / 2) - n / 2, a = Math.abs(d), still = reduced();
       const scale = still ? 1 : d > 0 ? Math.max(0.25, 1 - 0.62 * d) : 1 - 1.5 * d;   // far away, or past the camera
       const op = Math.max(0, 1 - a * 1.35);
       el.style.transform = `scale(${scale.toFixed(3)})`;
@@ -546,10 +547,11 @@ function wireZoom() {
       el.style.filter = a < 0.01 ? 'none' : `blur(${Math.min(9, a * 9).toFixed(1)}px)`;
       el.style.visibility = op > 0 ? 'visible' : 'hidden';
       el.style.zIndex = String(d < 0 ? 3 : 2);
-      el.inert = i !== goal;
+      el.inert = i !== mod(goal);
     });
-    sky.style.transform = reduced() ? '' : `scale(${(1 + shown * 0.07).toFixed(3)})`;
-    dots.forEach((el, i) => el.setAttribute('aria-current', String(i === goal)));
+    const m = mod(shown), depth = m <= n - 1 ? m : (n - 1) * (n - m);      // the planet eases back out on the last step
+    sky.style.transform = reduced() ? '' : `scale(${(1 + depth * 0.07).toFixed(3)})`;
+    dots.forEach((el, i) => el.setAttribute('aria-current', String(i === mod(goal))));
   };
   let from = 0, t0 = 0;                       // timed, so the flight lasts the same on slow and fast screens
   const tick = (now) => {
@@ -559,16 +561,17 @@ function wireZoom() {
     place();
     raf = t < 1 ? requestAnimationFrame(tick) : 0;
   };
-  const to = (k) => {
-    const next = Math.max(0, Math.min(n - 1, k));
+  const to = (next) => {
     if (next === goal) return false;
     goal = next; from = shown; t0 = performance.now();
     if (reduced()) { shown = goal; place(); } else if (!raf) raf = requestAnimationFrame(tick);
     return true;
   };
-  wireSteps(stage, (dir) => (dir > 0 ? goal < n - 1 : goal > 0), (dir) => to(goal + dir));
-  dots.forEach((el, i) => el.addEventListener('click', () => to(i)));
-  $$('[data-go]', stage).forEach((el) => el.addEventListener('click', () => to(+el.dataset.go)));
+  wireSteps(stage, () => true, (dir) => to(goal + dir));
+  // dots and thumbnails take the short way round, zooming forward on a tie
+  const jump = (k) => { const f = mod(k - goal); return to(goal + (f > n / 2 ? f - n : f)); };
+  dots.forEach((el, i) => el.addEventListener('click', () => jump(i)));
+  $$('[data-go]', stage).forEach((el) => el.addEventListener('click', () => jump(+el.dataset.go)));
   place();
 }
 
@@ -583,8 +586,8 @@ ${Array.isArray(s.d) ? `<dl>${s.d.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</d
   return `<section id="portfolio" class="pf1" aria-label="Portfolio" style="${GRID_BG}">
 ${planetHeader('repeating-linear-gradient(170deg,rgba(101,185,208,.14) 0 10px,transparent 10px 44px),radial-gradient(ellipse 80% 30vh at 50% 0,#33808a 0,#1f5663 25%,#133a46 50%,#0c242d 76%,#080A0B 100%)', '0 -2px 12px rgba(101,185,208,.6),0 -18px 60px rgba(101,185,208,.2)', '#080A0B', 'THE WORKBENCH')}
 <div class="zoom">
-<div class="zs zs-intro"><h2>Personal projects &amp; experiments.</h2>
-<p>A home for prototypes, apps, games, and experiments built while learning about product development, AI, and technology.</p>
+<div class="zs zs-intro"><h2 class="pg-h">Personal projects &amp; experiments.</h2>
+<p class="pg-p">A home for prototypes, apps, games, and experiments built while learning about product development, AI, and technology.</p>
 <div class="zs-peek">${peek}</div></div>
 ${projects}
 </div>
@@ -601,10 +604,10 @@ function contactHTML() {
   ].filter((l) => l.href).map((l) => `<a class="clink" href="${esc(l.href)}"${l.label === 'EMAIL' ? '' : ' target="_blank" rel="noopener"'}><span style="display:inline-flex;align-items:center;gap:12px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.16em;color:#E39B36">${icon(l.ic, 20)}${l.label}</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(20px,3.4vw,32px);letter-spacing:-.025em">${esc(l.value)} ↗</span></a>`).join('');
   return `<section id="contact" aria-label="Contact" style="position:relative;overflow:hidden;padding:clamp(100px,14vw,170px) 24px">
 <div aria-hidden="true" style="position:absolute;left:50%;top:50%;width:min(90vw,820px);aspect-ratio:1/1;margin:calc(min(90vw,820px) / -2) 0 0 calc(min(90vw,820px) / -2);border-radius:50%;border:1px solid rgba(231,232,228,.1);animation:spin 70s linear infinite"><i style="position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#E39B36;box-shadow:0 0 14px #E39B36"></i></div>
-<div style="position:relative;max-width:760px;margin:0 auto;text-align:center">
-<h2 style="${H2.replace('clamp(36px,6vw,68px)', 'clamp(36px,6.4vw,72px)')}">Every good journey starts with a conversation.</h2>
-<p style="margin:0 auto 48px;font-size:clamp(16px,2vw,19px);line-height:1.65;color:#b8bbb6;max-width:520px">Andrea is always glad to meet curious people working on meaningful problems. Reach out any time.</p>
-<div style="display:flex;flex-direction:column;border-top:1px solid rgba(231,232,228,.18);text-align:left">${links}</div>
+<div class="pg" style="position:relative;padding-top:0">
+<h2 class="pg-h">Every good journey starts with a conversation.</h2>
+<p class="pg-p" style="margin-bottom:48px;color:#b8bbb6">Andrea is always glad to meet curious people working on meaningful problems. Reach out any time.</p>
+<div style="display:flex;flex-direction:column;border-top:1px solid rgba(231,232,228,.18);max-width:760px">${links}</div>
 </div>
 </section>`;
 }
