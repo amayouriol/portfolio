@@ -338,27 +338,20 @@ function tourHTML() {
 <h3>${c.t}</h3>
 <p>${c.p}</p>
 <span class="scr-tag">${c.l}</span></article>`).join('');
-  return `<div class="tour" id="tour" style="--n:${CHAPTERS.length}">
+  return `<div class="tour" id="tour">
 <div class="tour-pin" tabindex="0" role="group" aria-label="Chapters. Scroll, swipe sideways or use the left and right arrow keys.">
 <div class="tour-floor" aria-hidden="true"></div>
 <div class="tour-ring">${screens}</div>
 <div class="tour-beam" aria-hidden="true"></div><div class="tour-emit" aria-hidden="true"></div>
-<div class="tour-hud" aria-hidden="true"><span class="tour-dots">${CHAPTERS.map(() => '<i></i>').join('')}</span><span class="tour-hint">SCROLL TO TURN ⟷</span></div>
+<div class="tour-hud"><span class="tour-dots">${CHAPTERS.map((c) => `<button type="button" aria-label="Chapter ${c.n}: ${esc(c.t)}"></button>`).join('')}</span><span class="tour-hint" aria-hidden="true">SCROLL TO TURN ⟷</span></div>
 </div></div>`;
 }
 
 function wireTour() {
   const root = $('#tour'); if (!root) return;
-  if (reduced()) { root.classList.add('flat'); return; }
-  const pin = $('.tour-pin', root), scr = $$('.scr', root), dots = $$('.tour-dots i', root), n = CHAPTERS.length;
-  const span = () => Math.max(1, root.offsetHeight - pin.offsetHeight);
-  const top = () => root.getBoundingClientRect().top + scrollY;
+  const stage = $('#story'), pin = $('.tour-pin', root), scr = $$('.scr', root), dots = $$('.tour-dots button', root), n = CHAPTERS.length;
   let shown = 0, goal = 0, raf = 0;
-  const smooth = (v) => v * v * (3 - 2 * v);
-  const read = () => {                       // each chapter rests in front for a while, then turns
-    const p = Math.max(0, Math.min(1, (scrollY - top()) / span())) * (n - 1), k = Math.floor(p);
-    goal = k + smooth(Math.max(0, Math.min(1, (p - k - 0.2) / 0.6)));
-  };
+  const size = () => { const h = Math.min(470, pin.clientHeight - 112) + 'px'; scr.forEach((el) => { el.style.height = h; }); };
   const place = () => {
     const w = scr[0].offsetWidth, R = w * 1.25;
     scr.forEach((el, i) => {
@@ -367,36 +360,70 @@ function wireTour() {
       el.style.opacity = Math.max(0, 1 - a * (a < 1 ? 0.55 : 0.6)).toFixed(3);
       el.style.zIndex = String(10 - Math.round(a));
       el.classList.toggle('front', a < 0.5);
+      el.setAttribute('aria-hidden', String(i !== goal));
     });
-    dots.forEach((el, i) => el.classList.toggle('on', i === Math.round(shown)));
+    dots.forEach((el, i) => el.setAttribute('aria-current', String(i === goal)));
   };
   const tick = () => {
-    shown += (goal - shown) * 0.16;
+    if (!root.isConnected) return;
+    shown += (goal - shown) * 0.12;
     if (Math.abs(goal - shown) < 0.002) shown = goal;
     place();
     raf = shown === goal ? 0 : requestAnimationFrame(tick);
   };
-  const update = () => { if (!root.isConnected) { removeEventListener('scroll', update); removeEventListener('resize', update); return; } read(); if (!raf) raf = requestAnimationFrame(tick); };
-  addEventListener('scroll', update, { passive: true });
-  addEventListener('resize', update);
+  // returns false at either end, so a short screen can still scroll the page there
+  const go = (k) => {
+    const next = Math.max(0, Math.min(n - 1, k));
+    if (next === goal) return false;
+    goal = next;
+    if (reduced()) { shown = goal; place(); } else if (!raf) raf = requestAnimationFrame(tick);
+    return true;
+  };
 
-  // sideways gestures drive the same scroll position
-  const turn = (px) => scrollBy({ top: px, behavior: 'instant' });
-  pin.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); turn(e.deltaX * 1.5); } }, { passive: false });
-  let lx = null;
-  pin.addEventListener('pointerdown', (e) => { if (!e.button) lx = e.clientX; });
-  pin.addEventListener('pointermove', (e) => { if (lx === null || !(e.buttons & 1)) return; turn((lx - e.clientX) * 2.2); lx = e.clientX; });
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => pin.addEventListener(t, () => { lx = null; }));
-  pin.addEventListener('keydown', (e) => {
-    const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!dir) return;
-    e.preventDefault();
-    const k = Math.max(0, Math.min(n - 1, Math.round(goal) + dir));
-    scrollTo({ top: top() + span() * k / (n - 1), behavior: 'smooth' });
+  // one wheel or trackpad gesture turns one screen (its momentum tail is ignored)
+  let sum = 0, last = 0, locked = 0;
+  stage.addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    const now = performance.now(), fresh = now - last > 180; last = now;
+    const inside = (d > 0 && goal < n - 1) || (d < 0 && goal > 0);
+    if (inside || !fresh) e.preventDefault();
+    if (now < locked) return;
+    if (fresh) sum = 0;
+    sum += d * (e.deltaMode === 1 ? 30 : 1);
+    if (Math.abs(sum) < 30) return;
+    if (go(goal + Math.sign(sum))) locked = now + 750;
+    sum = 0;
+  }, { passive: false });
+  let sx = null, sy = 0;
+  stage.addEventListener('pointerdown', (e) => { if (!e.button && !e.target.closest('button,a')) { sx = e.clientX; sy = e.clientY; } });
+  stage.addEventListener('pointerup', (e) => {
+    if (sx === null) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy, d = Math.abs(dx) > Math.abs(dy) ? dx : dy; sx = null;
+    if (Math.abs(d) > 40) go(goal - Math.sign(d));
   });
-  read(); shown = goal; place();
+  stage.addEventListener('pointercancel', () => { sx = null; });
+  const keys = (e) => {
+    if (!root.isConnected) { removeEventListener('keydown', keys); return; }
+    if (dock.contains(e.target)) return;
+    const dir = e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp' ? -1 : 0;
+    if (dir && go(goal + dir)) e.preventDefault();
+  };
+  addEventListener('keydown', keys);
+  dots.forEach((el, i) => el.addEventListener('click', () => go(i)));
+  const onResize = () => { if (!root.isConnected) { removeEventListener('resize', onResize); return; } size(); place(); };
+  addEventListener('resize', onResize);
+  size(); place();
 }
 
 function storyHTML() {
+  // everything on one screen: the planet behind, the introduction on one side, the turning hologram on the other
+  if (STORY.variant === 'tour') return `<section id="story" class="story1" aria-label="Her Story">
+${planetHeader('repeating-linear-gradient(172deg,rgba(176,98,40,.16) 0 12px,transparent 12px 54px),radial-gradient(ellipse 80% 30vh at 50% 0,#e6cfa6 0,#d9bd90 28%,#cdb48e 52%,#e3d6bf 80%,#F1F0EA 100%)', '0 -2px 12px rgba(230,150,80,.45),0 -18px 60px rgba(215,125,60,.18)', '#F1F0EA', 'ORIGIN')}
+<div class="story1-grid"><div class="story1-text">
+<h2>Curious by nature. Organized by habit.</h2>
+<p>Curious enough to question everything, organized enough to fix it. Andrea went from economics to banking, building the tools and systems teams actually use. Now she is bringing that to Product, Strategy &amp; Ops.</p>
+</div>${tourHTML()}</div></section>`;
   const orbit = ORBIT.map((o, i) => {
     const rad = o.a * Math.PI / 180;
     const pos = st({ position: 'absolute', left: (50 + o.r * Math.cos(rad)) + '%', top: (50 + o.r * Math.sin(rad)) + '%', transform: 'translate(-50%,-50%)', display: 'flex', alignItems: 'center', gap: 6, flexDirection: 'column' });

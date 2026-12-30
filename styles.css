@@ -269,13 +269,19 @@ button{font:inherit}
 @media (max-width:640px){.dkey .nico{display:none}}
 
 /* ---- Her Story: hologram screens that turn as you scroll ---- */
-.tour{position:relative;height:calc(100vh + (var(--n) - 1) * 75vh);width:100vw;margin-left:calc(50% - 50vw)}
-.tour-pin{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;perspective:1400px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.story1{position:relative;height:calc(100vh - 46px);height:calc(100dvh - 46px);min-height:540px;overflow:hidden;color:#161918}
+.story1 .ph-wrap{position:absolute;left:0;right:0;top:0;height:64%;margin:0}
+.story1-grid{position:relative;z-index:1;height:100%;max-width:1360px;margin:0 auto;padding:0 clamp(16px,3vw,48px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:minmax(0,1fr);gap:16px}
+.story1-text{align-self:center;padding-top:14vh}
+.story1-text h2{margin:0 0 20px;font:600 clamp(32px,4.2vw,58px)/1 'Space Grotesk',sans-serif;letter-spacing:-.04em}
+.story1-text p{margin:0;max-width:520px;font-size:clamp(15px,1.4vw,19px);line-height:1.6;color:#2f3432}
+.tour{position:relative;min-width:0;min-height:0}
+.tour-pin{position:relative;height:100%;overflow:hidden;perspective:1400px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .tour-pin:active{cursor:grabbing}
 .tour-pin:focus-visible{outline-offset:-6px}
-.tour-floor{position:absolute;left:-25%;width:150%;bottom:-24%;height:56%;transform:perspective(500px) rotateX(68deg);background:repeating-linear-gradient(90deg,rgba(40,120,145,.3) 0 1px,transparent 1px 64px),repeating-linear-gradient(0deg,rgba(40,120,145,.3) 0 1px,transparent 1px 64px);-webkit-mask-image:radial-gradient(closest-side,#000 25%,transparent);mask-image:radial-gradient(closest-side,#000 25%,transparent)}
-.tour-ring{position:absolute;left:50%;top:calc(50% - 40px);width:0;height:0;transform-style:preserve-3d}
-.scr{position:absolute;left:0;top:0;width:min(560px,86vw);height:min(500px,calc(100vh - 200px));display:flex;flex-direction:column;gap:14px;padding:24px 30px 26px;color:#0b2b36;border:1px solid rgba(33,128,156,.65);border-radius:4px;background:repeating-linear-gradient(0deg,rgba(33,128,156,.075) 0 1px,transparent 1px 4px),linear-gradient(160deg,rgba(225,248,253,.93),rgba(176,224,237,.82));box-shadow:0 0 0 5px rgba(101,185,208,.14),0 0 46px rgba(56,160,190,.45),inset 0 0 50px rgba(101,185,208,.3);backface-visibility:hidden}
+.tour-floor{display:none;position:absolute;left:-25%;width:150%;bottom:-24%;height:56%;transform:perspective(500px) rotateX(68deg);background:repeating-linear-gradient(90deg,rgba(40,120,145,.3) 0 1px,transparent 1px 64px),repeating-linear-gradient(0deg,rgba(40,120,145,.3) 0 1px,transparent 1px 64px);-webkit-mask-image:radial-gradient(closest-side,#000 25%,transparent);mask-image:radial-gradient(closest-side,#000 25%,transparent)}
+.tour-ring{position:absolute;left:50%;top:calc(50% - 26px);width:0;height:0;transform-style:preserve-3d}
+.scr{position:absolute;left:0;top:0;width:min(520px,80vw);height:440px;display:flex;flex-direction:column;gap:14px;padding:24px 30px 26px;color:#0b2b36;border:1px solid rgba(33,128,156,.65);border-radius:4px;background:repeating-linear-gradient(0deg,rgba(33,128,156,.075) 0 1px,transparent 1px 4px),linear-gradient(160deg,rgba(225,248,253,.93),rgba(176,224,237,.82));box-shadow:0 0 0 5px rgba(101,185,208,.14),0 0 46px rgba(56,160,190,.45),inset 0 0 50px rgba(101,185,208,.3);backface-visibility:hidden}
 .scr .hc{border-color:#1d7d99;width:18px;height:18px}
 .scr-head{display:flex;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid rgba(29,125,153,.4);font:10.5px 'DM Mono',monospace;letter-spacing:.18em;color:#14667e}
 .scr-art{flex:1;min-height:0;display:grid;place-items:center;color:#14667e}
@@ -285,21 +291,27 @@ button{font:inherit}
 .scr-tag{align-self:flex-start;padding:7px 12px;border:1px solid #1d7d99;background:rgba(29,125,153,.1);font:12px 'DM Mono',monospace;letter-spacing:.06em;color:#0b4a5e}
 .scr.front{animation:scrFlick 5s steps(1) infinite}
 @keyframes scrFlick{0%,93%,97%,100%{filter:none}95%{filter:brightness(1.07) saturate(1.2)}}
-.tour-beam{position:absolute;left:50%;bottom:78px;width:min(560px,86vw);height:120px;transform:translateX(-50%);clip-path:polygon(43% 100%,57% 100%,100% 0,0 0);background:linear-gradient(to top,rgba(56,160,190,.5),rgba(101,185,208,.04));pointer-events:none;z-index:0}
+.tour-beam{position:absolute;left:50%;bottom:52px;width:min(520px,80vw);height:80px;transform:translateX(-50%);clip-path:polygon(43% 100%,57% 100%,100% 0,0 0);background:linear-gradient(to top,rgba(56,160,190,.5),rgba(101,185,208,.04));pointer-events:none;z-index:0}
 .tour-ring{z-index:1}
-.tour-emit{position:absolute;left:50%;bottom:66px;width:150px;height:24px;margin-left:-75px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#effdff 0,#65B9D0 22%,#22363d 44%,#8b928f 62%,#2a3032 100%);box-shadow:0 0 26px 6px rgba(56,160,190,.45),0 5px 0 #171c1d,0 12px 20px rgba(60,35,10,.35)}
-.tour-hud{position:absolute;left:0;right:0;bottom:44px;display:none}
-.tour-hud{display:flex;justify-content:center;gap:16px;align-items:center;bottom:49px;z-index:2;font:10.5px 'DM Mono',monospace;letter-spacing:.2em;color:#56605d}
-.tour-dots{display:inline-flex;gap:7px}
-.tour-dots i{width:8px;height:8px;border-radius:50%;background:rgba(22,25,24,.22);transition:all .3s}
-.tour-dots i.on{width:22px;border-radius:5px;background:#1d7d99}
-.tour.flat{height:auto;width:auto;margin:0}
-.tour.flat .tour-pin{position:static;height:auto;cursor:auto;overflow:visible}
-.tour.flat .tour-ring{position:static;width:auto;height:auto;display:flex;flex-direction:column;align-items:center;gap:24px}
-.tour.flat .scr{position:relative;height:auto}
-.tour.flat .tour-floor,.tour.flat .tour-beam,.tour.flat .tour-emit,.tour.flat .tour-hud{display:none}
-@media (max-width:640px){.scr{height:min(520px,calc(100vh - 190px));padding:18px 18px 20px;gap:10px}.scr-head span:last-child,.tour-hint{display:none}}
-@media (max-height:640px){.scr-art{display:none}}
+.tour-emit{position:absolute;left:50%;bottom:40px;width:150px;height:24px;margin-left:-75px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#effdff 0,#65B9D0 22%,#22363d 44%,#8b928f 62%,#2a3032 100%);box-shadow:0 0 26px 6px rgba(56,160,190,.45),0 5px 0 #171c1d,0 12px 20px rgba(60,35,10,.35)}
+.tour-hud{position:absolute;left:0;right:0;bottom:8px;z-index:2;display:flex;justify-content:center;gap:14px;align-items:center;font:10.5px 'DM Mono',monospace;letter-spacing:.2em;color:#56605d}
+.tour-dots{display:inline-flex;gap:4px}
+.tour-dots button{width:22px;height:22px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.tour-dots button::after{content:"";width:8px;height:8px;border-radius:5px;background:rgba(22,25,24,.25);transition:all .3s}
+.tour-dots button[aria-current="true"]::after{width:22px;background:#1d7d99}
+@media (max-width:860px){
+.story1 .ph-wrap{height:36%}
+.story1-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:6px}
+.story1-text{align-self:end;padding-top:clamp(64px,11vh,110px)}
+.story1-text h2{margin-bottom:8px;font-size:clamp(26px,7.4vw,40px)}
+.story1-text p{font-size:14px;line-height:1.5}
+.tour-pin{margin:0 -16px;-webkit-mask-image:none;mask-image:none}
+.scr{padding:16px 18px;gap:8px}
+.scr h3{font-size:23px}
+.scr p{font-size:14px;line-height:1.5}
+.scr-head span:last-child,.tour-hint{display:none}
+}
+@media (max-height:700px){.scr-art{display:none}.scr{gap:6px}}
 
 /* ---- the console folds into a slim bar ---- */
 .dock .docknav{transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s}
@@ -318,8 +330,7 @@ button{font:inherit}
 .minibar:hover .up{color:#E8C943}
 @media (max-width:640px){.minibar{gap:10px;padding:0 10px;font-size:10px}.perch{right:8px;width:58px;height:58px;bottom:38px}}
 /* soft sand under the projector, so the screens stay on the planet */
-.tour-pin::before{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;pointer-events:none;background:radial-gradient(75% 70% at 12% 108%,rgba(186,134,82,.55),rgba(186,134,82,.22) 60%,transparent 74%),radial-gradient(80% 62% at 88% 110%,rgba(170,112,66,.5),rgba(170,112,66,.18) 62%,transparent 76%),linear-gradient(transparent,rgba(214,172,120,.28))}
-.tour.flat .tour-pin::before{display:none}
+.story1::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;pointer-events:none;background:radial-gradient(75% 70% at 12% 108%,rgba(186,134,82,.55),rgba(186,134,82,.22) 60%,transparent 74%),radial-gradient(80% 62% at 88% 110%,rgba(170,112,66,.5),rgba(170,112,66,.18) 62%,transparent 76%),linear-gradient(transparent,rgba(214,172,120,.28))}
 
 /* stars stay in the sky above each horizon, never on the planet */
 .ph-stars{position:absolute;inset:0;display:block}
