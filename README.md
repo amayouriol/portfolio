@@ -54,7 +54,7 @@ The site is served by GitHub Pages from the `main` branch, root folder. Push to 
 
 ## Accessibility and motion
 
-- In every section the navigation deck folds into a slim bar (with MVP-8 walking along it) and opens on hover, tap or keyboard.
+- In every section the navigation deck folds into a slim bar (with MVP-8 perched on its right corner) and opens on hover, tap or keyboard.
 - A skip link, labelled sections, keyboard focus styles and `aria-expanded` on all toggles.
 - Respects `prefers-reduced-motion`: the crawl and animations are skipped and the skill chips stay still.
 
