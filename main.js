@@ -96,34 +96,40 @@ const PROJECTS = [
 
 const JOBS = [
   { logo: 'bcp', org: 'BCP · 2025–2026', role: 'Deputy Manager, Credit Risk', items: [
-    'Owned a new cash flow module from user research to launch. ~2,500 people used it.',
-    'Defined 4 AI agents and led 5 engineers to build them. Client response time fell from 15 days to 5.',
-    'Set the strategy for a $365M portfolio: lending up 38%, bad loans down from 6.54% to 2.96%.'
+    'Raised the need in user research, then owned a new cash flow module end to end with a team of 4 over ~10 months. ~2,500 people used it, covering 50% of the loan book.',
+    'As product owner, defined 4 AI agents and led 5 engineers through 10+ test rounds. A 3-month pilot with 20 officers cut client response time from 15 days to 5.',
+    'Designed a staged funding plan that let a fintech in the group launch its first credit card. The CFO approved it as funding grew from $7M to $150M.',
+    'Turned 70+ client conversations into an early-warning flag that reached 30 at-risk clients before they asked. None has defaulted.',
+    'Set the growth strategy for a $365M portfolio: lending up 38% in a year, bad loans down from 6.54% to 2.96%.'
   ] },
   { logo: 'bcp', org: 'BCP · 2023–2025', role: 'Assistant Manager, Credit Risk', items: [
-    'Led 7 people to build a dashboard. Reporting went from 60 days to 5.',
-    'Improved the CRM with design and IT. Live logging rose from 20% to 50% in a month.',
-    'Wrote lending rules for digital companies. The segment tripled.'
+    'Led 7 people to ship a dashboard that replaced team spreadsheets. Reporting went from 60 days to 5, with 80+ users and an internal NPS of 94.',
+    'Redesigned the CRM with a UX designer and IT, shipping 15 fixes. Real-time logging rose from 20% to 50% in the first month.',
+    'Gave every client a dedicated analyst across a 100-person credit division, cutting analysis time by 7 days.',
+    'Wrote lending criteria for digital companies with no credit history. The segment tripled with no material defaults.'
   ] },
   { logo: 'bcp', org: 'BCP · 2021–2023', role: 'Deputy Assistant Manager', items: [
-    'Built rules so sales could approve deals under $40K. Volume grew 2.5x.',
-    'Rewrote a 10-page approval policy. Monthly volume grew 41% the next year.'
+    'Built rules on 7 variables so sales could approve deals under $40K on their own. Volume grew 2.5x and defaults stayed at 2.8% against a 3.5% target.',
+    'Rewrote a 10-page approval policy with sales, data, legal and product. Monthly volume grew 41% the following year.',
+    'The only analyst to win approval authority, which moved responses from next-day to same-day.',
+    'Designed and taught a week-long financial analysis course for commercial teams.'
   ] },
   { logo: 'bcp', org: 'BCP · 2020–2021', role: 'Analyst', items: [
-    'Named best analyst of the semester after three months.',
-    'Caught a debt risk before it showed in the financials, then restructured it.'
+    'Named best analyst of the semester three months into the role.',
+    'Spotted a mismatch between 12-month debt and a client’s 3-year contracts before it showed in the financials, then restructured the debt.'
   ] },
   { logo: 'bbva', org: 'BBVA · 2020', role: 'Business Analyst', items: [
-    'Structured relief loans for 10 clients, who moved all their financing to the bank.'
+    'Raced a capped government relief pool by modeling cash flows live on client calls, structuring loans for 10 clients who then placed all their financing with the bank.'
   ] },
   { logo: 'ey', org: 'EY · 2018–2020', role: 'Transfer Pricing', items: [
-    'Wrote transfer pricing reports for large Peruvian groups and multinationals.'
+    'Built transfer pricing documentation for some of Peru’s largest economic groups and multinationals.',
+    'Learned to structure ambiguous questions, analyze businesses and communicate clear conclusions.'
   ] }
 ];
 const CAPS = ['Problem framing', 'Analytical thinking', 'Cross-functional leadership', 'Execution', 'Building with AI', 'Executive communication'];
 const VOLUNTEER = [
   { logo: 'assets/logos/wif.png', org: 'Women in Finance', role: 'Product Manager, Volunteer', when: '2025–2026',
-    text: 'Built a recruiting portal for a 12-person nonprofit with AI coding tools. Mentee selection went from 20+ days to about 10.'
+    text: 'Built a recruiting portal for a 12-person nonprofit with AI coding tools. Applications, reviews, interviews and mentor matching now run in one place, and mentee selection went from 20+ days to about 10.'
   }
 ];
 const EDU = [
@@ -468,25 +474,46 @@ ${tabbed(secs.map((s) => s[0]), secs.map((s) => `<p>${esc(s[1])}</p>`), 'Case st
   });
 }
 
-/* Experience: one ordered page. Work, skills, volunteering and education each get their own labelled section. */
+/* Experience: a timeline that lights up as you scroll, with skills in their own column beside it. */
 function experienceHTML() {
   const bullets = (items) => `<ul class="pts">${items.map((t) => `<li>${t}</li>`).join('')}</ul>`;
-  const firms = [['bcp', 'BCP', '2020–2026'], ['bbva', 'BBVA', '2020'], ['ey', 'EY', '2018–2020']];
-  const work = firms.map(([logo, name, when]) => `<div class="xp-card xp-firm">
-<div class="xp-co">${logoBadge(logo, 52)}<b>${name}</b><span class="when">${when}</span></div>
-<div class="xp-roles">${JOBS.filter((j) => j.logo === logo).map((r) => `<div class="xp-role"><h4>${r.role}</h4><span class="when">${r.org}</span>${bullets(r.items)}</div>`).join('')}</div></div>`).join('');
+  const item = (badge, body) => `<div class="tl-item"><span class="tl-node">${badge}</span><div class="xp-card">${body}</div></div>`;
+  const part = (k, t, rows) => `<section class="tl-part" id="xp-${k}" aria-labelledby="xp-${k}-h"><h3 class="xp-h" id="xp-${k}-h">${t}</h3>${rows}</section>`;
+  const work = JOBS.map((j) => item(logoBadge(j.logo, 44), `<span class="when">${j.org}</span><h4>${j.role}</h4>${bullets(j.items)}`)).join('');
+  const vol = VOLUNTEER.map((v) => item('<span class="logo tl-wif">WIF</span>', `<span class="when">${v.org} · ${v.when}</span><h4>${v.role}</h4><div class="xp-vol"><img class="wif" src="${v.logo}" alt="${esc(v.org)}" width="120" loading="lazy"><p>${v.text}</p></div>`)).join('');
+  const edu = EDU.map((e) => item(logoBadge(e.logo, 44, false), `<span class="when">${e.b}</span><h4>${e.school}</h4><p>${e.a}</p>`)).join('');
   const caps = CAPS.map((c, i) => `<li class="chip" style="--i:${i}">${c}</li>`).join('');
-  const skills = `<div id="skills" class="hp-unit"><div class="hp-field"><div class="hp-cone" aria-hidden="true"></div><div class="hp-globe" aria-hidden="true"><i></i><i></i><i></i><i></i></div><ul class="chips">${caps}</ul></div><div class="hp-base" aria-hidden="true"><i></i></div></div>`;
-  const vol = VOLUNTEER.map((v) => `<div class="xp-card xp-vol"><img class="wif" src="${v.logo}" alt="${esc(v.org)}" width="130" loading="lazy"><div><h4>${v.role}</h4><span class="when">${v.org} · ${v.when}</span><p>${v.text}</p></div></div>`).join('');
-  const edu = `<div class="xp-schools">${EDU.map((e) => `<div class="xp-card">${logoBadge(e.logo, 48, false)}<h4>${e.school}</h4><p>${e.a}</p><span class="when">${e.b}</span></div>`).join('')}</div>`;
-  const parts = [['work', 'Work', work], ['skills', 'Skills', skills], ['volunteering', 'Volunteering', vol], ['education', 'Education', edu]];
   return `<section id="experience" class="xp ice" aria-label="Experience">
 ${planetHeader('repeating-linear-gradient(174deg,rgba(100,135,160,.2) 0 12px,transparent 12px 50px),radial-gradient(ellipse 80% 30vh at 50% 0,#dfeaef 0,#c2d5df 30%,#bcd0da 55%,#d6e3ea 80%,#DFEAF0 100%)', '0 -2px 12px rgba(195,228,242,.6),0 -18px 60px rgba(150,200,225,.22)', '#DFEAF0', 'THE ARCHIVE')}
 <div class="pf-head"><h2 class="pg-h">Product results, earned inside a bank.</h2>
 <p class="pg-p">Andrea doesn’t just analyze problems. She finds the real one, ships the fix with engineers, proves it worked, and gets people to use it. Six years of that across BCP, BBVA and EY, with the numbers to back it.</p>
-<nav class="xp-nav" aria-label="Experience sections">${parts.map(([k, t]) => `<button type="button" data-jump="xp-${k}">${t}</button>`).join('')}</nav></div>
-<div class="xp-body">${parts.map(([k, t, body]) => `<section class="xp-part" id="xp-${k}" aria-labelledby="xp-${k}-h"><h3 class="xp-h" id="xp-${k}-h">${t}</h3>${body}</section>`).join('')}</div>
+<nav class="xp-nav" aria-label="Experience sections">${[['work', 'Work'], ['volunteering', 'Volunteering'], ['education', 'Education'], ['skills', 'Skills']].map(([k, t]) => `<button type="button" data-jump="xp-${k}">${t}</button>`).join('')}</nav></div>
+<div class="xp-body">
+<div class="tl"><i class="tl-line" aria-hidden="true"><i class="tl-fill"></i></i>${part('work', 'Work', work)}${part('volunteering', 'Volunteering', vol)}${part('education', 'Education', edu)}</div>
+<aside class="xp-side" id="xp-skills" aria-labelledby="xp-skills-h"><h3 class="xp-h" id="xp-skills-h">Skills</h3>
+<div id="skills" class="hp-unit"><div class="hp-field"><div class="hp-cone" aria-hidden="true"></div><div class="hp-globe" aria-hidden="true"><i></i><i></i><i></i><i></i></div><ul class="chips">${caps}</ul></div><div class="hp-base" aria-hidden="true"><i></i></div></div></aside>
+</div>
 </section>`;
+}
+/* the line fills as you read; each stop lights up once the line reaches it */
+function wireTimeline() {
+  const page = $('#experience'); if (!page) return;
+  const rail = $('.tl-line', page), fill = $('.tl-fill', page), stops = $$('.tl-item', page);
+  const draw = () => {
+    if (!page.isConnected) { removeEventListener('scroll', draw); removeEventListener('resize', draw); return; }
+    const r = rail.getBoundingClientRect(), end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    const reach = end ? r.height : Math.max(0, Math.min(r.height, innerHeight * 0.7 - r.top));
+    fill.style.height = reach + 'px';
+    stops.forEach((el) => {
+      const top = el.getBoundingClientRect().top;
+      if (top < innerHeight - 60) el.classList.add('seen');
+      el.classList.toggle('lit', top + 22 - r.top <= reach);
+    });
+  };
+  page.classList.add('live');
+  addEventListener('scroll', draw, { passive: true });
+  addEventListener('resize', draw);
+  draw();
 }
 
 /* One-screen sections: one wheel, trackpad, swipe or arrow-key gesture moves one step.
@@ -613,12 +640,12 @@ function contactHTML() {
     { label: 'GITHUB', ic: 'github', value: 'GitHub', href: CONFIG.github },
     { label: 'SUBSTACK', ic: 'substack', value: 'Substack', href: CONFIG.substack }
   ].filter((l) => l.href).map((l) => `<a class="clink" href="${esc(l.href)}"${l.label === 'EMAIL' ? '' : ' target="_blank" rel="noopener"'}><span style="display:inline-flex;align-items:center;gap:12px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.16em;color:#E39B36">${icon(l.ic, 20)}${l.label}</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(20px,3.4vw,32px);letter-spacing:-.025em">${esc(l.value)} ↗</span></a>`).join('');
-  return `<section id="contact" aria-label="Contact" style="position:relative;overflow:hidden;padding:clamp(100px,14vw,170px) 24px">
+  return `<section id="contact" aria-label="Contact" style="position:relative;overflow:hidden;display:flex;align-items:center;min-height:calc(100dvh - 46px);box-sizing:border-box;padding:72px 24px">
 <div aria-hidden="true" style="position:absolute;left:50%;top:50%;width:min(90vw,820px);aspect-ratio:1/1;margin:calc(min(90vw,820px) / -2) 0 0 calc(min(90vw,820px) / -2);border-radius:50%;border:1px solid rgba(231,232,228,.1);animation:spin 70s linear infinite"><i style="position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#E39B36;box-shadow:0 0 14px #E39B36"></i></div>
-<div class="pg" style="position:relative;padding-top:0">
-<h2 class="pg-h">Every good journey starts with a conversation.</h2>
-<p class="pg-p" style="margin-bottom:48px;color:#b8bbb6">Andrea is always glad to meet curious people working on meaningful problems. Reach out any time.</p>
-<div style="display:flex;flex-direction:column;border-top:1px solid rgba(231,232,228,.18);max-width:760px">${links}</div>
+<div style="position:relative;width:100%;max-width:760px;margin:0 auto;text-align:center">
+<h2 style="${H2.replace('clamp(36px,6vw,68px)', 'clamp(36px,6.4vw,72px)')}">Every good journey starts with a conversation.</h2>
+<p style="margin:0 auto 48px;font-size:clamp(16px,2vw,19px);line-height:1.65;color:#b8bbb6;max-width:520px">Andrea is always glad to meet curious people working on meaningful problems. Reach out any time.</p>
+<div style="display:flex;flex-direction:column;border-top:1px solid rgba(231,232,228,.18);text-align:left">${links}</div>
 </div>
 </section>`;
 }
@@ -903,6 +930,7 @@ function enterSection(id) {
   setSky(id);
   if (id === 'story') setTimeout(wireTour, 0);
   if (id === 'portfolio' || id === 'projects') setTimeout(() => wireZoom(id), 0);
+  if (id === 'experience') setTimeout(wireTimeline, 0);
   clearTimeout(autoTimer); clearTimeout(holoTimer);
   main.innerHTML = SECTION[id]();
   dock.hidden = false; dockSpacer.hidden = false;
@@ -914,7 +942,9 @@ function enterSection(id) {
 /* jump to a part of the page */
 main.addEventListener('click', (e) => {
   const b = e.target.closest('[data-jump]'); if (!b) return;
-  document.getElementById(b.dataset.jump).scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+  // scroll this window only: scrollIntoView would also drag along any page the site is embedded in
+  const top = document.getElementById(b.dataset.jump).getBoundingClientRect().top + scrollY - 16;
+  window.scrollTo({ top, behavior: reduced() ? 'auto' : 'smooth' });
 });
 
 /* tabs inside a screen */

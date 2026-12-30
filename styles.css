@@ -405,7 +405,6 @@ p.pg-p,.story1-text p.pg-p{font-size:12.5px;line-height:1.45}
 /* the title also starts at the same height on every page */
 :root{--pgt:max(24vh,210px)}
 .story1-text{align-self:start;padding-top:var(--pgt)}
-#contact{padding-top:var(--pgt)!important}
 @media (max-width:860px){
 :root{--pgt:clamp(100px,15vh,140px)}
 .story1-text{align-self:end;padding-top:var(--pgt)}
@@ -545,45 +544,54 @@ h2.pg-h,.story1-text h2.pg-h{font-size:clamp(28px,8.4vw,44px)}
 .zs-side .holo{min-height:90px}
 }
 
-/* ---- Experience: ordered sections on the ice planet ---- */
+/* ---- Experience: timeline and skills on the ice planet ---- */
+.when{font:11px 'DM Mono',monospace;letter-spacing:.14em;color:#b9701a}
+.ice .when{color:#8a5008}
 .xp{position:relative;padding-bottom:64px}
 .xp .ph-wrap{position:absolute;left:0;right:0;top:0;height:min(92vh,760px);margin:0}
-.xp .pf-head{padding-top:var(--pgt)}
+.xp .pf-head{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:var(--pgt) var(--pgx) 0}
 .xp .pf-head h2.pg-h{max-width:none;margin-bottom:8px;color:#0f2430}
-.xp .pf-head p.pg-p{color:#243c49}
+.xp .pf-head p.pg-p{margin:0;color:#243c49}
 .xp-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .xp-nav button{min-height:36px;padding:0 16px;border:1px solid #1d6f8a;border-radius:999px;background:rgba(247,253,255,.75);color:#0f4a5e;font:11px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .xp-nav button:hover{background:#1d6f8a;color:#fff}
-.xp-body{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:0 var(--pgx)}
-.xp-part{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;padding:38px 0;border-top:1px solid rgba(15,36,48,.2);margin-top:8px;scroll-margin-top:16px}
-.xp-h{margin:6px 0 0;font:600 20px 'Space Grotesk',sans-serif;letter-spacing:-.01em;color:#0f2430}
-.xp-part>:not(.xp-h){grid-column:2}
-.xp-part>:nth-child(2){grid-row:1}
-#xp-work>.xp-card{grid-row:auto}
-.xp-card{background:rgba(247,253,255,.9);border:1px solid rgba(33,110,140,.35);box-shadow:0 10px 30px rgba(30,70,95,.1);padding:20px 22px;min-width:0}
-.xp-firm{display:grid;grid-template-columns:130px minmax(0,1fr);gap:22px}
-#xp-work .xp-firm+.xp-firm{margin-top:-10px}
-.xp-co{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.xp-co b{font:600 22px 'Space Grotesk',sans-serif}
-.xp-role+.xp-role{margin-top:16px;padding-top:16px;border-top:1px dashed rgba(33,110,140,.35)}
-.xp h4{margin:0 0 3px;font:600 19px/1.2 'Space Grotesk',sans-serif;letter-spacing:-.015em}
-.xp .pts{margin-top:10px;gap:6px;color:#1d3742}
-.xp p{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:#1d3742}
-.xp-vol{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
-.xp-vol>div{flex:1 1 260px;min-width:0}
-.xp-schools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.xp-schools h4{margin-top:12px}
-.xp-part .hp-unit{margin:0}
+.xp-nav [data-jump="xp-skills"]{display:none}
+.xp-body{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:36px;align-items:start;max-width:1360px;margin:30px auto 0;padding:0 var(--pgx)}
+.tl{position:relative;padding-left:70px;min-width:0}
+.tl-line{position:absolute;left:21px;top:40px;bottom:30px;width:2px;background:rgba(15,36,48,.16)}
+.tl-fill{position:absolute;left:0;top:0;width:100%;height:0;background:linear-gradient(#1d7d99,#4cc6e6);box-shadow:0 0 12px rgba(56,170,210,.8)}
+.tl-part+.tl-part{margin-top:34px}
+.xp-h{margin:0 0 14px;font:600 20px 'Space Grotesk',sans-serif;color:#0f2430}
+.tl-item{position:relative}
+.tl-item+.tl-item{margin-top:14px}
+.tl-node{position:absolute;left:-70px;top:14px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#DFEAF0;box-shadow:0 0 0 3px #DFEAF0,0 0 0 4px rgba(15,36,48,.2);transition:box-shadow .35s}
+.tl-item.lit .tl-node{box-shadow:0 0 0 3px #DFEAF0,0 0 0 5px #2a9cbd,0 0 20px 6px rgba(76,198,230,.55)}
+.tl-node .logo{border-radius:50%!important}
+.xp-card{background:rgba(247,253,255,.92);border:1px solid rgba(33,110,140,.35);box-shadow:0 10px 30px rgba(30,70,95,.1);padding:18px 22px;min-width:0;transition:border-color .35s,opacity .55s ease-out,transform .55s ease-out}
+.tl-item.lit .xp-card{border-color:rgba(29,125,153,.75)}
+.xp.live .tl-item:not(.seen) .xp-card{opacity:0;transform:translateX(28px)}
+.xp h4{margin:4px 0 0;font:600 19px/1.2 'Space Grotesk',sans-serif;letter-spacing:-.015em}
+.xp .pts{margin-top:10px;gap:7px;color:#1d3742}
+.xp-card p{margin:6px 0 0;font-size:14.5px;line-height:1.55;color:#1d3742}
+.xp-vol{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:10px}
+.xp-vol p{flex:1 1 260px;margin:0}
+.xp-side{position:sticky;top:18px}
+.xp-side .hp-unit{margin:0}
 @media (min-width:861px){.xp .pf-head h2.pg-h{white-space:nowrap}}
+@media (max-width:1100px) and (min-width:861px){.xp-body{grid-template-columns:minmax(0,1fr) 290px;gap:22px}}
 @media (max-width:860px){
 .xp .pf-head{padding:var(--pgt) 24px 0}
-.xp-body{padding:0 14px}
-.xp-part{grid-template-columns:minmax(0,1fr);gap:14px;padding:26px 0}
-.xp-part>:not(.xp-h){grid-column:1}
-.xp-part>:nth-child(2){grid-row:auto}
-.xp-firm{grid-template-columns:minmax(0,1fr);gap:14px;padding:16px}
-.xp-co{flex-direction:row;align-items:center;gap:10px}
-.xp-schools{grid-template-columns:minmax(0,1fr)}
+.xp-nav [data-jump="xp-skills"]{display:inline-block}
+.xp-body{grid-template-columns:minmax(0,1fr);gap:34px;padding:0 14px}
+.tl{padding-left:40px}
+.tl-line{left:13px}
+.tl-node{left:-40px;width:28px;height:28px}
+.tl-node .logo{width:28px!important;height:28px!important;font-size:9px!important}
+.xp-card{padding:14px 15px}
 .xp h4{font-size:16.5px}
+.xp-side{position:static}
 }
-.when{font:11px 'DM Mono',monospace;letter-spacing:.14em;color:#b9701a}
+@media (prefers-reduced-motion:reduce){.xp.live .tl-item:not(.seen) .xp-card{opacity:1;transform:none}}
+.tl-wif{width:44px;height:44px;background:#fff;color:#14807f;font:700 13px 'Space Grotesk',sans-serif}
+@media (max-width:860px){.tl-wif{width:28px;height:28px}}
+@media (max-width:440px){#contact .clink>span:last-child{font-size:17px!important}}
