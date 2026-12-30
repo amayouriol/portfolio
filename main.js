@@ -530,68 +530,73 @@ function wireSteps(stage, can, go) {
   addEventListener('keydown', keys);
 }
 
-/* Portfolio: an overview, then one project per screen. Moving forward flies the camera through the
-   current screen while the next one grows out of the distance. */
+/* Portfolio: the title stays put. Clicking a hologram zooms into that project; "All projects" zooms back out. */
 function wireZoom() {
   const stage = $('#portfolio'); if (!stage) return;
-  const slides = $$('.zs', stage), dots = $$('.tour-dots button', stage), sky = $('.ph-space', stage), n = slides.length;
-  let shown = 0, goal = 0, raf = 0;            // both keep counting; the slide is their remainder
-  const mod = (v) => ((v % n) + n) % n;
-  const place = () => {
-    slides.forEach((el, i) => {
-      const d = mod(i - shown + n / 2) - n / 2, a = Math.abs(d), still = reduced();
-      const scale = still ? 1 : d > 0 ? Math.max(0.25, 1 - 0.62 * d) : 1 - 1.5 * d;   // far away, or past the camera
-      const op = Math.max(0, 1 - a * 1.35);
-      el.style.transform = `scale(${scale.toFixed(3)})`;
-      el.style.opacity = op.toFixed(3);
-      el.style.filter = a < 0.01 ? 'none' : `blur(${Math.min(9, a * 9).toFixed(1)}px)`;
-      el.style.visibility = op > 0 ? 'visible' : 'hidden';
-      el.style.zIndex = String(d < 0 ? 3 : 2);
-      el.inert = i !== mod(goal);
-    });
-    const m = mod(shown), depth = m <= n - 1 ? m : (n - 1) * (n - m);      // the planet eases back out on the last step
-    sky.style.transform = reduced() ? '' : `scale(${(1 + depth * 0.07).toFixed(3)})`;
-    dots.forEach((el, i) => el.setAttribute('aria-current', String(i === mod(goal))));
+  const zoom = $('.zoom', stage), over = $('.zs-intro', stage), cards = $$('.zs-proj', stage), thumbs = $$('.pk', stage), sky = $('.ph-space', stage);
+  let open = -1, shown = 0, from = 0, goal = 0, t0 = 0, raf = 0;     // shown: 0 = the three in a row, 1 = inside a project
+  const paint = (el, scale, op, blur) => {
+    el.style.transform = `scale(${scale.toFixed(3)})`;
+    el.style.opacity = op.toFixed(3);
+    el.style.filter = blur > 0.1 ? `blur(${blur.toFixed(1)}px)` : 'none';
+    el.style.visibility = op > 0 ? 'visible' : 'hidden';
   };
-  let from = 0, t0 = 0;                       // timed, so the flight lasts the same on slow and fast screens
+  const place = () => {
+    const t = shown, still = reduced();
+    paint(over, still ? 1 : 1 + 1.6 * t, Math.max(0, 1 - 1.35 * t), still ? 0 : Math.min(9, t * 9));
+    over.inert = goal === 1;
+    cards.forEach((el, i) => {
+      const u = i === open ? t : 0;
+      paint(el, still ? 1 : 0.3 + 0.7 * u, Math.max(0, 1.35 * u - 0.35), still ? 0 : Math.min(9, (1 - u) * 9));
+      el.inert = !(i === open && goal === 1);
+    });
+    sky.style.transform = still ? '' : `scale(${(1 + 0.12 * t).toFixed(3)})`;
+  };
   const tick = (now) => {
     if (!stage.isConnected) return;
-    const t = Math.min(1, Math.max(0, (now - t0) / 950)), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
+    const p = Math.min(1, Math.max(0, (now - t0) / 850)), e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(2 - 2 * p, 3) / 2;
     shown = from + (goal - from) * e;
     place();
-    raf = t < 1 ? requestAnimationFrame(tick) : 0;
+    raf = p < 1 ? requestAnimationFrame(tick) : 0;
   };
-  const to = (next) => {
-    if (next === goal) return false;
-    goal = next; from = shown; t0 = performance.now();
-    if (reduced()) { shown = goal; place(); } else if (!raf) raf = requestAnimationFrame(tick);
-    return true;
+  const move = (to) => {
+    goal = to; from = shown; t0 = performance.now();
+    if (reduced()) { shown = goal; place(); return; }
+    place();
+    if (!raf) raf = requestAnimationFrame(tick);
   };
-  wireSteps(stage, () => true, (dir) => to(goal + dir));
-  // dots and thumbnails take the short way round, zooming forward on a tie
-  const jump = (k) => { const f = mod(k - goal); return to(goal + (f > n / 2 ? f - n : f)); };
-  dots.forEach((el, i) => el.addEventListener('click', () => jump(i)));
-  $$('[data-go]', stage).forEach((el) => el.addEventListener('click', () => jump(+el.dataset.go)));
+  thumbs.forEach((b, i) => b.addEventListener('click', () => {
+    const a = b.getBoundingClientRect(), z = zoom.getBoundingClientRect();
+    over.style.transformOrigin = `${a.left + a.width / 2 - z.left}px ${a.top + a.height / 2 - z.top}px`;   // fly into the one clicked
+    open = i; move(1);
+    $('.zs-back', cards[i]).focus({ preventScroll: true });
+  }));
+  const close = () => { if (goal === 0) return; move(0); thumbs[open].focus({ preventScroll: true }); };
+  $$('.zs-back', stage).forEach((b) => b.addEventListener('click', close));
+  const keys = (e) => {
+    if (!stage.isConnected) { removeEventListener('keydown', keys); return; }
+    if (e.key === 'Escape' && !dock.contains(e.target)) close();
+  };
+  addEventListener('keydown', keys);
   place();
 }
 
 function portfolioHTML() {
   const names = ['Women in Finance', 'Fill the Lyrics', 'Buddi'];
-  const peek = SLOTS.map((s, i) => `<button type="button" class="pk" data-go="${i + 1}" aria-label="Zoom into ${esc(names[i])}">${thumb(s.thumb)}<span>${names[i]} →</span></button>`).join('');
+  const peek = SLOTS.map((s, i) => `<button type="button" class="pk" aria-label="Zoom into ${esc(names[i])}">${thumb(s.thumb)}<span>${names[i]} →</span></button>`).join('');
   const projects = SLOTS.map((s) => `<article class="zs zs-proj" aria-label="${esc(s.t)}"><div class="zs-card"><div class="zs-media">${thumb(s.thumb)}</div><div class="zs-text">
-<span class="zs-n">${s.n}</span><h3>${s.t}</h3>
+<div class="zs-top"><span class="zs-n">${s.n}</span><button type="button" class="zs-back">← All projects</button></div><h3>${s.t}</h3>
 ${Array.isArray(s.d) ? `<dl>${s.d.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : `<p>${s.d}</p>`}
 <div class="zs-foot"><a class="hbtn" href="${s.href}" target="_blank" rel="noopener">${s.cta || 'Play it'} ↗</a>${s.tags.map((t) => `<span>${t}</span>`).join('')}</div>
 </div></div></article>`).join('');
   return `<section id="portfolio" class="pf1" aria-label="Portfolio" style="${GRID_BG}">
 ${planetHeader('repeating-linear-gradient(170deg,rgba(101,185,208,.14) 0 10px,transparent 10px 44px),radial-gradient(ellipse 80% 30vh at 50% 0,#33808a 0,#1f5663 25%,#133a46 50%,#0c242d 76%,#080A0B 100%)', '0 -2px 12px rgba(101,185,208,.6),0 -18px 60px rgba(101,185,208,.2)', '#080A0B', 'THE WORKBENCH')}
+<div class="pf-head"><h2 class="pg-h">Personal projects &amp; experiments.</h2>
+<p class="pg-p">A home for prototypes, apps, games, and experiments built while learning about product development, AI, and technology.</p></div>
 <div class="zoom">
-<div class="zs zs-intro"><h2 class="pg-h">Personal projects &amp; experiments.</h2>
-<p class="pg-p">A home for prototypes, apps, games, and experiments built while learning about product development, AI, and technology.</p>
-<div class="zs-peek">${peek}</div></div>
+<div class="zs zs-intro"><div class="zs-peek">${peek}</div></div>
 ${projects}
 </div>
-<div class="tour-hud"><span class="tour-dots">${['Overview', ...names].map((t) => `<button type="button" aria-label="${esc(t)}"></button>`).join('')}</span><span class="tour-hint" aria-hidden="true">SCROLL TO ZOOM</span></div>
 </section>`;
 }
 
