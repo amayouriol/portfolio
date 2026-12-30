@@ -62,22 +62,42 @@ const CHAPTERS = [
 ];
 
 const PROJECTS = [
-  { thumb: 'cashflow', title: 'Cash Flow Module for Credit Analysis', summary: 'Raised the need in user research, then owned a new cash flow module end to end.',
+  { thumb: 'cashflow', title: 'Cash Flow Module for Credit Analysis', summary: 'Analysts were building every cash flow analysis by hand. She raised the need in user research, then owned a new module from first test to launch: analysis time fell from 10 hours to 3 per case.',
     metrics: [{ v: '10h → 3h', t: 'analysis time per case' }, { v: '~2,500', t: 'people used the module' }, { v: '50%', t: 'of the loan book covered' }],
     tags: ['Discovery', '0-to-1 delivery', 'Adoption'],
-    secs: [['Discovery', 'The need surfaced in user research with the analysts who built cash flow analyses by hand.'], ['Her role', 'Owned the module end to end with a team of 4 over roughly 10 months.'], ['Approach', 'Roadmap: test an MVP, iterate, launch, then v2. She defined v2.'], ['Adoption', '240 people trained directly through 15 champions.'], ['Impact', 'Analysis time fell from 10 hours to 3 per case; ~2,500 people used the module.']] },
-  { thumb: 'agents', title: 'AI-Assisted Credit Reports', summary: 'As product owner, defined what 4 AI agents delivered and proved it in a controlled pilot.',
+    secs: [
+      ['Problem', 'Cash flow analysis is central to a credit decision, but analysts built it by hand, at about 10 hours per case. The need surfaced in user research with the people doing that work.'],
+      ['Her role', 'Owned the module end to end with a team of 4 over roughly 10 months, from raising the need to launch and the definition of the next version.'],
+      ['Approach', 'Started small: test an MVP with real users, iterate on their feedback, then launch. She defined v2 from what came next.'],
+      ['Adoption', 'Shipping was not enough. She trained 240 people directly through 15 champions, who carried the new way of working into their teams.'],
+      ['Impact', 'Analysis went from 10 hours to 3 per case. About 2,500 people used the module, which covers 50% of the loan book.']] },
+  { thumb: 'agents', title: 'AI-Assisted Credit Reports', summary: 'As product owner, she defined what 4 AI agents had to deliver, then proved it in a controlled pilot: client response time fell from 15 days to 5.',
     metrics: [{ v: '15 → 5 days', t: 'client response time' }, { v: '10 + 10', t: 'test and control officers' }, { v: '10+', t: 'test rounds with engineers' }],
     tags: ['AI product', 'Experiment design', 'Engineering'],
-    secs: [['Her role', 'Product owner. Led 5 engineers through 10+ test rounds.'], ['Solution', '4 AI agents: 3 gathering inputs and 1 drafting the report.'], ['Experiment', '3-month controlled pilot with 20 officers, randomized within teams (10 test, 10 control).'], ['Decision', 'Recommended an express path for 30% of the year’s cases; management made the call.'], ['Impact', 'Client response time fell by two-thirds, from 15 days to 5.']] },
-  { thumb: 'dash', title: 'Reporting Dashboard', summary: 'Traced a 60-day reporting cycle to teams trusting their own spreadsheets over the source system, then led 7 people to retire them.',
+    secs: [
+      ['Problem', 'Clients waited about 15 days for a response, while officers gathered inputs and wrote each credit report.'],
+      ['Her role', 'Product owner. Defined what each agent had to deliver and led 5 engineers through more than 10 test rounds.'],
+      ['Solution', 'Four AI agents working as a team: three gather the inputs and the fourth drafts the report.'],
+      ['Experiment', 'A 3-month controlled pilot with 20 officers, randomized within teams: 10 used the agents and 10 worked as before, so the difference could be trusted.'],
+      ['Impact', 'Response time fell by two-thirds, from 15 days to 5. She recommended an express path for 30% of the year’s cases, and management approved it.']] },
+  { thumb: 'dash', title: 'Reporting Dashboard', summary: 'A monthly report took 60 days because teams trusted their own spreadsheets over the source system. She led 7 people to replace them: it now takes 5.',
     metrics: [{ v: '60 → 5 days', t: 'reporting cycle' }, { v: '80+', t: 'users across 12 credit teams' }, { v: '94', t: 'internal NPS among users' }],
     tags: ['Data product', 'Adoption', 'Leadership'],
-    secs: [['Problem', 'Reporting took 60 days because teams trusted their own spreadsheets over the source system.'], ['Her role', 'Led a 7-person team over 6–8 months. Set the project’s success metrics (reporting time, zero data complaints) and locked closed records.'], ['Impact', 'Monthly performance report in 5 days instead of 60; 80+ users from analysts to Deputy Managers.'], ['Recognition', 'Division award.']] },
-  { thumb: 'engine', title: 'Self-Service Decision Engine', summary: 'Found most invoice financing requests were approved anyway, then built rules letting sales disburse smaller deals on their own.',
+    secs: [
+      ['Problem', 'Each team kept its own spreadsheet because it did not trust the source system. Reconciling them stretched reporting to 60 days.'],
+      ['Her role', 'Led a 7-person team over 6 to 8 months and set what success meant: faster reporting and zero complaints about the data.'],
+      ['Solution', 'One dashboard built to earn trust, with closed records locked so the numbers could not change afterwards.'],
+      ['Impact', 'The monthly performance report takes 5 days instead of 60, with 80+ users across 12 credit teams, from analysts to Deputy Managers.'],
+      ['Recognition', 'Received a division award, and users gave the dashboard an internal NPS of 94.']] },
+  { thumb: 'engine', title: 'Self-Service Decision Engine', summary: 'Most invoice financing requests sent to credit were approved anyway. She turned that pattern into rules so sales could disburse smaller deals on their own, while defaults stayed below target.',
     metrics: [{ v: '85%', t: 'of requests historically approved' }, { v: '80%', t: 'of requests under the $40K threshold' }, { v: '2.8%', t: 'defaults vs a 3.5% target' }],
     tags: ['Decision systems', '0-to-1 delivery', 'Risk'],
-    secs: [['Discovery', 'Analyzed 12 months of data; in a 352-request sample over 6 months, 85% were approved anyway.'], ['Solution', 'Rules built on 7 variables let sales disburse requests under $40K without credit review.'], ['Approach', 'Proposed as a one-year trial to keep risk visible.'], ['Impact', 'Processing time halved; defaults stayed at 2.8% against a 3.5% target.']] }
+    secs: [
+      ['Problem', 'Every request waited for a credit review, even though most ended in a yes. Sales lost time and so did clients.'],
+      ['Discovery', 'Analyzed 12 months of data. In a 6-month sample of 352 requests, 85% had been approved anyway.'],
+      ['Solution', 'Rules on 7 variables that let sales disburse requests under $40K without credit review. That threshold covers 80% of requests.'],
+      ['Trade-off', 'Speed against risk: she proposed it as a one-year trial, so results could be watched before making it permanent.'],
+      ['Impact', 'Processing time was cut in half, volume grew 2.5x and defaults stayed at 2.8% against a 3.5% target.']] }
 ];
 
 const JOBS = [
@@ -121,7 +141,7 @@ const VOLUNTEER = [
 const EDU = [
   { logo: 'haas', school: 'UC Berkeley — Haas School of Business', a: 'MBA Candidate', b: 'Expected May 2028' },
   { logo: 'esan', school: 'Universidad ESAN', a: 'Bachelor’s in Economics and International Business', b: 'June 2019' },
-  { logo: 'emstrasbourg', school: 'EM Strasbourg Business School', a: 'European Management · international exchange', b: 'December 2017' }
+  { logo: 'emstrasbourg', school: 'EM Strasbourg Business School', a: 'Bachelor’s in European Management · double degree', b: 'December 2017' }
 ];
 const SLOTS = [
   { thumb: 'crm', n: 'PROJECT 01', t: 'Women in Finance: one portal for the whole mentorship cycle', d: [
