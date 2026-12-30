@@ -310,8 +310,10 @@ button{font:inherit}
 .minibar .where{color:#E8C943;white-space:nowrap}
 .mvp{display:inline-block;flex:0 0 auto;width:34px;height:34px;margin-right:8px;vertical-align:middle}
 .perch{position:absolute;right:18px;bottom:35px;width:80px;height:80px;pointer-events:auto}
-.perch .mvp{display:block;width:100%;height:100%;margin:0;transform-origin:50% 94%;animation:breathe 5s ease-in-out infinite}
-@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025,.975)}}
+.perch .mvp{display:block;width:100%;height:100%;margin:0;transform-origin:50% 94%;animation:waddle 1.4s ease-in-out infinite}
+.perch{animation:stroll 16s ease-in-out infinite}
+@keyframes stroll{0%,100%{transform:translateX(0)}50%{transform:translateX(-46px)}}
+@keyframes waddle{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-1.5px) rotate(3deg)}}
 .minibar .up{white-space:nowrap;color:#65B9D0;margin-right:auto}
 .minibar:hover .up{color:#E8C943}
 @media (max-width:640px){.minibar{gap:10px;padding:0 10px;font-size:10px}.perch{right:8px;width:58px;height:58px;bottom:38px}}
