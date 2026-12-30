@@ -250,3 +250,86 @@ button{font:inherit}
 @keyframes wpIn{from{opacity:0}to{opacity:1}}
 @keyframes wpTxt{0%{opacity:0;transform:scale(.82)}12%{opacity:1;transform:scale(1)}60%{opacity:1;transform:scale(1.08)}100%{opacity:0;transform:scale(1.9)}}
 @keyframes wpShake{0%{transform:translate(0,0)}50%{transform:translate(1.5px,-1px)}100%{transform:translate(-1.5px,1px)}}
+
+/* =================================================================
+   Depth: the same design, lit by one light from the upper left.
+   ================================================================= */
+
+/* ---- planets: relief, a day side and a night side ---- */
+.planet{position:absolute;left:50%;top:34%;width:170%;aspect-ratio:1/1;margin-left:-85%;border-radius:50%;overflow:hidden;box-shadow:var(--halo),inset 0 3px 2px rgba(255,255,255,.45),inset 0 22px 50px rgba(255,255,255,.16)}
+.planet-tex,.planet-shade{position:absolute;inset:0;border-radius:50%;display:block}
+.planet-tex{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='360'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0069444 .0222222' numOctaves='5' seed='8' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='22' diffuseConstant='.85' lighting-color='white'%3E%3CfeDistantLight azimuth='225' elevation='42'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E") 0 0/720px 360px;mix-blend-mode:soft-light;opacity:.95}
+.planet-shade{background:radial-gradient(ellipse 22% 13% at 36% 7%,rgba(255,255,255,.34),transparent 100%),linear-gradient(102deg,transparent 46%,rgba(2,6,12,.34) 62%,rgba(2,6,12,.72) 80%)}
+#projects .planet-tex{opacity:1;mix-blend-mode:overlay}
+
+/* ---- raised panels (dark) and paper cards (light) ---- */
+.panel,.stop,.rd{background:linear-gradient(160deg,#1c2324,#111516 38%,#0c0f10);border:1px solid #2c3332;border-top-color:#4d5856;border-left-color:#3e4746;box-shadow:0 1px 0 #000,0 5px 0 -1px #060808,0 22px 38px -12px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.07)}
+.stop{background:linear-gradient(160deg,#242c2d,#111516 45%,#0c0f10)}
+.stop.on{box-shadow:0 5px 0 -1px #060808,0 24px 42px -10px rgba(22,25,24,.5),0 0 0 1px rgba(227,155,54,.25),inset 0 1px 0 rgba(255,255,255,.09)}
+.paper,.job-card{background:linear-gradient(160deg,#fff,#faf9f4 55%,#eeede5);border:1px solid #dcdbd1;border-top-color:#fff;border-radius:10px;box-shadow:0 1px 2px rgba(22,25,24,.14),0 4px 0 -1px #d6d5ca,0 18px 30px -16px rgba(22,25,24,.4)}
+.job{position:relative;padding:0 0 26px 64px}
+.job-card{padding:18px 20px 20px}
+
+/* ---- tilt and the glint that follows the pointer ---- */
+.tilt{transition:transform .25s cubic-bezier(.2,.7,.2,1),filter .45s,box-shadow .25s,border-color .3s}
+.tilt.is-tilted{transition:transform .08s linear,box-shadow .25s}
+.panel,.paper,.job-card,.pc-screen{position:relative}
+.panel.is-tilted::after,.paper.is-tilted::after,.job-card.is-tilted::after,.pc-screen.is-tilted::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(160,220,240,.13),transparent 65%);z-index:4}
+.paper.is-tilted::after,.job-card.is-tilted::after{background:radial-gradient(360px circle at var(--mx) var(--my),rgba(255,190,90,.16),transparent 65%)}
+
+/* ---- screens sit inside the cards ---- */
+.thumb{box-shadow:inset 0 0 0 1px #000}
+.thumb .holo{box-shadow:inset 0 10px 18px rgba(0,0,0,.75),inset 0 -1px 0 rgba(150,215,235,.25),inset 0 0 40px rgba(101,185,208,.16)}
+.holo svg{filter:drop-shadow(0 4px 3px rgba(0,0,0,.8)) drop-shadow(0 0 4px rgba(101,185,208,.65))}
+
+/* ---- buttons you can press ---- */
+.hbtn,.casebtn,.rbtn{box-shadow:0 4px 0 rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);transition:transform .1s,box-shadow .1s,background .15s}
+.hbtn,.casebtn{background:linear-gradient(rgba(232,201,67,.14),rgba(232,201,67,.02))}
+.hbtn:active,.casebtn:active,.rbtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.45),inset 0 2px 5px rgba(0,0,0,.4)}
+
+/* ---- tokens: route numbers, logos, skill chips ---- */
+.node,.rnode b{box-shadow:0 4px 0 #b9b8ae,0 8px 12px rgba(22,25,24,.3),inset 0 2px 2px rgba(255,255,255,.9),inset 0 -3px 5px rgba(22,25,24,.2)}
+.node::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.5),transparent 45%),radial-gradient(circle at 70% 85%,rgba(0,0,0,.3),transparent 55%)}
+.rnode.on b{box-shadow:0 4px 0 #a9691b,0 0 0 6px rgba(227,155,54,.22),inset 0 2px 2px rgba(255,255,255,.55)}
+.chip{box-shadow:0 8px 12px rgba(0,0,0,.55),0 0 14px rgba(101,185,208,.25),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -3px 6px rgba(0,0,0,.3)}
+.chip:nth-child(even){box-shadow:0 8px 12px rgba(0,0,0,.55),0 0 14px rgba(227,155,54,.25),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -3px 6px rgba(0,0,0,.3)}
+.rd-grid ul li i,.job-card li i{box-shadow:1px 2px 2px rgba(0,0,0,.3)}
+
+/* ---- contact: each link is a raised key ---- */
+#contact .clink{margin-top:14px;padding:18px 22px;border:1px solid #2c3332;border-top-color:#4d5856;border-radius:8px;background:linear-gradient(#1b2021,#0e1112);box-shadow:0 5px 0 #000,0 14px 22px -8px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.07);transition:transform .15s,box-shadow .15s,border-color .15s}
+#contact .clink:hover{transform:translateY(-3px);border-color:#E39B36;box-shadow:0 8px 0 #000,0 20px 28px -8px rgba(0,0,0,.85),0 0 18px rgba(227,155,54,.22)}
+#contact .clink:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+
+/* ---- the console: brushed metal and deeper keys ---- */
+.key{box-shadow:0 6px 0 #050606,0 7px 0 #3a403e,0 14px 18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.2),inset 1px 0 0 rgba(255,255,255,.07),inset 0 -8px 14px rgba(0,0,0,.3);background:linear-gradient(165deg,#39403d,#222725 40%,#121514)}
+#deck [role="group"]>div:first-child{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px),radial-gradient(ellipse 60% 45% at 30% 0,rgba(255,255,255,.12),transparent),linear-gradient(#343a38,#171b1a 30%,#0b0d0d)!important;box-shadow:inset 0 2px 1px rgba(255,255,255,.22),inset 0 16px 24px rgba(255,255,255,.04)}
+.dkey{background:linear-gradient(165deg,#343a37,#1d2220 50%,#121514);box-shadow:0 4px 0 #050606,0 8px 12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18)}
+.dkey:active{transform:translateY(3px);box-shadow:0 1px 0 #050606}
+
+/* ---- hologram card and portrait float in layers ---- */
+.holocard{box-shadow:0 0 40px rgba(101,185,208,.18),0 30px 50px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(190,235,245,.35),inset 0 0 60px rgba(101,185,208,.1)!important}
+.holocard .photo{box-shadow:0 10px 20px rgba(0,0,0,.7)}
+
+@media (prefers-reduced-motion:reduce){.tilt{transform:none!important}}
+
+/* ---- dark rooms get a lamp, so the raised cards have something to stand against ---- */
+#projects,#portfolio{background-image:radial-gradient(ellipse 900px 700px at 8% 620px,rgba(101,185,208,.13),transparent 70%),radial-gradient(ellipse 800px 700px at 96% 1200px,rgba(227,155,54,.09),transparent 70%),linear-gradient(rgba(231,232,228,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(231,232,228,.035) 1px,transparent 1px)!important;background-size:auto,auto,56px 56px,56px 56px!important}
+.panel{border-radius:12px;background:linear-gradient(160deg,#27302f,#141a1b 32%,#0b0e0f);border-color:#333c3b;border-top-color:#66736f;border-left-color:#4b5653;box-shadow:0 2px 0 #222a29,0 7px 0 #050707,0 30px 50px -14px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.12)}
+
+/* each project screen is a monitor set into its card */
+#projects .thumb,#portfolio .thumb{border:7px solid #232928!important;border-top-color:#39423f!important;border-bottom-color:#141817!important;border-radius:10px;box-shadow:0 1px 0 rgba(255,255,255,.14),0 8px 16px rgba(0,0,0,.6)}
+#projects .thumb{margin:12px -14px 22px!important;height:170px!important}
+#portfolio .thumb{margin:12px}
+#projects .thumb .holo::before,#portfolio .thumb .holo::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(128deg,rgba(255,255,255,.11),rgba(255,255,255,.03) 30%,transparent 30.5%)}
+
+/* headline numbers as raised tiles, tags as little caps */
+#projects .panel>div[style*="minmax(120px"]{border:0!important;padding:0 0 4px!important;gap:10px!important}
+#projects .panel>div[style*="minmax(120px"]>div{padding:14px 12px 12px;border-radius:8px;background:linear-gradient(#202726,#111616);border-top:1px solid #4b5653;box-shadow:0 4px 0 #050707,0 10px 16px -6px rgba(0,0,0,.8)}
+.panel span[style*="border:1px solid #3a403e"]{border-radius:4px;background:linear-gradient(#242b2a,#131818);box-shadow:0 2px 0 #050707,inset 0 1px 0 rgba(255,255,255,.1)}
+.casebtn{border-radius:8px}
+.hbtn{border-radius:6px}
+
+/* hologram card: a second pane floating behind the first */
+.holocard::before{content:"";position:absolute;inset:-9px -11px -11px -9px;border:1px solid rgba(101,185,208,.22);pointer-events:none;box-shadow:0 0 30px rgba(101,185,208,.12)}
+.key{border-color:#4a524f;border-top-color:#7a8581}
+.key .led{box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.14)}

@@ -56,6 +56,7 @@ The site is served by GitHub Pages from the `main` branch, root folder. Push to 
 
 - The navigation deck stays pinned to the bottom of every section (no hide/peek behaviour).
 - A skip link, labelled sections, keyboard focus styles and `aria-expanded` on all toggles.
+- One light source (upper left) shades planets, ships, cards and buttons. With a mouse, cards lean toward the pointer; touch and reduced-motion get them flat and still.
 - Respects `prefers-reduced-motion`: the crawl and animations are skipped and the skill chips stay still.
 
 ## Content and privacy

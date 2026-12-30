@@ -243,10 +243,12 @@ function thumb(kind) {
 }
 
 /* small fighter-style ships crossing at three depths (far = tiny, slow, dim; near = larger, faster, bright) */
+const HULL = 'url(#sh-hull)', WING = 'url(#sh-wing)', LENS = 'url(#sh-lens)';
+const SHIP_DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sh-wing" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#c9cec8"/><stop offset=".45" stop-color="#858b86"/><stop offset="1" stop-color="#353a38"/></linearGradient><radialGradient id="sh-hull" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#f4f5ef"/><stop offset=".35" stop-color="#b4b8b3"/><stop offset=".75" stop-color="#646a66"/><stop offset="1" stop-color="#2b302e"/></radialGradient><radialGradient id="sh-lens" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#e9fbff"/><stop offset=".4" stop-color="#65B9D0"/><stop offset="1" stop-color="#0b2e3a"/></radialGradient></defs></svg>';
 const SHIP_SVG = {
-  tie: '<svg viewBox="0 0 40 24"><path d="M7 1 11 4V20L7 23 3 20V4ZM33 1 37 4V20L33 23 29 20V4Z" fill="#8f948f"/><path d="M11 11H29V13H11Z" fill="#6f7570"/><circle cx="20" cy="12" r="5" fill="#b4b8b3"/><circle cx="20" cy="12" r="2" fill="#65B9D0"/></svg>',
-  xw: '<svg viewBox="0 0 40 24"><path d="M13 11 27 3 29 4.5 20 11.5ZM13 13 27 21 29 19.5 20 12.5Z" fill="#8f948f"/><path d="M1 12 14 10.2 36 10.8 39 12 36 13.2 14 13.8Z" fill="#b4b8b3"/><circle cx="28" cy="12" r="1.6" fill="#65B9D0"/><circle cx="3" cy="12" r="1.5" fill="#E39B36"/></svg>',
-  fr: '<svg viewBox="0 0 40 24"><ellipse cx="18" cy="12" rx="15" ry="9" fill="#9a9f9a"/><path d="M30 8H39V10H30ZM30 14H39V16H30Z" fill="#6f7570"/><circle cx="14" cy="12" r="3.5" fill="#5b6260"/><rect x="1" y="10" width="3" height="4" fill="#65B9D0"/></svg>'
+  tie: `<svg viewBox="0 0 40 24"><path d="M7 1 11 4V20L7 23 3 20V4ZM33 1 37 4V20L33 23 29 20V4Z" fill="${WING}" stroke="#c9cec8" stroke-width=".4"/><path d="M7 3V21M33 3V21M3.5 12H10.5M29.5 12H36.5" stroke="#2b302e" stroke-width=".6"/><path d="M11 11H29V13H11Z" fill="${WING}"/><circle cx="20" cy="12" r="5.2" fill="${HULL}"/><circle cx="20" cy="12" r="2.2" fill="${LENS}"/></svg>`,
+  xw: `<svg viewBox="0 0 40 24"><path d="M13 11 27 3 29 4.5 20 11.5ZM13 13 27 21 29 19.5 20 12.5Z" fill="${WING}"/><path d="M1 12 14 10.2 36 10.8 39 12 36 13.2 14 13.8Z" fill="${HULL}"/><path d="M2 12H38" stroke="#f4f5ef" stroke-width=".35" opacity=".7"/><circle cx="28" cy="12" r="1.6" fill="${LENS}"/><circle cx="2.5" cy="12" r="2.8" fill="#E39B36" opacity=".35"/><circle cx="3" cy="12" r="1.3" fill="#ffd08a"/></svg>`,
+  fr: `<svg viewBox="0 0 40 24"><path d="M30 8H39V10H30ZM30 14H39V16H30Z" fill="${WING}"/><ellipse cx="18" cy="12" rx="15" ry="9" fill="${HULL}"/><ellipse cx="18" cy="12" rx="10.5" ry="6.2" fill="none" stroke="#2b302e" stroke-width=".5"/><path d="M4 12H32" stroke="#2b302e" stroke-width=".5"/><circle cx="14" cy="12" r="3.5" fill="${LENS}"/><rect x="0" y="9.5" width="4.5" height="5" rx="2" fill="#65B9D0" opacity=".45"/><rect x="1.2" y="10.5" width="2.4" height="3" rx="1" fill="#d9f6ff"/></svg>`
 };
 /* Flights cross each other: TIE fighters fly in formation, diagonally down-right; every other
    ship type goes the opposite way (up-left, level, or down-left) at its own angle and speed.
@@ -273,7 +275,7 @@ function shipsHTML() {
     (layers[f.depth] = layers[f.depth] || []).push(`<div class="flight" style="--x0:${f.from[0]}vw;--y0:${f.from[1]}vh;--x1:${f.to[0]}vw;--y1:${f.to[1]}vh;--s0:${f.s[0]};--s1:${f.s[1]};animation-duration:${f.dur}s;animation-delay:${f.delay}s"><div style="transform:rotate(${ang.toFixed(1)}deg)">${ships}</div></div>`);
   });
   const groups = Object.entries(layers).map(([d, items]) => `<div class="plx" data-depth="${d}" style="position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.7,.2,1)">${items.join('')}</div>`).join('');
-  return `<div data-ships aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden">${groups}</div>`;
+  return `<div data-ships aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden">${SHIP_DEFS}${groups}</div>`;
 }
 
 /* ================= state ================= */
@@ -288,7 +290,7 @@ const H2 = 'margin:0 0 22px;font-family:\'Space Grotesk\',sans-serif;font-weight
 function planetHeader(planetBg, shadow, fade, label) {
   return `<div aria-hidden="true" style="position:relative;overflow:hidden;height:clamp(300px,48vh,480px);margin:0 -24px;background:linear-gradient(#020405 0,#050e17 55%,#08182a 100%)">
 ${stars('A', 'B')}
-<div style="position:absolute;left:50%;top:34%;width:170%;aspect-ratio:1/1;margin-left:-85%;border-radius:50%;background:${planetBg};box-shadow:${shadow}"></div>
+<div class="planet" style="background:${planetBg};--halo:${shadow}"><i class="planet-tex"></i><i class="planet-shade"></i></div>
 <div style="position:absolute;left:-60%;width:220%;top:76%;height:140%;border-radius:50%;background:${fade};filter:blur(22px)"></div>
 <div style="position:absolute;left:clamp(20px,4vw,56px);top:28px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.24em;color:#E8C943">ARRIVING — ${label}</div>
 </div>`;
@@ -298,7 +300,7 @@ ${stars('A', 'B')}
 const STORY = { variant: 'route', orbit: false };
 function readmeHTML() {
   const col = (h, items) => `<div><h3>${h}</h3><ul>${items.map((t) => `<li><i></i><span>${t}</span></li>`).join('')}</ul></div>`;
-  return `<div class="rd"><div class="rd-head"><span>PERSONAL README · ANDREA MAYO</span><span class="rd-live"><i></i>LIVE</span></div>
+  return `<div class="rd tilt"><div class="rd-head"><span>PERSONAL README · ANDREA MAYO</span><span class="rd-live"><i></i>LIVE</span></div>
 <div class="rd-grid">${col('Who she is', ['Peruvian. Asking “why?” since she was little.', 'Economics, then banking at EY, BBVA and BCP.', 'Now at Berkeley Haas, looking for 2027 internships in Product, Strategy &amp; Ops.'])}${col('What she cares about', ['Client obsession.', 'Seeing the direct impact of her work.', 'A culture that questions the status quo.'])}${col('How she works', ['Asks before assuming.', 'Adapts fast, keeps order.', 'Builds for the people who use it.', 'Moves from insight to action.'])}</div></div>`;
 }
 
@@ -314,7 +316,7 @@ function routeHTML() {
     why: `<circle cx="32" cy="32" r="26" fill="none" stroke="${C}" stroke-width="1.2" stroke-dasharray="2 6" class="hf"/><polygon points="${starPts(32, 32, 17, 7)}" fill="rgba(232,201,67,.22)" stroke="${A}" stroke-width="1.6" stroke-linejoin="round" class="hp"/>${[[32, 4, 32, 9], [32, 55, 32, 60], [4, 32, 9, 32], [55, 32, 60, 32]].map(([a, b, c, d]) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${B}" stroke-width="1.6" stroke-linecap="round"/>`).join('')}`
   };
   const nodes = CHAPTERS.map((c, i) => `<button type="button" class="rnode${i === 0 ? ' on' : ''}" data-go="${i}" aria-label="Go to chapter ${c.n}: ${esc(c.t)}"><b>${c.n}</b><span>${c.k}</span></button>`).join('');
-  const cards = CHAPTERS.map((c, i) => `<article class="stop${i === 0 ? ' on' : ''}" aria-label="Chapter ${c.n}: ${esc(c.t)}"><i class="sc"></i>
+  const cards = CHAPTERS.map((c, i) => `<article class="stop tilt${i === 0 ? ' on' : ''}" aria-label="Chapter ${c.n}: ${esc(c.t)}"><i class="sc"></i>
 <div class="stop-top"><span class="stop-no" aria-hidden="true">${c.n}</span><svg class="stop-glyph" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${GLYPH[c.g]}</svg></div>
 <div class="stop-kick">Chapter ${c.n} / ${String(CHAPTERS.length).padStart(2, '0')}</div>
 <h3>${c.t}</h3>
@@ -393,7 +395,7 @@ function projectsHTML() {
     const secs = p.secs.map(([name, body], j) => `<div style="display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-top:1px solid #242928"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#E39B36;padding-top:3px">${String(j + 1).padStart(2, '0')}</span><div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;margin-bottom:4px">${name}</div><div style="font-size:14.5px;line-height:1.55;color:#c4c6c1">${esc(body)}</div></div></div>`).join('');
     const metrics = p.metrics.map((m) => `<div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:27px;letter-spacing:-.03em;color:#E8C943;line-height:1">${m.v}</div><div style="font-size:12.5px;line-height:1.4;color:#9a9e99;margin-top:6px">${m.t}</div></div>`).join('');
     const tags = p.tags.map((t) => `<span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.06em;border:1px solid #3a403e;color:#c4c6c1;padding:5px 9px">${t}</span>`).join('');
-    return `<article style="background:#111516;border:1px solid #242928;position:relative;padding:0 26px 26px">
+    return `<article class="panel tilt" style="position:relative;padding:0 26px 26px">
 <div class="thumb" style="margin:0 -26px 24px;height:150px;border-bottom:1px solid #242928">${thumb(p.thumb)}</div>
 <i style="position:absolute;left:-1px;top:-1px;width:14px;height:14px;border-left:2px solid #E39B36;border-top:2px solid #E39B36;z-index:1"></i>
 <div style="display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.16em;color:#666B68;margin-bottom:16px"><span>CASE ${String(i + 1).padStart(2, '0')}</span><span style="color:#7FAF7B">● ANONYMIZED</span></div>
@@ -424,16 +426,16 @@ function experienceHTML() {
   const SG = "font-family:'Space Grotesk',sans-serif";
   const jobs = JOBS.map((j, i) => {
     const current = i === 0;
-    return `<li style="position:relative;padding:0 0 42px 64px">
+    return `<li class="job">
 <span class="node${current ? ' open' : ''}">${logoBadge(j.logo, 38)}</span>
-<div style="${MONO};font-size:12px;letter-spacing:.16em;color:#b9701a;margin-bottom:6px">${j.org}</div>
+<div class="job-card tilt"><div style="${MONO};font-size:12px;letter-spacing:.16em;color:#b9701a;margin-bottom:6px">${j.org}</div>
 <h3 style="margin:0 0 8px;${SG};font-weight:600;font-size:clamp(21px,3vw,26px);letter-spacing:-.025em;line-height:1.15">${j.role}</h3>
-<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">${j.items.map((t) => `<li style="display:grid;grid-template-columns:14px 1fr;font-size:15.5px;line-height:1.55;color:#2f3432"><i style="width:6px;height:6px;background:#E39B36;margin-top:8px"></i><span>${t}</span></li>`).join('')}</ul>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">${j.items.map((t) => `<li style="display:grid;grid-template-columns:14px 1fr;font-size:15.5px;line-height:1.55;color:#2f3432"><i style="width:6px;height:6px;background:#E39B36;margin-top:8px"></i><span>${t}</span></li>`).join('')}</ul></div>
 </li>`;
   }).join('');
   const caps = CAPS.map((c, i) => `<li class="chip" style="--i:${i}">${c}</li>`).join('');
-  const vol = VOLUNTEER.map((v) => `<div style="padding:20px 0;border-bottom:1px solid rgba(22,25,24,.2)"><img src="${v.logo}" alt="${esc(v.org)}" width="150" loading="lazy" style="display:block;height:auto;background:#fff;padding:12px 14px;border-radius:6px;margin-bottom:14px;box-shadow:inset 0 0 0 1px rgba(22,25,24,.14)"><div style="${SG};font-weight:600;font-size:22px;letter-spacing:-.025em;line-height:1.15">${v.role}</div><div style="${MONO};font-size:12px;color:#666B68;margin:6px 0 12px">${v.org} · ${v.when}</div><ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">${v.items.map((t) => `<li style="display:grid;grid-template-columns:14px 1fr;font-size:15.5px;line-height:1.55;color:#2f3432"><i style="width:6px;height:6px;background:#E39B36;margin-top:8px"></i><span>${t}</span></li>`).join('')}</ul></div>`).join('');
-  const edu = EDU.map((e) => `<div style="padding:20px 0;border-bottom:1px solid rgba(22,25,24,.2);display:flex;gap:16px;align-items:flex-start">${logoBadge(e.logo, 48, false)}<div style="min-width:0"><div style="${SG};font-weight:600;font-size:22px;letter-spacing:-.025em;line-height:1.15;margin-bottom:6px">${e.school}</div><div style="font-size:15px;color:#2f3432;line-height:1.5">${e.a}</div><div style="${MONO};font-size:12px;color:#666B68;margin-top:4px">${e.b}</div></div></div>`).join('');
+  const vol = VOLUNTEER.map((v) => `<div class="paper tilt" style="padding:20px;margin-top:12px"><img src="${v.logo}" alt="${esc(v.org)}" width="150" loading="lazy" style="display:block;height:auto;background:#fff;padding:12px 14px;border-radius:6px;margin-bottom:14px;box-shadow:inset 0 0 0 1px rgba(22,25,24,.14)"><div style="${SG};font-weight:600;font-size:22px;letter-spacing:-.025em;line-height:1.15">${v.role}</div><div style="${MONO};font-size:12px;color:#666B68;margin:6px 0 12px">${v.org} · ${v.when}</div><ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">${v.items.map((t) => `<li style="display:grid;grid-template-columns:14px 1fr;font-size:15.5px;line-height:1.55;color:#2f3432"><i style="width:6px;height:6px;background:#E39B36;margin-top:8px"></i><span>${t}</span></li>`).join('')}</ul></div>`).join('');
+  const edu = EDU.map((e) => `<div class="paper tilt" style="padding:18px 20px;margin-top:12px;display:flex;gap:16px;align-items:flex-start">${logoBadge(e.logo, 48, false)}<div style="min-width:0"><div style="${SG};font-weight:600;font-size:22px;letter-spacing:-.025em;line-height:1.15;margin-bottom:6px">${e.school}</div><div style="font-size:15px;color:#2f3432;line-height:1.5">${e.a}</div><div style="${MONO};font-size:12px;color:#666B68;margin-top:4px">${e.b}</div></div></div>`).join('');
   return `<section id="experience" aria-label="Experience" style="background:#F1F0EA;color:#161918;padding:0 24px clamp(40px,6vw,80px)">
 ${planetHeader('repeating-linear-gradient(174deg,rgba(100,135,160,.2) 0 12px,transparent 12px 50px),radial-gradient(ellipse 80% 30vh at 50% 0,#dfeaef 0,#c2d5df 30%,#bcd0da 55%,#dfe6e8 80%,#F1F0EA 100%)', '0 -2px 12px rgba(195,228,242,.6),0 -18px 60px rgba(150,200,225,.22)', '#F1F0EA', 'THE ARCHIVE')}
 <div style="max-width:1180px;margin:0 auto;padding-top:clamp(36px,5vw,64px)">
@@ -443,7 +445,7 @@ ${planetHeader('repeating-linear-gradient(174deg,rgba(100,135,160,.2) 0 12px,tra
 <ol style="list-style:none;margin:0;padding:0;position:relative"><i aria-hidden="true" style="position:absolute;left:19px;top:20px;bottom:20px;width:1px;background:#161918;opacity:.25"></i>${jobs}</ol>
 <div style="display:flex;flex-direction:column;gap:40px">
 <div id="skills" class="pc">
-<div class="pc-screen">
+<div class="pc-screen tilt">
 <div style="display:flex;justify-content:space-between;${MONO};font-size:11px;letter-spacing:.16em;color:#65B9D0"><span>MVP-8 // TOP SKILLS</span><span style="color:#7FAF7B">● ONLINE</span></div>
 <ul class="chips">${caps}</ul>
 </div>
@@ -459,7 +461,7 @@ ${planetHeader('repeating-linear-gradient(174deg,rgba(100,135,160,.2) 0 12px,tra
 
 function portfolioHTML() {
   const slots = SLOTS.map((s) => s.d
-    ? `<article style="grid-column:1/-1;background:#111516;border:1px solid #242928;display:flex;flex-wrap:wrap;min-height:190px"><div class="thumb" style="flex:1 1 260px;max-width:100%;min-height:170px;border-right:1px solid #242928">${thumb(s.thumb)}</div><div style="flex:3 1 340px;padding:26px 24px;display:flex;flex-direction:column;gap:14px"><span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.16em;color:#E39B36">${s.n}</span><h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.025em;line-height:1.1">${s.t}</h3>${Array.isArray(s.d) ? `<div style="display:flex;flex-direction:column;gap:12px">${s.d.map(([k, v]) => `<div style="display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline"><span style="flex:0 0 108px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#65B9D0">${k}</span><span style="flex:1 1 240px;font-size:15.5px;line-height:1.6;color:#b8bbb6">${v}</span></div>`).join('')}</div>` : `<p style="margin:0;font-size:15.5px;line-height:1.6;color:#b8bbb6">${s.d}</p>`}<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto">${s.href ? `<a class="hbtn" href="${s.href}" target="_blank" rel="noopener" style="margin-right:8px;color:#E8C943">${s.cta || 'Play it'} ↗</a>` : ''}${s.tags.map((t) => `<span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.06em;border:1px solid #3a403e;color:#c4c6c1;padding:5px 9px">${t}</span>`).join('')}</div></div></article>`
+    ? `<article class="panel tilt" style="grid-column:1/-1;display:flex;flex-wrap:wrap;min-height:190px"><div class="thumb" style="flex:1 1 260px;max-width:100%;min-height:170px;border-right:1px solid #242928">${thumb(s.thumb)}</div><div style="flex:3 1 340px;padding:26px 24px;display:flex;flex-direction:column;gap:14px"><span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.16em;color:#E39B36">${s.n}</span><h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.025em;line-height:1.1">${s.t}</h3>${Array.isArray(s.d) ? `<div style="display:flex;flex-direction:column;gap:12px">${s.d.map(([k, v]) => `<div style="display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline"><span style="flex:0 0 108px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#65B9D0">${k}</span><span style="flex:1 1 240px;font-size:15.5px;line-height:1.6;color:#b8bbb6">${v}</span></div>`).join('')}</div>` : `<p style="margin:0;font-size:15.5px;line-height:1.6;color:#b8bbb6">${s.d}</p>`}<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto">${s.href ? `<a class="hbtn" href="${s.href}" target="_blank" rel="noopener" style="margin-right:8px;color:#E8C943">${s.cta || 'Play it'} ↗</a>` : ''}${s.tags.map((t) => `<span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.06em;border:1px solid #3a403e;color:#c4c6c1;padding:5px 9px">${t}</span>`).join('')}</div></div></article>`
     : `<div style="border:1px dashed #666B68;padding:26px 22px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:24px"><span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.16em;color:#E39B36">${s.n}</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:22px;letter-spacing:-.02em">${s.t}</span></div>`).join('');
   return `<section id="portfolio" aria-label="Portfolio" style="background-color:#080A0B;padding:0 24px clamp(40px,6vw,80px);${GRID_BG}">
 ${planetHeader('repeating-linear-gradient(170deg,rgba(101,185,208,.14) 0 10px,transparent 10px 44px),radial-gradient(ellipse 80% 30vh at 50% 0,#33808a 0,#1f5663 25%,#133a46 50%,#0c242d 76%,#080A0B 100%)', '0 -2px 12px rgba(101,185,208,.6),0 -18px 60px rgba(101,185,208,.2)', '#080A0B', 'THE WORKBENCH')}
@@ -540,8 +542,8 @@ function heroHTML() {
   const link = (href, label, ic) => href ? `<a class="hbtn" href="${esc(href)}"${label === 'Email' ? '' : ' target="_blank" rel="noopener"'}>${icon(ic)}${label}</a>` : '';
   const photo = `<img class="photo" src="${esc(CONFIG.photo)}" alt="Portrait of Andrea Mayo" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'Add ${esc(CONFIG.photo)}'}))">`;
   const corners = ['top:-1px;left:-1px;border-width:2px 0 0 2px', 'top:-1px;right:-1px;border-width:2px 2px 0 0', 'bottom:-1px;left:-1px;border-width:0 0 2px 2px', 'bottom:-1px;right:-1px;border-width:0 2px 2px 0'].map((c) => `<i style="position:absolute;${c};width:12px;height:12px;border-color:#65B9D0;border-style:solid"></i>`).join('');
-  return `<div style="position:relative;width:min(1040px,100%)">
-<div style="position:relative;padding:14px 26px 18px;border:1px solid rgba(101,185,208,.55);background:linear-gradient(rgba(101,185,208,.10),rgba(101,185,208,.03));box-shadow:0 0 40px rgba(101,185,208,.18),inset 0 0 40px rgba(101,185,208,.06);transform-origin:50% 100%;animation:holoIn 1.6s ease both">
+  return `<div class="tilt tilt-holo" style="position:relative;width:min(1040px,100%)">
+<div class="holocard" style="position:relative;padding:14px 26px 18px;border:1px solid rgba(101,185,208,.55);background:linear-gradient(rgba(101,185,208,.10),rgba(101,185,208,.03));box-shadow:0 0 40px rgba(101,185,208,.18),inset 0 0 40px rgba(101,185,208,.06);transform-origin:50% 100%;animation:holoIn 1.6s ease both">
 <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(101,185,208,.07) 0 1px,transparent 1px 3px)"></div>
 ${corners}
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 40px">
@@ -766,6 +768,22 @@ main.addEventListener('click', (e) => {
     const body = document.getElementById(x.getAttribute('aria-controls')); if (body) body.hidden = !open;
   });
 });
+
+/* cards lean toward the pointer and catch the light (mouse only) */
+let tilted = null;
+function untilt() { if (tilted) { tilted.style.removeProperty('transform'); tilted.classList.remove('is-tilted'); tilted = null; } }
+addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse' || reduced()) return;
+  const el = e.target.closest && e.target.closest('.tilt');
+  if (el !== tilted) untilt();
+  if (!el) return;
+  const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  const max = Math.min(4, 1500 / r.width);                       // wide cards lean less
+  tilted = el; el.classList.add('is-tilted');
+  el.style.transform = 'perspective(1100px) rotateX(' + ((0.5 - y) * max).toFixed(2) + 'deg) rotateY(' + ((x - 0.5) * max).toFixed(2) + 'deg) translateY(-3px)';
+  el.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); el.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+}, { passive: true });
+document.addEventListener('pointerleave', untilt);
 
 /* ================= travel (hyperspace) ================= */
 /* The jump: ~1.9s. Stars stretch into streaks that accelerate out of the center (0 to 1.0s), a white flash
