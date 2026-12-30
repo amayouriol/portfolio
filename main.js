@@ -95,37 +95,38 @@ const PROJECTS = [
 ];
 
 const JOBS = [
-  { logo: 'bcp', org: 'BCP · 2025–2026', role: 'Deputy Manager, Credit Risk', sum: 'Moved from analyzing credit to owning products inside it: AI agents, a cash flow module, an early-warning system and a growth plan, each with a measured result.', items: [
-    { t: 'Raised the need in user research, then owned a new cash flow module end to end with a team of 4 over ~10 months. She defined v2 and trained 240 users through 15 champions. ~2,500 people used it, covering 50% of the loan book.' },
-    { t: 'As product owner, defined what 4 AI agents delivered and led 5 engineers through 10+ test rounds. A 3-month controlled pilot with 20 officers cut client response time by two-thirds; she recommended the express path for 30% of cases and management approved it.' },
-    { t: 'Designed a staged funding plan that let a fintech in the group launch its first credit card. She modeled 3 scenarios and aligned 10+ teams; the CFO approved hers as funding grew from $7M to $150M.' },
-    { t: 'Turned 70+ client conversations into an early-warning flag with pre-set plans, reaching 30 at-risk clients before they asked. Most drew on the lines and none has defaulted. The team still uses the flag.' },
-    { t: 'Defined the growth strategy for a $365M portfolio: lending grew 38% in a year while bad loans fell from 6.54% to 2.96%. Also built the team’s annual plan, lifting productivity from 86% to 122% of target.' }
+  { logo: 'bcp', org: 'BCP · 2025–2026', role: 'Deputy Manager, Credit Risk', items: [
+    'Owned a new cash flow module from user research to launch. ~2,500 people used it.',
+    'Defined 4 AI agents and led 5 engineers to build them. Client response time fell from 15 days to 5.',
+    'Set the strategy for a $365M portfolio: lending up 38%, bad loans down from 6.54% to 2.96%.'
   ] },
-  { logo: 'bcp', org: 'BCP · 2023–2025', role: 'Assistant Manager, Credit Risk', sum: 'Made credit tools people actually use, and wrote the lending criteria for a segment the bank had no playbook for.', items: [
-    { t: 'Traced a 60-day reporting cycle to teams trusting their own spreadsheets, then led a 7-person team to ship a dashboard that retired them. 80+ users across 12 credit teams, internal NPS of 94, and a division award.' },
-    { t: 'Redesigned the CRM with a UX designer and IT: ranked 50 requests by impact and effort and shipped 15 fixes. Real-time logging of evaluations rose from 20% to 50% in the first month.' },
-    { t: 'Gave every client a dedicated analyst across a 100-person credit division, ending slow answers and repeat explanations. Analysis time fell by 7 days.' },
-    { t: 'Wrote lending criteria for digital companies with no credit history by judging each on how it makes money, and won over risk managers. The segment tripled with no material defaults.' }
+  { logo: 'bcp', org: 'BCP · 2023–2025', role: 'Assistant Manager, Credit Risk', items: [
+    'Led 7 people to build a dashboard. Reporting went from 60 days to 5.',
+    'Improved the CRM with design and IT. Live logging rose from 20% to 50% in a month.',
+    'Wrote lending rules for digital companies. The segment tripled.'
   ] },
-  { logo: 'bcp', org: 'BCP · 2021–2023', role: 'Deputy Assistant Manager', sum: 'Learned to turn data into rules that let the business move faster, and to win decisions without having the title.', items: [
-    { t: 'Found that 87% of invoice financing requests escalated to credit were approved anyway, then built rules on 7 variables so sales could disburse under $40K alone. Volume grew 2.5x and defaults stayed at 2.8% against a 3.5% target.' },
-    { t: 'Rewrote a 10-page approval policy in five working sessions with sales, data, legal and product. Escalations became on-the-spot approvals and monthly volume grew 41% the following year.' },
-    { t: 'Won approval authority, the only analyst to get it, by showing her own approval history already matched her manager’s decisions. Responses went from next-day to same-day.' },
-    { t: 'Designed and taught a week-long financial analysis course so commercial teams could screen credit requests themselves.' }
+  { logo: 'bcp', org: 'BCP · 2021–2023', role: 'Deputy Assistant Manager', items: [
+    'Built rules so sales could approve deals under $40K. Volume grew 2.5x.',
+    'Rewrote a 10-page approval policy. Monthly volume grew 41% the next year.'
   ] },
-  { logo: 'bcp', org: 'BCP · 2020–2021', role: 'Analyst', sum: 'Started in credit analysis and quickly learned how companies make financial decisions.', items: [
-    { t: 'Named best analyst of the semester three months into the role.' },
-    { t: 'Spotted a mismatch between 12-month debt and a client’s 3-year contracts before it showed in the financials, then restructured the debt alone.' }
+  { logo: 'bcp', org: 'BCP · 2020–2021', role: 'Analyst', items: [
+    'Named best analyst of the semester after three months.',
+    'Caught a debt risk before it showed in the financials, then restructured it.'
   ] },
-  { logo: 'bbva', org: 'BBVA · 2020', role: 'Business Analyst', sum: 'Supported wholesale banking decisions through analysis and a close view of client needs.', items: [
-    { t: 'Raced a capped government relief pool by modeling cash flows live on morning client calls, structuring loans for 10 clients who placed all their financing with the bank.' }
+  { logo: 'bbva', org: 'BBVA · 2020', role: 'Business Analyst', items: [
+    'Structured relief loans for 10 clients, who moved all their financing to the bank.'
   ] },
-  { logo: 'ey', org: 'EY · 2018–2020', role: 'Transfer Pricing', sum: 'Learned to structure ambiguous questions, analyze businesses, and communicate rigorous conclusions.', items: [
-    { t: 'Built transfer pricing documentation for some of Peru’s largest economic groups and multinationals.' }
+  { logo: 'ey', org: 'EY · 2018–2020', role: 'Transfer Pricing', items: [
+    'Wrote transfer pricing reports for large Peruvian groups and multinationals.'
   ] }
 ];
 const CAPS = ['Problem framing', 'Analytical thinking', 'Cross-functional leadership', 'Execution', 'Building with AI', 'Executive communication'];
+const VOLUNTEER = [
+  { logo: 'assets/logos/wif.png', org: 'Women in Finance', role: 'Product Manager, Volunteer', when: '2025–2026', items: [
+    'Built a recruiting portal for a 12-person nonprofit using AI coding tools.',
+    'Cut mentee selection from 20+ days to about 10.'
+  ] }
+];
 const EDU = [
   { logo: 'haas', school: 'UC Berkeley — Haas School of Business', a: 'MBA Candidate', b: 'Class of 2028' },
   { logo: 'esan', school: 'Universidad ESAN', a: 'Economics and International Business', b: 'Undergraduate degree' },
@@ -133,12 +134,12 @@ const EDU = [
 ];
 const SLOTS = [
   { thumb: 'crm', n: 'PROJECT 01', t: 'Women in Finance: one portal for the whole mentorship cycle', d: [
-    ['The problem', 'A 12-person nonprofit ran its mentorship applications out of one shared spreadsheet. Coordinators blocked each other, comments broke the rows, and picking mentees took 20+ days.'],
-    ['What she built', 'She scoped and shipped a team portal that runs the cycle end to end: applicant profiles with AI summaries, reviews and interviews done in parallel, automatic reviewer assignment, mentor matching, and the event calendar, task board and director dashboard around it.'],
-    ['The impact', 'Mentee selection fell from 20+ days to about 10, and the whole team now works in one system instead of one spreadsheet.']
-  ], tags: ['0-to-1 product', 'Prioritization', 'Workflow automation', 'Claude Code', 'Codex', 'Vercel'], href: 'wif-mentorship-crm.html', cta: 'View demo' },
-  { thumb: 'lyrics', n: 'PROJECT 02', t: 'Fill the Lyrics: a YouTube lyrics game', d: 'A game that plays a song from YouTube and blanks out words in its synced lyrics for the player to fill in by typing or by voice. Built through weekly build-test-fix cycles: she tuned difficulty (one blank per two lines up to 3–4 per line), cut repeated words, and added scoring and language filters.', tags: ['YouTube', 'Lyrics sync', 'Voice input', 'Game design', 'Vercel'], href: 'https://lyrics-game-two.vercel.app/' },
-  { thumb: 'ledger', n: 'PROJECT 03 · IN PROGRESS', t: 'Buddi: personal and shared money, in one ledger', d: 'A phone-first app for tracking personal spending and money shared with friends, who stay names in the ledger and never need an account. She wrote the MVP spec: one-tap phone sign-in, a split-bill flow that gets the accounting right (repayments never count as income or spending), and AI that drafts entries from voice, text or receipt photos but never saves without her review.', tags: ['PWA', 'Supabase', 'PostgreSQL + RLS', 'Gemini', 'Product spec'], href: 'https://github.com/amayouriol/buddi-finance', cta: 'View on GitHub' }
+      ['The problem', 'A nonprofit ran applications in one shared spreadsheet. People blocked each other.'],
+      ['What she built', 'A team portal for reviews, interviews and mentor matching, with AI summaries.'],
+      ['The impact', 'Mentee selection fell from 20+ days to about 10.']
+    ], tags: ['0-to-1 product', 'Prioritization', 'Workflow automation', 'Claude Code', 'Codex', 'Vercel'], href: 'wif-mentorship-crm.html', cta: 'View demo' },
+  { thumb: 'lyrics', n: 'PROJECT 02', t: 'Fill the Lyrics: a YouTube lyrics game', d: 'Play a song from YouTube and fill in the missing words, by typing or by voice. Improved through weekly build-and-test rounds.', tags: ['YouTube', 'Lyrics sync', 'Voice input', 'Game design', 'Vercel'], href: 'https://lyrics-game-two.vercel.app/' },
+  { thumb: 'ledger', n: 'PROJECT 03 · IN PROGRESS', t: 'Buddi: personal and shared money, in one ledger', d: 'A phone app to track your own spending and money shared with friends. AI drafts entries from voice, text or receipt photos, and you confirm them.', tags: ['PWA', 'Supabase', 'PostgreSQL + RLS', 'Gemini', 'Product spec'], href: 'https://amayouriol.github.io/buddi-finance/', cta: 'View app' }
 ];
 const ORBIT = [{ label: 'Business', a: -125, r: 50 }, { label: 'Technology', a: -25, r: 34 }, { label: 'People', a: 60, r: 50 }, { label: 'Data', a: 155, r: 34 }];
 
@@ -389,7 +390,7 @@ ${orbit}
 
 function projectsHTML() {
   const cards = PROJECTS.map((p, i) => {
-    const secs = [['Overview', p.summary], ...p.secs].map(([name, body], j) => `<div style="display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-top:1px solid #242928"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#E39B36;padding-top:3px">${String(j + 1).padStart(2, '0')}</span><div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;margin-bottom:4px">${name}</div><div style="font-size:14.5px;line-height:1.55;color:#c4c6c1">${esc(body)}</div></div></div>`).join('');
+    const secs = p.secs.map(([name, body], j) => `<div style="display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-top:1px solid #242928"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#E39B36;padding-top:3px">${String(j + 1).padStart(2, '0')}</span><div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;margin-bottom:4px">${name}</div><div style="font-size:14.5px;line-height:1.55;color:#c4c6c1">${esc(body)}</div></div></div>`).join('');
     const metrics = p.metrics.map((m) => `<div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:27px;letter-spacing:-.03em;color:#E8C943;line-height:1">${m.v}</div><div style="font-size:12.5px;line-height:1.4;color:#9a9e99;margin-top:6px">${m.t}</div></div>`).join('');
     const tags = p.tags.map((t) => `<span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.06em;border:1px solid #3a403e;color:#c4c6c1;padding:5px 9px">${t}</span>`).join('');
     return `<article style="background:#111516;border:1px solid #242928;position:relative;padding:0 26px 26px">
@@ -427,25 +428,28 @@ function experienceHTML() {
 <span class="node${current ? ' open' : ''}">${logoBadge(j.logo, 38)}</span>
 <div style="${MONO};font-size:12px;letter-spacing:.16em;color:#b9701a;margin-bottom:6px">${j.org}</div>
 <h3 style="margin:0 0 8px;${SG};font-weight:600;font-size:clamp(21px,3vw,26px);letter-spacing:-.025em;line-height:1.15">${j.role}</h3>
-<p style="margin:0;font-size:16px;line-height:1.6;color:#2f3432">${j.sum}</p>
-<ul style="margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">${j.items.map((it) => `<li style="display:grid;grid-template-columns:14px 1fr;font-size:15.5px;line-height:1.55;color:#2f3432"><i style="width:6px;height:6px;background:#E39B36;margin-top:8px"></i><span>${it.t}</span></li>`).join('')}</ul>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">${j.items.map((t) => `<li style="display:grid;grid-template-columns:14px 1fr;font-size:15.5px;line-height:1.55;color:#2f3432"><i style="width:6px;height:6px;background:#E39B36;margin-top:8px"></i><span>${t}</span></li>`).join('')}</ul>
 </li>`;
   }).join('');
-  const caps = CAPS.map((c, i) => `<div style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;gap:12px;${MONO};font-size:12px;letter-spacing:.06em;margin-bottom:7px"><span>${c}</span><span class="pct" style="--i:${i};color:#E39B36">100%</span></div><div style="position:relative;height:10px;background:#242928"><div class="skbar" style="--i:${i};position:absolute;left:0;top:0;bottom:0;background:#E39B36"></div><div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 12px,#111516 12px 14px)"></div></div></div>`).join('');
+  const caps = CAPS.map((c, i) => `<li class="chip" style="--i:${i}">${c}</li>`).join('');
+  const vol = VOLUNTEER.map((v) => `<div style="padding:20px 0;border-bottom:1px solid rgba(22,25,24,.2)"><img src="${v.logo}" alt="${esc(v.org)}" width="150" loading="lazy" style="display:block;height:auto;background:#fff;padding:12px 14px;border-radius:6px;margin-bottom:14px;box-shadow:inset 0 0 0 1px rgba(22,25,24,.14)"><div style="${SG};font-weight:600;font-size:22px;letter-spacing:-.025em;line-height:1.15">${v.role}</div><div style="${MONO};font-size:12px;color:#666B68;margin:6px 0 12px">${v.org} · ${v.when}</div><ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">${v.items.map((t) => `<li style="display:grid;grid-template-columns:14px 1fr;font-size:15.5px;line-height:1.55;color:#2f3432"><i style="width:6px;height:6px;background:#E39B36;margin-top:8px"></i><span>${t}</span></li>`).join('')}</ul></div>`).join('');
   const edu = EDU.map((e) => `<div style="padding:20px 0;border-bottom:1px solid rgba(22,25,24,.2);display:flex;gap:16px;align-items:flex-start">${logoBadge(e.logo, 48, false)}<div style="min-width:0"><div style="${SG};font-weight:600;font-size:22px;letter-spacing:-.025em;line-height:1.15;margin-bottom:6px">${e.school}</div><div style="font-size:15px;color:#2f3432;line-height:1.5">${e.a}</div><div style="${MONO};font-size:12px;color:#666B68;margin-top:4px">${e.b}</div></div></div>`).join('');
   return `<section id="experience" aria-label="Experience" style="background:#F1F0EA;color:#161918;padding:0 24px clamp(40px,6vw,80px)">
 ${planetHeader('repeating-linear-gradient(174deg,rgba(100,135,160,.2) 0 12px,transparent 12px 50px),radial-gradient(ellipse 80% 30vh at 50% 0,#dfeaef 0,#c2d5df 30%,#bcd0da 55%,#dfe6e8 80%,#F1F0EA 100%)', '0 -2px 12px rgba(195,228,242,.6),0 -18px 60px rgba(150,200,225,.22)', '#F1F0EA', 'THE ARCHIVE')}
 <div style="max-width:1180px;margin:0 auto;padding-top:clamp(36px,5vw,64px)">
 <h2 style="${H2};max-width:880px">Product results, earned inside a bank.</h2>
-<p style="margin:0 0 64px;font-size:clamp(17px,2vw,20px);line-height:1.65;color:#2f3432;max-width:720px">Andrea doesn’t just analyze problems. She finds the real one, ships the fix with engineers, proves it worked, and gets people to use it. Six years of that across BCP, BBVA and EY, with the numbers to back it.</p>
+<p style="margin:0 0 64px;font-size:clamp(17px,2vw,20px);line-height:1.65;color:#2f3432;max-width:720px">Six years across BCP, BBVA and EY: finding the real problem, shipping the fix and getting people to use it.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:56px;align-items:start">
 <ol style="list-style:none;margin:0;padding:0;position:relative"><i aria-hidden="true" style="position:absolute;left:19px;top:20px;bottom:20px;width:1px;background:#161918;opacity:.25"></i>${jobs}</ol>
 <div style="display:flex;flex-direction:column;gap:40px">
-<div id="skills" style="background:#111516;color:#E7E8E4;padding:26px 24px 12px;border:1px solid #242928">
-<div style="display:flex;justify-content:space-between;${MONO};font-size:11px;letter-spacing:.16em;color:#65B9D0;margin-bottom:20px"><span>MVP-8 // TOP SKILLS</span><span style="color:#7FAF7B">● ALL SYSTEMS GO</span></div>
-${caps}
-
+<div id="skills" class="pc">
+<div class="pc-screen">
+<div style="display:flex;justify-content:space-between;${MONO};font-size:11px;letter-spacing:.16em;color:#65B9D0"><span>MVP-8 // TOP SKILLS</span><span style="color:#7FAF7B">● ONLINE</span></div>
+<ul class="chips">${caps}</ul>
 </div>
+<div class="pc-neck" aria-hidden="true"></div><div class="pc-base" aria-hidden="true"></div>
+</div>
+<div><h3 style="margin:0 0 6px;${MONO};font-weight:500;font-size:12px;letter-spacing:.2em;color:#b9701a">VOLUNTEERING</h3>${vol}</div>
 <div><h3 style="margin:0 0 6px;${MONO};font-weight:500;font-size:12px;letter-spacing:.2em;color:#b9701a">EDUCATION</h3>${edu}</div>
 </div>
 </div>
@@ -748,8 +752,6 @@ function enterSection(id) {
   S.dockOpen = true; S.overDock = false;
   paintDock();
   window.scrollTo({ top: 0, behavior: 'instant' });
-  const sk = $('#skills');
-  if (sk) { if ('IntersectionObserver' in window) { const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { sk.classList.add('go'); io.disconnect(); } }, { threshold: 0.35 }); io.observe(sk); } else sk.classList.add('go'); }
 }
 
 /* case-study / job accordions */
