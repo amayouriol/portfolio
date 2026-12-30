@@ -311,7 +311,6 @@ button{font:inherit}
 .scr p{font-size:13px;line-height:1.5}
 .scr-head span:last-child,.tour-hint{display:none}
 }
-@media (max-height:700px){.scr-art{display:none}.scr{gap:6px}}
 
 /* ---- the console folds into a slim bar ---- */
 .dock .docknav{transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s}
@@ -373,3 +372,18 @@ body:has(.ph-wrap) #sky{display:none}
 .story1-text h2{font-size:23px}
 .story1-text p{font-size:12.5px}
 }
+
+/* the icon is always shown: above the title, or beside it on short windows */
+.scr-title{flex:1 0 auto;display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+.scr .scr-art{flex:1 0 auto;display:grid;place-items:center;min-height:68px}
+.scr .scr-art svg{width:68px;height:68px;max-height:none}
+@media (max-height:760px){
+.scr{gap:8px}
+.scr-title{flex:0 0 auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;margin-top:2px}
+.scr .scr-art{flex:0 0 auto;min-height:0}
+.scr .scr-art svg{width:60px;height:60px}
+.scr{justify-content:center}
+.scr-head{margin-bottom:auto}
+.scr-tag{margin-bottom:auto}
+}
+@media (max-width:860px) and (max-height:700px){.scr .scr-art svg{width:48px;height:48px}}

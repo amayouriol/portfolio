@@ -334,8 +334,8 @@ function tourHTML() {
   const screens = CHAPTERS.map((c, i) => `<article class="scr" aria-label="Chapter ${c.n}: ${esc(c.t)}" data-i="${i}">
 <i class="hc tl"></i><i class="hc tr"></i><i class="hc bl"></i><i class="hc br"></i>
 <div class="scr-head"><span>● CHAPTER ${c.n} / ${n}</span><span>MVP-8 TRANSMISSION</span></div>
-<div class="scr-art">${glyph(c.g)}</div>
-<h3>${c.t}</h3>
+<div class="scr-title"><div class="scr-art">${glyph(c.g)}</div>
+<h3>${c.t}</h3></div>
 <p>${c.p}</p>
 <span class="scr-tag">${c.l}</span></article>`).join('');
   return `<div class="tour" id="tour">
