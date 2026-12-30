@@ -263,12 +263,12 @@ const SHIP_SVG = {
 };
 /* Every flight keeps to its own horizontal lane (y, in vh), so no two paths can ever cross. */
 const FLIGHTS = [
-  { kind: 'sd', y: 7, dir: 1, w: 130, op: 0.6, dur: 170, at: 0.2, depth: 6, fleet: 1 },
-  { kind: 'tie', y: 24, dir: -1, w: 22, op: 0.7, dur: 66, at: 0.1, depth: 12, fleet: 3 },
-  { kind: 'sd', y: 36, dir: -1, w: 62, op: 0.4, dur: 220, at: 0.7, depth: 4, fleet: 1 },
-  { kind: 'xw', y: 48, dir: 1, w: 38, op: 0.8, dur: 56, at: 0.4, depth: 16, fleet: 3 },
-  { kind: 'tie', y: 61, dir: 1, w: 12, op: 0.45, dur: 100, at: 0.8, depth: 6, fleet: 2 },
-  { kind: 'xw', y: 61, dir: 1, w: 14, op: 0.45, dur: 100, at: 0.3, depth: 6, fleet: 1 }
+  { kind: 'sd', y: 7, dir: 1, w: 160, lum: 1, dur: 170, at: 0.2, depth: 6, fleet: 1 },
+  { kind: 'tie', y: 24, dir: -1, w: 28, lum: 1.1, dur: 66, at: 0.1, depth: 12, fleet: 3 },
+  { kind: 'sd', y: 36, dir: -1, w: 84, lum: 0.8, dur: 220, at: 0.7, depth: 4, fleet: 1 },
+  { kind: 'xw', y: 48, dir: 1, w: 50, lum: 1.1, dur: 56, at: 0.4, depth: 16, fleet: 3 },
+  { kind: 'tie', y: 61, dir: 1, w: 18, lum: 0.85, dur: 100, at: 0.8, depth: 6, fleet: 2 },
+  { kind: 'xw', y: 61, dir: 1, w: 22, lum: 0.85, dur: 100, at: 0.3, depth: 6, fleet: 1 }
 ];
 const FORMATION = { 1: [[0, 0]], 2: [[0, 0], [-1.5, 0.5]], 3: [[0, 0], [-1.35, -0.85], [-1.35, 0.85]] };
 function shipsHTML() {
@@ -277,7 +277,7 @@ function shipsHTML() {
   FLIGHTS.forEach((f) => {
     const w = f.w * small, from = f.dir > 0 ? -45 : 145, to = f.dir > 0 ? 145 : -45;
     const flip = f.dir < 0 && f.kind !== 'tie' ? 'scaleX(-1)' : 'none';
-    const ships = FORMATION[f.fleet].map(([x, y], i) => `<div style="position:absolute;left:${(x * w).toFixed(1)}px;top:${(y * w * 0.7).toFixed(1)}px;width:${w}px;transform:translate(-50%,-50%)"><div class="shipbody" style="opacity:${f.op};filter:drop-shadow(0 0 4px rgba(101,185,208,.25))${f.op < 0.65 ? ' blur(.6px)' : ''};animation-duration:${f.kind === 'sd' ? 9 : 3}s;animation-delay:${-i * 1.1}s">${SHIP_SVG[f.kind]}</div></div>`).join('');
+    const ships = FORMATION[f.fleet].map(([x, y], i) => `<div style="position:absolute;left:${(x * w).toFixed(1)}px;top:${(y * w * 0.7).toFixed(1)}px;width:${w}px;transform:translate(-50%,-50%)"><div class="shipbody" style="filter:brightness(${f.lum}) contrast(1.15) drop-shadow(0 -1px 0 rgba(215,238,250,.75)) drop-shadow(0 2px 1px rgba(0,0,0,.9));animation-duration:${f.kind === 'sd' ? 9 : 3}s;animation-delay:${-i * 1.1}s">${SHIP_SVG[f.kind]}</div></div>`).join('');
     (layers[f.depth] = layers[f.depth] || []).push(`<div class="flight" style="--x0:${from}vw;--y0:${f.y}vh;--x1:${to}vw;--y1:${f.y}vh;--s0:1;--s1:1;animation-duration:${f.dur}s;animation-delay:${-f.at * f.dur}s"><div style="transform:${flip}">${ships}</div></div>`);
   });
   const groups = Object.entries(layers).map(([d, items]) => `<div class="plx" data-depth="${d}" style="position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.7,.2,1)">${items.join('')}</div>`).join('');
