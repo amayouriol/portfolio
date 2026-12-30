@@ -289,7 +289,7 @@ button{font:inherit}
 .tour-ring{z-index:1}
 .tour-emit{position:absolute;left:50%;bottom:66px;width:150px;height:24px;margin-left:-75px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#effdff 0,#65B9D0 22%,#22363d 44%,#8b928f 62%,#2a3032 100%);box-shadow:0 0 26px 6px rgba(56,160,190,.45),0 5px 0 #171c1d,0 12px 20px rgba(60,35,10,.35)}
 .tour-hud{position:absolute;left:0;right:0;bottom:44px;display:none}
-.tour-hud{display:flex;justify-content:center;gap:16px;align-items:center;bottom:36px;font:10.5px 'DM Mono',monospace;letter-spacing:.2em;color:#56605d}
+.tour-hud{display:flex;justify-content:center;gap:16px;align-items:center;bottom:49px;z-index:2;font:10.5px 'DM Mono',monospace;letter-spacing:.2em;color:#56605d}
 .tour-dots{display:inline-flex;gap:7px}
 .tour-dots i{width:8px;height:8px;border-radius:50%;background:rgba(22,25,24,.22);transition:all .3s}
 .tour-dots i.on{width:22px;border-radius:5px;background:#1d7d99}
