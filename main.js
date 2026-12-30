@@ -505,7 +505,9 @@ function wireSteps(stage, can, go) {
     if (e.ctrlKey) return;
     const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
     const now = performance.now(), fresh = now - last > 180; last = now;   // ignore a trackpad's momentum tail
-    if (can(Math.sign(d)) || !fresh) e.preventDefault();
+    const ok = can(Math.sign(d));
+    if (ok === 'page') return;
+    if (ok || !fresh) e.preventDefault();
     if (now < locked) return;
     if (fresh) sum = 0;
     sum += d * (e.deltaMode === 1 ? 30 : 1);
@@ -530,55 +532,70 @@ function wireSteps(stage, can, go) {
   addEventListener('keydown', keys);
 }
 
-/* Portfolio: the title stays put. Clicking a hologram zooms into that project; "All projects" zooms back out. */
+/* Portfolio: the title stays put. Below it, scrolling or swiping flies from the three holograms through
+   each project and back to the three; clicking a hologram zooms straight into that project. */
 function wireZoom() {
   const stage = $('#portfolio'); if (!stage) return;
-  const zoom = $('.zoom', stage), over = $('.zs-intro', stage), cards = $$('.zs-proj', stage), thumbs = $$('.pk', stage), sky = $('.ph-space', stage);
-  let open = -1, shown = 0, from = 0, goal = 0, t0 = 0, raf = 0;     // shown: 0 = the three in a row, 1 = inside a project
+  const zoom = $('.zoom', stage), slides = $$('.zs', stage), thumbs = $$('.pk', stage), dots = $$('.tour-dots button', stage), sky = $('.ph-space', stage), n = slides.length;
+  let at = 0, prev = 0, dir = 1, e = 1, t0 = 0, raf = 0;      // at = slide on screen (0 = the three in a row)
   const paint = (el, scale, op, blur) => {
     el.style.transform = `scale(${scale.toFixed(3)})`;
     el.style.opacity = op.toFixed(3);
     el.style.filter = blur > 0.1 ? `blur(${blur.toFixed(1)}px)` : 'none';
     el.style.visibility = op > 0 ? 'visible' : 'hidden';
   };
+  // going forward the old screen flies past the camera and the new one grows out of the distance; backwards is the reverse
   const place = () => {
-    const t = shown, still = reduced();
-    paint(over, still ? 1 : 1 + 1.6 * t, Math.max(0, 1 - 1.35 * t), still ? 0 : Math.min(9, t * 9));
-    over.inert = goal === 1;
-    cards.forEach((el, i) => {
-      const u = i === open ? t : 0;
-      paint(el, still ? 1 : 0.3 + 0.7 * u, Math.max(0, 1.35 * u - 0.35), still ? 0 : Math.min(9, (1 - u) * 9));
-      el.inert = !(i === open && goal === 1);
+    const still = reduced(), far = 0.3, near = 2.6;
+    slides.forEach((el, i) => {
+      if (i === at) paint(el, still ? 1 : (dir > 0 ? far + (1 - far) * e : near - (near - 1) * e), Math.max(0, 1.35 * e - 0.35), still ? 0 : (1 - e) * 9);
+      else if (i === prev && e < 1) paint(el, still ? 1 : 1 + ((dir > 0 ? near : far) - 1) * e, Math.max(0, 1 - 1.35 * e), still ? 0 : e * 9);
+      else paint(el, 1, 0, 0);
+      el.inert = i !== at;
     });
-    sky.style.transform = still ? '' : `scale(${(1 + 0.12 * t).toFixed(3)})`;
+    const depth = (at ? 1 : 0) * e + (prev ? 1 : 0) * (1 - e);
+    sky.style.transform = still ? '' : `scale(${(1 + 0.12 * depth).toFixed(3)})`;
+    dots.forEach((el, i) => el.setAttribute('aria-current', String(i === at)));
   };
   const tick = (now) => {
     if (!stage.isConnected) return;
-    const p = Math.min(1, Math.max(0, (now - t0) / 850)), e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(2 - 2 * p, 3) / 2;
-    shown = from + (goal - from) * e;
+    const p = Math.min(1, Math.max(0, (now - t0) / 850));
+    e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(2 - 2 * p, 3) / 2;
     place();
     raf = p < 1 ? requestAnimationFrame(tick) : 0;
   };
-  const move = (to) => {
-    goal = to; from = shown; t0 = performance.now();
-    if (reduced()) { shown = goal; place(); return; }
+  const show = (k, way) => {
+    if (k === at) return false;
+    // fly into (or out of) the matching hologram
+    const thumb = thumbs[(k || at) - 1];
+    if (thumb && (at === 0 || k === 0)) {
+      const z = zoom.getBoundingClientRect(), col = thumb.offsetLeft + thumb.offsetWidth / 2;
+      slides[0].style.transformOrigin = `${col + parseFloat(getComputedStyle(zoom).paddingLeft)}px ${Math.min(thumb.offsetHeight / 2, z.height / 2)}px`;
+    }
+    prev = at; at = k; dir = way; t0 = performance.now(); e = reduced() ? 1 : 0;
     place();
-    if (!raf) raf = requestAnimationFrame(tick);
+    if (!reduced() && !raf) raf = requestAnimationFrame(tick);
+    return true;
   };
-  thumbs.forEach((b, i) => b.addEventListener('click', () => {
-    const a = b.getBoundingClientRect(), z = zoom.getBoundingClientRect();
-    over.style.transformOrigin = `${a.left + a.width / 2 - z.left}px ${a.top + a.height / 2 - z.top}px`;   // fly into the one clicked
-    open = i; move(1);
-    $('.zs-back', cards[i]).focus({ preventScroll: true });
-  }));
-  const close = () => { if (goal === 0) return; move(0); thumbs[open].focus({ preventScroll: true }); };
+  // on a window too short to hold a project, the page scrolls first and zooms once it reaches the end
+  const room = (d) => (d > 0 ? scrollY + innerHeight < document.documentElement.scrollHeight - 2 : scrollY > 2);
+  const step = (d) => !room(d) && show((at + d + n) % n, d);
+  wireSteps(stage, (d) => (room(d) ? 'page' : true), step);
+  thumbs.forEach((b, i) => b.addEventListener('click', () => { show(i + 1, 1); $('.zs-back', slides[i + 1]).focus({ preventScroll: true }); }));
+  const close = () => { const was = at; if (show(0, -1)) thumbs[was - 1].focus({ preventScroll: true }); };
   $$('.zs-back', stage).forEach((b) => b.addEventListener('click', close));
-  const keys = (e) => {
+  dots.forEach((el, i) => el.addEventListener('click', () => show(i, i > at ? 1 : -1)));
+  const keys = (ev) => {
     if (!stage.isConnected) { removeEventListener('keydown', keys); return; }
-    if (e.key === 'Escape' && !dock.contains(e.target)) close();
+    if (ev.key === 'Escape' && at && !dock.contains(ev.target)) close();
   };
   addEventListener('keydown', keys);
-  place();
+  const touch = () => {
+    if (!stage.isConnected) { removeEventListener('resize', touch); return; }
+    stage.style.touchAction = document.documentElement.scrollHeight > innerHeight + 2 ? 'pan-y' : 'none';
+  };
+  addEventListener('resize', touch);
+  place(); touch();
 }
 
 function portfolioHTML() {
@@ -597,6 +614,7 @@ ${planetHeader('repeating-linear-gradient(170deg,rgba(101,185,208,.14) 0 10px,tr
 <div class="zs zs-intro"><div class="zs-peek">${peek}</div></div>
 ${projects}
 </div>
+<div class="tour-hud"><span class="tour-dots">${['All projects', ...names].map((t) => `<button type="button" aria-label="${esc(t)}"></button>`).join('')}</span><span class="tour-hint" aria-hidden="true">SCROLL TO ZOOM</span></div>
 </section>`;
 }
 

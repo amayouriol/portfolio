@@ -476,3 +476,19 @@ p.pg-p,.story1-text p.pg-p{font-size:12.5px;line-height:1.45}
 .pf1 .zoom{margin-top:clamp(14px,2.4vh,28px)}
 @media (max-height:700px) and (min-width:861px){.pf-head{padding-top:clamp(170px,30vh,var(--pgt))}}
 @media (max-width:860px){.pf-head{padding-top:var(--pgt)}.pf1 .ph-wrap{height:560px}.pf1 .ph-wrap .planet{top:8%}}
+
+.pf1{padding-bottom:34px}
+.pf1 .tour-hud{bottom:6px}
+/* short windows: give the text more width so a project still fits */
+@media (min-width:861px) and (max-height:780px){
+.zs-card{grid-template-columns:minmax(0,3fr) minmax(0,9fr)}
+.zs-media .holo{min-height:0}
+.zs-foot span{display:none}
+.zs-text{gap:6px;padding:10px 18px 12px}
+.zs-text dl{gap:5px}
+.zs-text dd,.zs-text p{font-size:12.5px;line-height:1.38}
+.zs-back{min-height:28px}
+}
+.pf1 .tour-hud{color:#8d928e}
+.pf1 .tour-dots button::after{background:rgba(231,232,228,.32)}
+.pf1 .tour-dots button[aria-current="true"]::after{background:#65B9D0}
