@@ -9,8 +9,8 @@ The site is a small space-ship journey. A Star Wars-style crawl introduces Andre
 | Section | What it shows |
 |---|---|
 | **Her Story** | The path from finance to product and strategy, as an orbital diagram and one screen with four hologram chapters that turn when you scroll or swipe |
-| **How She Works** | Four anonymized case studies with metrics and a Problem → Impact flow |
-| **Experience** | A role timeline with short bullets (confirmed Story Bank numbers), skills on a holo-projector, volunteering and education |
+| **How She Works** | Case studies as holograms under a fixed title; scroll or click to zoom into each |
+| **Experience** | BCP, BBVA, EY, skills, volunteering and education as holograms; scroll or click to zoom into each |
 | **Portfolio** | Personal projects under a fixed title; scroll to zoom through them or click a hologram: a recruiting CRM, a YouTube lyrics game, and Buddi |
 | **Contact** | Email, LinkedIn, GitHub and Substack |
 

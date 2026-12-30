@@ -426,75 +426,80 @@ ${orbit}
 </section>`;
 }
 
-function projectsHTML() {
-  const cards = PROJECTS.map((p, i) => {
-    const secs = [['Overview', p.summary], ...p.secs].map(([name, body], j) => `<div style="display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-top:1px solid #242928"><span style="font-family:'DM Mono',monospace;font-size:11px;color:#E39B36;padding-top:3px">${String(j + 1).padStart(2, '0')}</span><div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;margin-bottom:4px">${name}</div><div style="font-size:14.5px;line-height:1.55;color:#c4c6c1">${esc(body)}</div></div></div>`).join('');
-    const metrics = p.metrics.map((m) => `<div><div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:27px;letter-spacing:-.03em;color:#E8C943;line-height:1">${m.v}</div><div style="font-size:12.5px;line-height:1.4;color:#9a9e99;margin-top:6px">${m.t}</div></div>`).join('');
-    const tags = p.tags.map((t) => `<span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.06em;border:1px solid #3a403e;color:#c4c6c1;padding:5px 9px">${t}</span>`).join('');
-    return `<article style="background:#111516;border:1px solid #242928;position:relative;padding:0 26px 26px">
-<div class="thumb" style="margin:0 -26px 24px;height:150px;border-bottom:1px solid #242928">${thumb(p.thumb)}</div>
-<i style="position:absolute;left:-1px;top:-1px;width:14px;height:14px;border-left:2px solid #E39B36;border-top:2px solid #E39B36;z-index:1"></i>
-<div style="display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.16em;color:#666B68;margin-bottom:16px"><span>CASE ${String(i + 1).padStart(2, '0')}</span><span style="color:#7FAF7B">● ANONYMIZED</span></div>
-<h3 style="margin:0 0 10px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(24px,3vw,30px);letter-spacing:-.03em;line-height:1.05">${p.title}</h3>
-<p style="margin:0 0 22px;font-size:15.5px;line-height:1.6;color:#b8bbb6">${p.summary}</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;padding:18px 0;border-top:1px solid #242928;border-bottom:1px solid #242928;margin-bottom:18px">${metrics}</div>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">${tags}</div>
-<button type="button" class="casebtn" data-toggle="case" data-open="Open case study" data-close="Close case study" aria-expanded="false" aria-controls="case-${i}"><span class="t">Open case study</span><span class="s" aria-hidden="true">+</span></button>
-<div id="case-${i}" hidden style="margin-top:24px">
-<div aria-label="Case flow" style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:22px"><span style="color:#65B9D0">Problem</span><span style="color:#666B68">→</span><span style="color:#65B9D0">Discovery</span><span style="color:#666B68">→</span><span style="color:#65B9D0">Decision</span><span style="color:#666B68">→</span><span style="color:#65B9D0">Solution</span><span style="color:#666B68">→</span><span style="color:#E8C943">Impact</span></div>
-${secs}
-<p style="margin:16px 0 0;font-family:'DM Mono',monospace;font-size:11px;line-height:1.6;color:#666B68">No confidential data, client information or internal systems shown. Visuals are simplified and conceptual.</p>
+/* The one-screen pattern shared by How She Works, Experience and Portfolio: a fixed title inside the planet,
+   a row of holograms under it, and one screen per hologram that the camera zooms into. */
+function zoomSection({ id, label, cls = '', planet, halo, fade, arriving, title, sub, back, names, tiles, screens }) {
+  const row = tiles.map((t, i) => `<button type="button" class="pk" aria-label="Zoom into ${esc(names[i])}">${t}</button>`).join('');
+  const slides = screens.map((body, i) => `<article class="zs zs-proj" aria-label="${esc(names[i])}"><div class="zs-card">${body.replace('<!--back-->', `<button type="button" class="zs-back">← ${back}</button>`)}</div></article>`).join('');
+  return `<section id="${id}" class="pf1 ${cls}" aria-label="${label}" style="${cls.includes('ice') ? '' : GRID_BG}">
+${planetHeader(planet, halo, fade, arriving)}
+<div class="pf-head"><h2 class="pg-h">${title}</h2>
+<p class="pg-p">${sub}</p></div>
+<div class="zoom">
+<div class="zs zs-intro"><div class="zs-peek" style="--cols:${tiles.length}">${row}</div></div>
+${slides}
 </div>
-</article>`;
-  }).join('');
-  return `<section id="projects" aria-label="How She Works" style="padding:0 24px clamp(40px,6vw,80px);${GRID_BG}">
-${planetHeader('repeating-linear-gradient(176deg,rgba(0,0,0,.28) 0 10px,transparent 10px 40px),radial-gradient(ellipse 80% 30vh at 50% 0,#454a47 0,#2a2e2c 25%,#161918 55%,#0c0e0d 80%,#080A0B 100%)', '0 -2px 12px rgba(227,155,54,.5),0 -16px 60px rgba(227,155,54,.16)', '#080A0B', 'THE FORGE')}
-<div class="pg">
-<h2 class="pg-h">How she approaches difficult problems.</h2>
-<p class="pg-p" style="margin-bottom:56px;color:#b8bbb6">The outcomes matter. So does the path to get there: understanding the problem, aligning people, making trade-offs, and learning from what happens next.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:20px;align-items:start">${cards}</div>
-</div>
+<div class="tour-hud"><span class="tour-dots">${[back, ...names].map((t) => `<button type="button" aria-label="${esc(t)}"></button>`).join('')}</span><span class="tour-hint" aria-hidden="true">SCROLL TO ZOOM</span></div>
 </section>`;
+}
+/* several pieces of one screen, shown one at a time so everything fits */
+function tabbed(labels, panels, name) {
+  return `<div class="tabbox"><div class="tabs" role="group" aria-label="${esc(name)}">${labels.map((t, i) => `<button type="button" data-tab="${i}" aria-pressed="${i === 0}">${t}</button>`).join('')}</div>
+<div class="panels">${panels.map((p, i) => `<div class="panel${i === 0 ? ' on' : ''}" data-panel="${i}">${p}</div>`).join('')}</div></div>`;
+}
+
+function projectsHTML() {
+  const names = PROJECTS.map((p) => p.title);
+  const tiles = PROJECTS.map((p) => `${thumb(p.thumb)}<span>${p.title}&nbsp;→</span><em><b>${p.metrics[0].v}</b> ${p.metrics[0].t}</em>`);
+  const screens = PROJECTS.map((p, i) => {
+    const secs = [['Overview', p.summary], ...p.secs];
+    return `<div class="zs-media zs-side">${thumb(p.thumb)}<div class="metrics">${p.metrics.map((m) => `<div><b>${m.v}</b><span>${m.t}</span></div>`).join('')}</div></div>
+<div class="zs-text"><div class="zs-top"><span class="zs-n">CASE ${String(i + 1).padStart(2, '0')} · <i>● ANONYMIZED</i></span><!--back--></div><h3>${p.title}</h3>
+${tabbed(secs.map((s) => s[0]), secs.map((s) => `<p>${esc(s[1])}</p>`), 'Case study steps')}
+<div class="zs-foot">${p.tags.map((t) => `<span>${t}</span>`).join('')}</div>
+<p class="zs-note">No confidential data, client information or internal systems shown. Visuals are simplified and conceptual.</p></div>`;
+  });
+  return zoomSection({
+    id: 'projects', label: 'How She Works', names, tiles, screens, back: 'All cases', arriving: 'THE FORGE',
+    planet: 'repeating-linear-gradient(176deg,rgba(0,0,0,.28) 0 10px,transparent 10px 40px),radial-gradient(ellipse 80% 30vh at 50% 0,#454a47 0,#2a2e2c 25%,#161918 55%,#0c0e0d 80%,#080A0B 100%)',
+    halo: '0 -2px 12px rgba(227,155,54,.5),0 -16px 60px rgba(227,155,54,.16)', fade: '#080A0B',
+    title: 'How she approaches difficult problems.',
+    sub: 'The outcomes matter. So does the path to get there: understanding the problem, aligning people, making trade-offs, and learning from what happens next.'
+  });
 }
 
 function experienceHTML() {
-  const MONO = "font-family:'DM Mono',monospace";
-  const SG = "font-family:'Space Grotesk',sans-serif";
-  const jobs = JOBS.map((j, i) => {
-    const current = i === 0;
-    return `<li style="position:relative;padding:0 0 42px 64px">
-<span class="node${current ? ' open' : ''}">${logoBadge(j.logo, 38)}</span>
-<div style="${MONO};font-size:12px;letter-spacing:.16em;color:#b9701a;margin-bottom:6px">${j.org}</div>
-<h3 style="margin:0 0 8px;${SG};font-weight:600;font-size:clamp(21px,3vw,26px);letter-spacing:-.025em;line-height:1.15">${j.role}</h3>
-<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">${j.items.map((t) => `<li style="display:grid;grid-template-columns:14px 1fr;font-size:15.5px;line-height:1.55;color:#2f3432"><i style="width:6px;height:6px;background:#E39B36;margin-top:8px"></i><span>${t}</span></li>`).join('')}</ul>
-</li>`;
-  }).join('');
+  const bullets = (items) => `<ul class="pts">${items.map((t) => `<li>${t}</li>`).join('')}</ul>`;
+  const short = ['Deputy Manager', 'Assistant Manager', 'Deputy Assistant', 'Analyst'];
+  const firms = [['bcp', 'BCP', '2020–2026'], ['bbva', 'BBVA', '2020'], ['ey', 'EY', '2018–2020']];
+  const side = (mark, name, when) => `<div class="zs-media zs-side badge">${mark}<b>${name}</b><span>${when}</span></div>`;
+  const top = (kicker) => `<div class="zs-top"><span class="zs-n">${kicker}</span><!--back--></div>`;
+  const screens = firms.map(([logo, name, when]) => {
+    const roles = JOBS.filter((j) => j.logo === logo);
+    const body = roles.length > 1
+      ? tabbed(roles.map((r, i) => short[i]), roles.map((r) => `<span class="when">${r.org}</span><h3>${r.role}</h3>${bullets(r.items)}`), name + ' roles')
+      : `<span class="when">${roles[0].org}</span><h3>${roles[0].role}</h3>${bullets(roles[0].items)}`;
+    return `${side(logoBadge(logo, 86), name, when)}<div class="zs-text">${top('WORK · ' + name)}${body}</div>`;
+  });
   const caps = CAPS.map((c, i) => `<li class="chip" style="--i:${i}">${c}</li>`).join('');
-  const vol = VOLUNTEER.map((v) => `<div style="display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(22,25,24,.2)"><img src="${v.logo}" alt="${esc(v.org)}" width="104" loading="lazy" style="display:block;height:auto;background:#fff;padding:10px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(22,25,24,.14)"><div style="flex:1 1 220px;min-width:0"><div style="${SG};font-weight:600;font-size:20px;letter-spacing:-.025em;line-height:1.2">${v.role}</div><div style="${MONO};font-size:12px;color:#666B68;margin:4px 0 8px">${v.org} · ${v.when}</div><p style="margin:0;font-size:15px;line-height:1.55;color:#2f3432">${v.text}</p></div></div>`).join('');
-  const edu = EDU.map((e) => `<div style="padding:20px 0;border-bottom:1px solid rgba(22,25,24,.2);display:flex;gap:16px;align-items:flex-start">${logoBadge(e.logo, 48, false)}<div style="min-width:0"><div style="${SG};font-weight:600;font-size:22px;letter-spacing:-.025em;line-height:1.15;margin-bottom:6px">${e.school}</div><div style="font-size:15px;color:#2f3432;line-height:1.5">${e.a}</div><div style="${MONO};font-size:12px;color:#666B68;margin-top:4px">${e.b}</div></div></div>`).join('');
-  return `<section id="experience" aria-label="Experience" style="color:#161918;padding:0 24px clamp(40px,6vw,80px)">
-${planetHeader('repeating-linear-gradient(174deg,rgba(100,135,160,.2) 0 12px,transparent 12px 50px),radial-gradient(ellipse 80% 30vh at 50% 0,#dfeaef 0,#c2d5df 30%,#bcd0da 55%,#dfe6e8 80%,#F1F0EA 100%)', '0 -2px 12px rgba(195,228,242,.6),0 -18px 60px rgba(150,200,225,.22)', '#F1F0EA', 'THE ARCHIVE')}
-<div class="pg">
-<h2 class="pg-h">Product results, earned inside a bank.</h2>
-<p class="pg-p" style="margin-bottom:64px;color:#2f3432">Andrea doesn’t just analyze problems. She finds the real one, ships the fix with engineers, proves it worked, and gets people to use it. Six years of that across BCP, BBVA and EY, with the numbers to back it.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:56px;align-items:start">
-<ol style="list-style:none;margin:0;padding:0;position:relative"><i aria-hidden="true" style="position:absolute;left:19px;top:20px;bottom:20px;width:1px;background:#161918;opacity:.25"></i>${jobs}</ol>
-<div style="display:flex;flex-direction:column;gap:40px">
-<div id="skills" class="hp-unit">
-<div class="hp-head"><span>MVP-8 // TOP SKILLS</span><span style="color:#7FAF7B">● PROJECTING</span></div>
-<div class="hp-field">
-<div class="hp-cone" aria-hidden="true"></div>
-<div class="hp-globe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<ul class="chips">${caps}</ul>
-</div>
-<div class="hp-base" aria-hidden="true"><i></i></div>
-</div>
-<div><h3 style="margin:0 0 6px;${MONO};font-weight:500;font-size:12px;letter-spacing:.2em;color:#b9701a">VOLUNTEERING</h3>${vol}</div>
-<div><h3 style="margin:0 0 6px;${MONO};font-weight:500;font-size:12px;letter-spacing:.2em;color:#b9701a">EDUCATION</h3>${edu}</div>
-</div>
-</div>
-</div>
-</section>`;
+  screens.push(`<div class="zs-wide">${top('MVP-8 // TOP SKILLS')}<div id="skills" class="hp-unit"><div class="hp-field"><div class="hp-cone" aria-hidden="true"></div><div class="hp-globe" aria-hidden="true"><i></i><i></i><i></i><i></i></div><ul class="chips">${caps}</ul></div><div class="hp-base" aria-hidden="true"><i></i></div></div></div>`);
+  const v = VOLUNTEER[0];
+  const wif = `<img class="wif" src="${v.logo}" alt="${esc(v.org)}" width="150">`;
+  screens.push(`${side(wif, v.org, v.when)}<div class="zs-text">${top('VOLUNTEERING')}<h3>${v.role}</h3><p>${v.text}</p></div>`);
+  screens.push(`<div class="zs-wide">${top('EDUCATION')}<div class="schools">${EDU.map((e) => `<div>${logoBadge(e.logo, 52, false)}<h3>${e.school}</h3><p>${e.a}</p><span class="when">${e.b}</span></div>`).join('')}</div></div>`);
+  const tile = (mark, name, note) => `<span class="tile">${mark}<i class="hc tl"></i><i class="hc tr"></i><i class="hc bl"></i><i class="hc br"></i></span><span>${name} →</span><em>${note}</em>`;
+  const orbit = '<svg class="orb" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="9"/><ellipse cx="32" cy="32" rx="28" ry="11"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(120 32 32)"/></svg>';
+  const tiles = [
+    tile(logoBadge('bcp', 60), 'BCP', '2020–2026'), tile(logoBadge('bbva', 60), 'BBVA', '2020'), tile(logoBadge('ey', 60), 'EY', '2018–2020'),
+    tile(orbit, 'Skills', 'Top strengths'), tile(`<img class="wif" src="${v.logo}" alt="" width="96">`, 'Volunteering', v.when), tile(logoBadge('haas', 60, false), 'Education', 'Haas · ESAN · EM')
+  ];
+  return zoomSection({
+    id: 'experience', label: 'Experience', cls: 'ice', names: ['BCP', 'BBVA', 'EY', 'Skills', 'Volunteering', 'Education'], tiles, screens, back: 'Overview', arriving: 'THE ARCHIVE',
+    planet: 'repeating-linear-gradient(174deg,rgba(100,135,160,.2) 0 12px,transparent 12px 50px),radial-gradient(ellipse 80% 30vh at 50% 0,#dfeaef 0,#c2d5df 30%,#bcd0da 55%,#d6e3ea 80%,#DFEAF0 100%)',
+    halo: '0 -2px 12px rgba(195,228,242,.6),0 -18px 60px rgba(150,200,225,.22)', fade: '#DFEAF0',
+    title: 'Product results, earned inside a bank.',
+    sub: 'Andrea doesn’t just analyze problems. She finds the real one, ships the fix with engineers, proves it worked, and gets people to use it. Six years of that across BCP, BBVA and EY, with the numbers to back it.'
+  });
 }
 
 /* One-screen sections: one wheel, trackpad, swipe or arrow-key gesture moves one step.
@@ -534,8 +539,8 @@ function wireSteps(stage, can, go) {
 
 /* Portfolio: the title stays put. Below it, scrolling or swiping flies from the three holograms through
    each project and back to the three; clicking a hologram zooms straight into that project. */
-function wireZoom() {
-  const stage = $('#portfolio'); if (!stage) return;
+function wireZoom(id) {
+  const stage = $('#' + id); if (!stage) return;
   const zoom = $('.zoom', stage), slides = $$('.zs', stage), thumbs = $$('.pk', stage), dots = $$('.tour-dots button', stage), sky = $('.ph-space', stage), n = slides.length;
   let at = 0, prev = 0, dir = 1, e = 1, t0 = 0, raf = 0;      // at = slide on screen (0 = the three in a row)
   const paint = (el, scale, op, blur) => {
@@ -600,22 +605,18 @@ function wireZoom() {
 
 function portfolioHTML() {
   const names = ['Women in Finance', 'Fill the Lyrics', 'Buddi'];
-  const peek = SLOTS.map((s, i) => `<button type="button" class="pk" aria-label="Zoom into ${esc(names[i])}">${thumb(s.thumb)}<span>${names[i]} →</span></button>`).join('');
-  const projects = SLOTS.map((s) => `<article class="zs zs-proj" aria-label="${esc(s.t)}"><div class="zs-card"><div class="zs-media">${thumb(s.thumb)}</div><div class="zs-text">
-<div class="zs-top"><span class="zs-n">${s.n}</span><button type="button" class="zs-back">← All projects</button></div><h3>${s.t}</h3>
-${Array.isArray(s.d) ? `<dl>${s.d.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : `<p>${s.d}</p>`}
-<div class="zs-foot"><a class="hbtn" href="${s.href}" target="_blank" rel="noopener">${s.cta || 'Play it'} ↗</a>${s.tags.map((t) => `<span>${t}</span>`).join('')}</div>
-</div></div></article>`).join('');
-  return `<section id="portfolio" class="pf1" aria-label="Portfolio" style="${GRID_BG}">
-${planetHeader('repeating-linear-gradient(170deg,rgba(101,185,208,.14) 0 10px,transparent 10px 44px),radial-gradient(ellipse 80% 30vh at 50% 0,#33808a 0,#1f5663 25%,#133a46 50%,#0c242d 76%,#080A0B 100%)', '0 -2px 12px rgba(101,185,208,.6),0 -18px 60px rgba(101,185,208,.2)', '#080A0B', 'THE WORKBENCH')}
-<div class="pf-head"><h2 class="pg-h">Personal projects &amp; experiments.</h2>
-<p class="pg-p">A home for prototypes, apps, games, and experiments built while learning about product development, AI, and technology.</p></div>
-<div class="zoom">
-<div class="zs zs-intro"><div class="zs-peek">${peek}</div></div>
-${projects}
-</div>
-<div class="tour-hud"><span class="tour-dots">${['All projects', ...names].map((t) => `<button type="button" aria-label="${esc(t)}"></button>`).join('')}</span><span class="tour-hint" aria-hidden="true">SCROLL TO ZOOM</span></div>
-</section>`;
+  const tiles = SLOTS.map((p, i) => `${thumb(p.thumb)}<span>${names[i]} →</span>`);
+  const screens = SLOTS.map((p) => `<div class="zs-media">${thumb(p.thumb)}</div><div class="zs-text">
+<div class="zs-top"><span class="zs-n">${p.n}</span><!--back--></div><h3>${p.t}</h3>
+${Array.isArray(p.d) ? `<dl>${p.d.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : `<p>${p.d}</p>`}
+<div class="zs-foot"><a class="hbtn" href="${p.href}" target="_blank" rel="noopener">${p.cta || 'Play it'} ↗</a>${p.tags.map((t) => `<span>${t}</span>`).join('')}</div></div>`);
+  return zoomSection({
+    id: 'portfolio', label: 'Portfolio', names, tiles, screens, back: 'All projects', arriving: 'THE WORKBENCH',
+    planet: 'repeating-linear-gradient(170deg,rgba(101,185,208,.14) 0 10px,transparent 10px 44px),radial-gradient(ellipse 80% 30vh at 50% 0,#33808a 0,#1f5663 25%,#133a46 50%,#0c242d 76%,#080A0B 100%)',
+    halo: '0 -2px 12px rgba(101,185,208,.6),0 -18px 60px rgba(101,185,208,.2)', fade: '#080A0B',
+    title: 'Personal projects &amp; experiments.',
+    sub: 'A home for prototypes, apps, games, and experiments built while learning about product development, AI, and technology.'
+  });
 }
 
 function contactHTML() {
@@ -914,7 +915,7 @@ function enterSection(id) {
   S.view = id;
   setSky(id);
   if (id === 'story') setTimeout(wireTour, 0);
-  if (id === 'portfolio') setTimeout(wireZoom, 0);
+  if (id === 'portfolio' || id === 'projects' || id === 'experience') setTimeout(() => wireZoom(id), 0);
   clearTimeout(autoTimer); clearTimeout(holoTimer);
   main.innerHTML = SECTION[id]();
   dock.hidden = false; dockSpacer.hidden = false;
@@ -923,17 +924,12 @@ function enterSection(id) {
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-/* case-study / job accordions */
+/* tabs inside a screen */
 main.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-toggle]'); if (!b) return;
-  const group = b.dataset.toggle, was = b.getAttribute('aria-expanded') === 'true';
-  $$('[data-toggle="' + group + '"]', main).forEach((x) => {
-    const open = !was && x === b;
-    x.setAttribute('aria-expanded', String(open));
-    x.querySelector('.t').textContent = open ? x.dataset.close : x.dataset.open;
-    x.querySelector('.s').textContent = open ? '−' : '+';
-    const body = document.getElementById(x.getAttribute('aria-controls')); if (body) body.hidden = !open;
-  });
+  const b = e.target.closest('[data-tab]'); if (!b) return;
+  const box = b.closest('.tabbox');
+  $$('[data-tab]', box).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  $$('[data-panel]', box).forEach((x) => x.classList.toggle('on', x.dataset.panel === b.dataset.tab));
 });
 
 /* ================= star sky: one canvas behind every tab ================= */
@@ -989,7 +985,7 @@ const SKY = (() => {
 })();
 function setSky(view) {
   const light = view === 'story' || view === 'experience';
-  document.body.style.background = light ? '#F1F0EA' : view === 'projects' || view === 'portfolio' ? '#080A0B' : '#020405';
+  document.body.style.background = view === 'experience' ? '#DFEAF0' : light ? '#F1F0EA' : view === 'projects' || view === 'portfolio' ? '#080A0B' : '#020405';
   SKY.theme(light);
 }
 
