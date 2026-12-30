@@ -662,13 +662,26 @@ ${shipsHTML()}
 <div id="hero"></div>
 </section>
 <section id="deck" aria-label="Navigation deck">
-<i id="emitter" aria-hidden="true"></i>
-<div class="con" role="group" aria-label="Navigation deck controls">
-<div class="con-call" aria-hidden="true"><span class="rings"><i></i><i></i><i></i><b></b></span><span class="lbl"><em>● Incoming call</em>Transmission</span></div>
+<div class="cp" role="group" aria-label="Navigation deck controls">
+<div class="pod pod-l" aria-hidden="true">
+<i id="emitter"></i>
+<div class="mfd comms"><div class="glass"><div class="bar"><span>Comms</span><b></b></div><em>Incoming transmission</em>
+<div class="caller"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="8"/><path d="M6 38c1-10 7-14 14-14s13 4 14 14M10 16v-3a10 10 0 0 1 20 0v3"/></svg><div class="wave">${Array.from({ length: 22 }, (_, i) => `<i style="--h:${[30, 55, 80, 45, 95, 60, 35, 70, 100, 50, 75][i % 11]}%;--d:${(i % 7) * -0.17}s"></i>`).join('')}</div></div>
+<small>Freq 142.8 MHz</small></div></div>
+<div class="sqs"><span class="sq cy">Answer</span><span class="sq am">Decline</span><span class="sq">Mute</span><span class="sq cy">Link</span></div>
+<div class="hw">${'<i class="tg"></i>'.repeat(5)}<i class="kn"></i><i class="kn"></i></div>
+</div>
+<div class="mid">
 <div class="con-screen" aria-live="polite" role="status">${droidIcon}<span class="con-who">MVP-8</span><span class="con-say"><span id="droidText" aria-hidden="true"></span><span id="droidCaret" class="caret" aria-hidden="true">▌</span></span><span id="droidSr" class="sr">Where to, pilot? I recommend the projects.</span></div>
 <div class="con-keys">${keys}</div>
-<div class="con-status"><button type="button" id="replay" class="replay" aria-label="Replay intro animation">↻ Replay intro</button>
-<div class="con-route" aria-hidden="true"><i id="ledAmber"></i><span id="routeCode">RT-––</span><span id="routeStatus">AWAITING INPUT</span><i id="ledRed"></i></div></div>
+<div class="banks" aria-hidden="true">${[['Thrusters', ['am', 'am', 'cy', 'cy']], ['Hyperdrive', ['am', 'cy', 'cy', 'rx']], ['Nav-com', ['cy', 'am', 'wh', 'rx']]].map(([t, c]) => `<div class="bank"><span>${t}</span>${c.map((k, i) => `<i class="sq ${k}" style="--d:${i * -0.7}s"></i>`).join('')}</div>`).join('')}</div>
+<div class="con-status"><button type="button" id="replay" class="replay" aria-label="Replay intro animation">↻ Replay intro</button></div>
+</div>
+<div class="pod pod-r" aria-hidden="true">
+<div class="mfd radar"><div class="glass"><div class="bar"><span>Dest. code</span><span><i id="ledAmber"></i><i id="ledRed"></i></span></div><div class="scope"><b></b></div><div class="route"><span id="routeCode">RT-––</span><span id="routeStatus">AWAITING INPUT</span></div></div></div>
+<div class="sqs"><span class="sq am">CVS</span><span class="sq cy">Auto</span><span class="sq rx">Sys</span><span class="sq wh">Life</span></div>
+<div class="hw"><svg class="stick" viewBox="0 0 40 60"><path d="M15 46V30c-4-3-5-9-2-15 1-6 5-10 10-9 6 1 8 6 6 12l-4 6v22z"/><circle class="red" cx="17" cy="11" r="3.5"/><path d="M8 46h25l5 12H3z"/></svg><i class="sl"></i><i class="sl two"></i><i class="kn"></i></div>
+</div>
 </div>
 </section>
 </div>`;
@@ -711,14 +724,20 @@ function layoutHome() {
     k = Math.max(0.4, Math.min(1, (hh - Math.min(110, hh * 0.18)) / card.offsetHeight));
   }
   hero.style.cssText = st({
-    position: 'absolute', top: 0, left: '50%', marginLeft: -(50 / k) + '%', width: (100 / k) + '%', height: (100 / k) + '%', zIndex: 3, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '12px 48px', padding: '16px 24px 8px', overflow: 'hidden', transformOrigin: '50% 0',
+    position: 'absolute', top: 0, left: '50%', marginLeft: -(50 / k) + '%', width: (100 / k) + '%', height: (100 / k) + '%', zIndex: 3, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '12px 48px', padding: '16px 24px 8px ' + (W >= 1000 ? Math.round(W * 0.14 / k) + 'px' : '24px'), overflow: 'hidden', transformOrigin: '50% 0',
     transform: 'scale(' + (S.descended ? k : k * 0.55) + ')', opacity: S.descended ? 1 : 0, pointerEvents: S.descended ? 'auto' : 'none', transition: 'opacity 1.8s ease,transform 2.4s cubic-bezier(.16,.8,.3,1)'
   });
   const beam = $('#beam');
   if (!S.holo) { beam.style.cssText = ''; return; }
-  const sx = W / 2, sy = deck.offsetTop + 4;
-  const pw = Math.min(1040 * k, W), by = hh / 2 + (card ? card.offsetHeight * k / 2 : hh / 3) - 4;
-  const x1 = W / 2 - pw * 0.34, x2 = W / 2 + pw * 0.34, d = Math.hypot(sx - x1, sy - by);
+  // emitter position, from layout offsets so the console's slide-in does not skew it
+  const em = $('#emitter');
+  let sx = em.offsetWidth / 2, sy = 2;
+  for (let el = em; el && el.id !== 'homeWrap'; el = el.offsetParent) { sx += el.offsetLeft; sy += el.offsetTop; }
+  // the card as it lands on screen (it is scaled about the top centre of the hero)
+  const mid = card ? card.offsetLeft + card.offsetWidth / 2 - hero.offsetWidth / 2 : 0;
+  const cw = card ? card.offsetWidth * k : W * 0.6, cl = W / 2 + mid * k - cw / 2;
+  const by = card ? (card.offsetTop + card.offsetHeight) * k - 4 : hh - 40;
+  const x1 = cl + 2, x2 = cl + cw * 0.5, d = Math.hypot(sx - x2, sy - by);
   const first = !beam.style.cssText;
   beam.style.cssText = 'position:absolute;inset:0;z-index:2;pointer-events:none;clip-path:polygon(' + sx + 'px ' + sy + 'px,' + x1 + 'px ' + by + 'px,' + x2 + 'px ' + by + 'px);background:radial-gradient(circle at ' + sx + 'px ' + sy + 'px,rgba(150,215,235,.85) 0,rgba(101,185,208,.35) ' + (d * 0.6) + 'px,rgba(101,185,208,.1) ' + d + 'px);' + (first ? 'animation:beamOn 1.4s ease both' : '');
 }
