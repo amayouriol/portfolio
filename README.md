@@ -8,7 +8,7 @@ The site is a small space-ship journey. A Star Wars-style crawl introduces Andre
 
 | Section | What it shows |
 |---|---|
-| **Her Story** | The path from finance to product and strategy, as an orbital diagram and a spinning archive of four chapters that open into full-screen logs |
+| **Her Story** | The path from finance to product and strategy, as an orbital diagram and four hologram screens that turn as you scroll |
 | **How She Works** | Four anonymized case studies with metrics and a Problem → Impact flow |
 | **Experience** | A role timeline with short bullets (confirmed Story Bank numbers), skills on a holo-projector, volunteering and education |
 | **Portfolio** | Personal projects: a recruiting CRM, a Spotify lyrics game, and Buddi |
@@ -54,7 +54,7 @@ The site is served by GitHub Pages from the `main` branch, root folder. Push to 
 
 ## Accessibility and motion
 
-- The navigation deck stays pinned to the bottom of every section (no hide/peek behaviour).
+- In every section the navigation deck folds into a slim bar (with MVP-8 walking along it) and opens on hover, tap or keyboard.
 - A skip link, labelled sections, keyboard focus styles and `aria-expanded` on all toggles.
 - Respects `prefers-reduced-motion`: the crawl and animations are skipped and the skill chips stay still.
 

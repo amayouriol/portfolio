@@ -302,171 +302,92 @@ function planetHeader(planetBg, shadow, fade, label) {
 </div>`;
 }
 
-/* Her Story layout switch: 'vault' = the spinning chapter archive, 'readme' = compact README panel. */
-const STORY = { variant: 'vault', orbit: false };
+/* Her Story layout switch: 'tour' = hologram screens turned by scrolling, 'readme' = compact README panel. */
+const STORY = { variant: 'tour', orbit: false };
 function readmeHTML() {
   const col = (h, items) => `<div><h3>${h}</h3><ul>${items.map((t) => `<li><i></i><span>${t}</span></li>`).join('')}</ul></div>`;
   return `<div class="rd"><div class="rd-head"><span>PERSONAL README · ANDREA MAYO</span><span class="rd-live"><i></i>LIVE</span></div>
 <div class="rd-grid">${col('Who she is', ['Peruvian. Asking “why?” since she was little.', 'Economics, then banking at EY, BBVA and BCP.', 'Now at Berkeley Haas, looking for 2027 internships in Product, Strategy &amp; Ops.'])}${col('What she cares about', ['Client obsession.', 'Seeing the direct impact of her work.', 'A culture that questions the status quo.'])}${col('How she works', ['Asks before assuming.', 'Adapts fast, keeps order.', 'Builds for the people who use it.', 'Moves from insight to action.'])}</div></div>`;
 }
 
-/* Her Story: a data archive aboard a ship landed on a desert planet. A curved rack of cartridges that you
-   spin, drag or swipe; the four chapters are the lit ones, and the one in front turns to show its cover.
-   Opening it slides out its data disc and floods the screen with that chapter's colour. */
-const VAULT = { slots: 28, step: 7 };
-const CART = [ // one look per chapter: hull colour, ink on it, and the tint of its open log
-  { c: '#b4621f', ink: '#fff4e2', tint: '#f4e6d2', deep: '#5a2c0c' },
-  { c: '#1f6f66', ink: '#e8fffa', tint: '#dcebe6', deep: '#0c3833' },
-  { c: '#2c4f8f', ink: '#eef4ff', tint: '#dfe6f2', deep: '#12264c' },
-  { c: '#14284b', ink: '#FDB515', tint: '#f3ead1', deep: '#0a1529' }
-];
-const FILLER = ['#3b4240', '#6f6a5e', '#2a2f2e', '#8a6a4a', '#4d5a62', '#5c3f36', '#9a978c', '#33403c'];
-
+/* Her Story: four hologram screens projected on the planet. Scrolling turns the ring from one chapter to
+   the next, with the whole text on the screen. Swiping sideways and the arrow keys do the same. */
 function glyph(kind) {
-  const C = 'currentColor';
-  const dot = (x, y, r = 3.6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C}"/>`;
+  const dot = (x, y, r = 3.6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor"/>`;
   const g = {
-    ask: `<circle cx="32" cy="32" r="26" stroke-dasharray="3 5"/><path d="M24 26q0-10 9-10t9 8q0 6-7 9-3 2-3 7"/>${dot(32, 48, 2.4)}`,
-    adapt: `<path d="M6 46Q32-2 58 46" stroke-dasharray="4 4"/><path d="M6 54h52"/>${[[6, 46], [19, 28], [32, 22], [45, 28], [58, 46]].map(([x, y]) => dot(x, y)).join('')}`,
+    ask: `<circle cx="32" cy="32" r="26" stroke-dasharray="3 5" class="hf"/><path d="M24 26q0-10 9-10t9 8q0 6-7 9-3 2-3 7"/>${dot(32, 48, 2.4)}`,
+    adapt: `<path d="M6 46Q32-2 58 46" stroke-dasharray="4 4" class="hf"/><path d="M6 54h52"/>${[[6, 46], [19, 28], [32, 22], [45, 28], [58, 46]].map(([x, y]) => dot(x, y)).join('')}`,
     connect: `<path d="M12 48 32 12 52 48ZM32 12v22M12 48l20-14M52 48 32 34"/>${[[12, 48], [32, 12], [52, 48], [32, 34]].map(([x, y]) => dot(x, y, 4.2)).join('')}`,
-    why: `<circle cx="32" cy="32" r="27" stroke-dasharray="2 6"/><path d="m32 14 5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1Z"/>`
+    why: `<circle cx="32" cy="32" r="27" stroke-dasharray="2 6" class="hf"/><path d="m32 14 5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1Z"/>`
   };
-  return `<svg viewBox="0 0 64 64" fill="none" stroke="${C}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${g[kind]}</svg>`;
+  return `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${g[kind]}</svg>`;
 }
 
-function vaultHTML() {
-  const n = CHAPTERS.length;
-  const items = Array.from({ length: VAULT.slots }, (_, i) => {
-    const k = i % VAULT.step === 0 ? (i / VAULT.step) % n : -1, ch = CHAPTERS[k];
-    const code = 'AM-' + String(i + 1).padStart(3, '0');
-    const look = k < 0 ? `--c:${FILLER[(i * 5) % FILLER.length]};--ink:#d9ddd6` : `--c:${CART[k].c};--ink:${CART[k].ink}`;
-    const front = k < 0 ? `<span class="cv-top">ARCHIVE · ${code}</span><span class="cv-sealed">SEALED</span>`
-      : `<span class="cv-top">CHAPTER ${ch.n}<b>${code}</b></span><span class="cv-title">${ch.t}</span><span class="cv-art">${glyph(ch.g)}</span><span class="cv-foot">OPEN LOG ›</span>`;
-    return `<div class="cart${k < 0 ? ' filler' : ''}" data-i="${i}"${k < 0 ? '' : ` data-ch="${k}"`} style="${look}">
-<div class="face cv">${front}</div>
-<div class="face sp"><i></i><span>${k < 0 ? code : ch.k}</span><i></i></div>
-<div class="face lid"></div></div>`;
-  }).join('');
-  const ruler = Array.from({ length: 96 }, (_, i) => `<i style="height:${5 + ((i * 37) % 11)}px"></i>`).join('');
-  return `<div class="vault" id="vault">
-<div class="vt-head"><span>ARCHIVE BAY 02</span><span class="vt-now"><i></i>ON THE HOLOTABLE — <b id="vtNow"></b></span><span class="vt-help">DRAG TO BROWSE</span></div>
-<div class="vt-stage" tabindex="0" role="group" aria-label="Chapter archive. Drag, or use the left and right arrow keys, then press Enter to open.">
-<div class="vt-view" aria-hidden="true"><i class="sun a"></i><i class="sun b"></i><i class="dune d1"></i><i class="dune d2"></i><i class="dune d3"></i><i class="strut s1"></i><i class="strut s2"></i></div>
-<svg class="vt-rail" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><path class="bed" d="M-20 12Q500 82 1020 12"/><path class="teeth" d="M-20 12Q500 82 1020 12"/></svg>
-<div class="vt-rack">${items}</div>
-</div>
-<div class="vt-ctl">
-<button type="button" class="vt-btn" data-dir="-1" aria-label="Previous chapter">←</button>
-<div class="vt-cap" aria-live="polite"><span id="vtKick"></span><strong id="vtTitle"></strong><button type="button" id="vtOpen" class="vt-open">Open log</button></div>
-<button type="button" class="vt-btn" data-dir="1" aria-label="Next chapter">→</button>
-</div>
-<div class="vt-ruler"><div class="vt-ticks" aria-hidden="true">${ruler}<b class="vt-mark"></b></div>
-<div class="vt-labels">${CHAPTERS.map((c, i) => `<button type="button" data-ch="${i}">${c.k}</button>`).join('')}</div></div>
-</div>`;
+function tourHTML() {
+  const n = String(CHAPTERS.length).padStart(2, '0');
+  const screens = CHAPTERS.map((c, i) => `<article class="scr" aria-label="Chapter ${c.n}: ${esc(c.t)}" data-i="${i}">
+<i class="hc tl"></i><i class="hc tr"></i><i class="hc bl"></i><i class="hc br"></i>
+<div class="scr-head"><span>● CHAPTER ${c.n} / ${n}</span><span>MVP-8 TRANSMISSION</span></div>
+<div class="scr-art">${glyph(c.g)}</div>
+<h3>${c.t}</h3>
+<p>${c.p}</p>
+<span class="scr-tag">${c.l}</span></article>`).join('');
+  return `<div class="tour" id="tour" style="--n:${CHAPTERS.length}">
+<div class="tour-pin" tabindex="0" role="group" aria-label="Chapters. Scroll, swipe sideways or use the left and right arrow keys.">
+<div class="tour-floor" aria-hidden="true"></div>
+<div class="tour-ring">${screens}</div>
+<div class="tour-beam" aria-hidden="true"></div><div class="tour-emit" aria-hidden="true"></div>
+<div class="tour-hud" aria-hidden="true"><span class="tour-dots">${CHAPTERS.map(() => '<i></i>').join('')}</span><span class="tour-hint">SCROLL TO TURN ⟷</span></div>
+</div></div>`;
 }
 
-let logEl = null;
-function closeLog() { if (logEl) { logEl.remove(); logEl = null; document.body.style.overflow = ''; removeEventListener('keydown', logKeys); } }
-function logKeys(e) {
-  if (e.key === 'Escape') { const back = logEl.from; closeLog(); back.focus(); }
-  else if (e.key === 'Tab') { e.preventDefault(); $('.lg-back', logEl).focus(); }
-}
-function openLog(k, from) {
-  closeLog();
-  const c = CHAPTERS[k], look = CART[k];
-  logEl = document.createElement('div');
-  logEl.className = 'log'; logEl.setAttribute('role', 'dialog'); logEl.setAttribute('aria-modal', 'true'); logEl.setAttribute('aria-label', c.t);
-  logEl.style.cssText = `--c:${look.c};--ink:${look.ink};--tint:${look.tint};--deep:${look.deep}`;
-  logEl.innerHTML = `<div class="lg-top"><button type="button" class="lg-back">× Back to the archive</button><span>SHIP’S LOG — CH-${c.n}</span></div>
-<span class="lg-num" aria-hidden="true">${c.n}</span>
-<div class="lg-body">
-<div class="lg-text"><div class="lg-kick">● Chapter ${c.n} / ${String(CHAPTERS.length).padStart(2, '0')}</div><h3>${c.t}</h3><p>${c.p}</p><div class="lg-rule"><span>Operating principle</span><strong>${c.l}</strong></div></div>
-<div class="lg-art" aria-hidden="true"><div class="lg-disc">${glyph(c.g)}</div><div class="lg-cover"><span class="cv-top">CHAPTER ${c.n}</span><span class="cv-title">${c.t}</span><span class="cv-art">${glyph(c.g)}</span></div></div>
-</div>`;
-  logEl.from = from;
-  document.body.appendChild(logEl); document.body.style.overflow = 'hidden';
-  addEventListener('keydown', logKeys);
-  const back = $('.lg-back', logEl);
-  back.addEventListener('click', () => { closeLog(); from.focus(); });
-  back.focus();
-}
-
-function wireVault() {
-  const root = $('#vault'); if (!root) return;
-  const stage = $('.vt-stage', root), rack = $('.vt-rack', root), carts = $$('.cart', rack), n = CHAPTERS.length, N = VAULT.slots, S_ = VAULT.step;
-  const mod = (v, m) => ((v % m) + m) % m;
-  let pos = -S_ * 0.9, target = 0, shown = -1, raf = 0, W = 260, H = 320, D = 48;
-  const size = () => {
-    const small = root.clientWidth < 640;
-    H = small ? 250 : 330; W = Math.round(H * 0.76); D = small ? 30 : 50;
-    rack.style.cssText = `--w:${W}px;--h:${H}px;--d:${D}px`;
+function wireTour() {
+  const root = $('#tour'); if (!root) return;
+  if (reduced()) { root.classList.add('flat'); return; }
+  const pin = $('.tour-pin', root), scr = $$('.scr', root), dots = $$('.tour-dots i', root), n = CHAPTERS.length;
+  const span = () => Math.max(1, root.offsetHeight - pin.offsetHeight);
+  const top = () => root.getBoundingClientRect().top + scrollY;
+  let shown = 0, goal = 0, raf = 0;
+  const smooth = (v) => v * v * (3 - 2 * v);
+  const read = () => {                       // each chapter rests in front for a while, then turns
+    const p = Math.max(0, Math.min(1, (scrollY - top()) / span())) * (n - 1), k = Math.floor(p);
+    goal = k + smooth(Math.max(0, Math.min(1, (p - k - 0.2) / 0.6)));
   };
   const place = () => {
-    const half = stage.clientWidth / 2, first = W / 2 + D / 2 + 26;
-    for (const el of carts) {
-      const d = mod(+el.dataset.i - pos + N / 2, N) - N / 2, a = Math.abs(d), sg = Math.sign(d), near = Math.min(1, a);
-      const x = a < 1 ? d * first : sg * (first + (a - 1) * (D + 3));
-      const z = Math.pow(x / 640, 2) * 110 + (1 - near) * 70;
-      el.style.transform = `translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${(90 * near - x * 0.016).toFixed(2)}deg)`;
-      el.style.visibility = Math.abs(x) > half + W ? 'hidden' : 'visible';
+    const w = scr[0].offsetWidth, R = w * 1.25;
+    scr.forEach((el, i) => {
+      const d = i - shown, a = Math.abs(d);
+      el.style.transform = `translate(-50%,-50%) translateZ(${-R}px) rotateY(${(d * 50).toFixed(2)}deg) translateZ(${R}px)`;
+      el.style.opacity = Math.max(0, 1 - a * (a < 1 ? 0.55 : 0.6)).toFixed(3);
+      el.style.zIndex = String(10 - Math.round(a));
       el.classList.toggle('front', a < 0.5);
-    }
-    const k = mod(Math.round(pos / S_), n);
-    $('.vt-mark', root).style.left = (((mod(pos / S_ + 0.5, n)) / n) * 100).toFixed(2) + '%';
-    if (k !== shown) {
-      shown = k; const c = CHAPTERS[k];
-      $('#vtNow', root).textContent = `CH-${c.n} ${c.k.toUpperCase()}`;
-      $('#vtKick', root).textContent = `● CHAPTER ${c.n} — ${c.l.toUpperCase()}`;
-      $('#vtTitle', root).textContent = c.t;
-      root.style.setProperty('--accent', CART[k].c);
-      $$('.vt-labels button', root).forEach((b, i) => b.setAttribute('aria-current', String(i === k)));
-    }
+    });
+    dots.forEach((el, i) => el.classList.toggle('on', i === Math.round(shown)));
   };
   const tick = () => {
-    if (!root.isConnected) return;
-    pos += (target - pos) * 0.11;
-    if (Math.abs(target - pos) < 0.004) pos = target;
+    shown += (goal - shown) * 0.16;
+    if (Math.abs(goal - shown) < 0.002) shown = goal;
     place();
-    raf = pos === target ? 0 : requestAnimationFrame(tick);
+    raf = shown === goal ? 0 : requestAnimationFrame(tick);
   };
-  const run = () => { if (reduced()) { pos = target; place(); } else if (!raf) raf = requestAnimationFrame(tick); };
-  const goSlot = (t) => { target = t; run(); };
-  const goCh = (k) => { const now = Math.round(target / S_); let d = mod(k - now, n); if (d > n / 2) d -= n; goSlot((now + d) * S_); };
-  const current = () => mod(Math.round(target / S_), n);
-  const open = () => openLog(current(), stage);
+  const update = () => { if (!root.isConnected) { removeEventListener('scroll', update); removeEventListener('resize', update); return; } read(); if (!raf) raf = requestAnimationFrame(tick); };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
 
-  let sx = 0, sp = 0, moved = 0, down = false, hit = null;
-  stage.addEventListener('pointerdown', (e) => {
-    if (e.button) return;
-    down = true; moved = 0; sx = e.clientX; sp = pos; hit = e.target.closest('.cart');
-    stage.setPointerCapture(e.pointerId); cancelAnimationFrame(raf); raf = 0;
+  // sideways gestures drive the same scroll position
+  const turn = (px) => scrollBy({ top: px, behavior: 'instant' });
+  pin.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); turn(e.deltaX * 1.5); } }, { passive: false });
+  let lx = null;
+  pin.addEventListener('pointerdown', (e) => { if (!e.button) lx = e.clientX; });
+  pin.addEventListener('pointermove', (e) => { if (lx === null || !(e.buttons & 1)) return; turn((lx - e.clientX) * 2.2); lx = e.clientX; });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => pin.addEventListener(t, () => { lx = null; }));
+  pin.addEventListener('keydown', (e) => {
+    const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!dir) return;
+    e.preventDefault();
+    const k = Math.max(0, Math.min(n - 1, Math.round(goal) + dir));
+    scrollTo({ top: top() + span() * k / (n - 1), behavior: 'smooth' });
   });
-  stage.addEventListener('pointermove', (e) => {
-    if (!down) return;
-    const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx));
-    if (moved > 6) { pos = target = sp - dx / 38; place(); }
-  });
-  const up = (e) => {
-    if (!down) return; down = false;
-    if (moved > 6) { const flick = pos - sp; let t = Math.round(pos / S_); if (t === Math.round(sp / S_) && Math.abs(flick) > 1) t += Math.sign(flick); goSlot(t * S_); return; }
-    run();
-    if (e.type !== 'pointerup' || !hit || hit.dataset.ch === undefined) return;
-    if (+hit.dataset.ch === current() && hit.classList.contains('front')) open(); else goCh(+hit.dataset.ch);
-  };
-  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
-  stage.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); goSlot(target + S_); }
-    else if (e.key === 'ArrowLeft') { e.preventDefault(); goSlot(target - S_); }
-    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
-  });
-  root.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-dir]'); if (b) goSlot(target + S_ * +b.dataset.dir);
-    const l = e.target.closest('.vt-labels [data-ch]'); if (l) goCh(+l.dataset.ch);
-  });
-  $('#vtOpen', root).addEventListener('click', (e) => openLog(current(), e.currentTarget));
-  const onResize = () => { if (!root.isConnected) { removeEventListener('resize', onResize); return; } size(); place(); };
-  addEventListener('resize', onResize);
-  size(); place(); run();
+  read(); shown = goal; place();
 }
 
 function storyHTML() {
@@ -476,7 +397,7 @@ function storyHTML() {
     const dot = st({ width: 10, height: 10, borderRadius: '50%', background: i % 2 ? '#E39B36' : '#65B9D0', display: 'block' });
     return `<div style="${pos}"><i style="${dot}"></i><span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:#F1F0EA;padding:2px 5px;white-space:nowrap">${o.label}</span></div>`;
   }).join('');
-  const chapters = STORY.variant === 'readme' ? readmeHTML() : vaultHTML();
+  const chapters = STORY.variant === 'readme' ? readmeHTML() : tourHTML();
   return `<section id="story" aria-label="Her Story" style="background:radial-gradient(ellipse 420px 240px at 10% 700px,rgba(227,155,54,.11),transparent 70%),radial-gradient(ellipse 520px 280px at 90% 1000px,rgba(201,120,58,.10),transparent 70%),radial-gradient(ellipse 360px 220px at 28% 1500px,rgba(227,155,54,.09),transparent 70%),radial-gradient(ellipse 480px 260px at 80% 1900px,rgba(201,120,58,.08),transparent 70%),repeating-linear-gradient(165deg,transparent 0 260px,rgba(201,120,58,.08) 260px 261px,transparent 261px 400px),repeating-linear-gradient(112deg,transparent 0 420px,rgba(201,120,58,.06) 420px 421px,transparent 421px 640px);color:#161918;padding:0 24px clamp(40px,6vw,80px)">
 ${planetHeader('repeating-linear-gradient(172deg,rgba(176,98,40,.16) 0 12px,transparent 12px 54px),radial-gradient(ellipse 80% 30vh at 50% 0,#e6cfa6 0,#d9bd90 28%,#cdb48e 52%,#e3d6bf 80%,#F1F0EA 100%)', '0 -2px 12px rgba(230,150,80,.45),0 -18px 60px rgba(215,125,60,.18)', '#F1F0EA', 'ORIGIN')}
 <div style="max-width:1120px;margin:0 auto;padding-top:clamp(36px,5vw,64px)">
@@ -496,7 +417,7 @@ ${orbit}
 <p style="margin:28px auto 0;max-width:420px;font-family:'Space Grotesk',sans-serif;font-size:clamp(18px,2.4vw,22px);line-height:1.35;letter-spacing:-.02em;font-weight:500">“The best part of a complex problem is the moment the pieces start to connect.”</p>
 </div>` : ''}
 </div>
-<div style="margin-top:clamp(48px,7vw,84px)">${chapters}</div>
+<div style="margin-top:clamp(8px,2vw,24px)">${chapters}</div>
 </div>
 </section>`;
 }
@@ -804,7 +725,6 @@ function startCrawl() {
 }
 
 function enterHome({ instant }) {
-  closeLog();
   S.view = 'home';
   setSky('home');
   main.innerHTML = homeHTML();
@@ -842,8 +762,25 @@ ${DEST.map((d, i) => `<button type="button" class="dkey" data-i="${i}" aria-labe
 </div>
 <div class="lamps" aria-hidden="true">${'<i></i>'.repeat(24)}</div>
 <div class="dockfoot" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.06em;color:#8d928e;border-top:1px solid rgba(231,232,228,.12);padding-top:8px"><span>Andrea Mayo © 2026</span><span style="display:inline-flex;align-items:center">${droidIcon}Built with curiosity. Navigated by MVP-8.</span></div>
-</nav>`;
-  $$('button', dock).forEach((b) => b.addEventListener('click', () => travel(+b.dataset.i)));
+</nav>
+<button type="button" class="minibar" aria-label="Open the navigation console" aria-expanded="false"><span class="where"></span><span class="walk" aria-hidden="true"><span class="walker"><span>${droidIcon}</span></span></span><span class="up">▲ <b>Console</b></span></button>`;
+  $$('[data-i]', dock).forEach((b) => b.addEventListener('click', () => { travel(+b.dataset.i); foldDock(true); }));
+  const mini = $('.minibar', dock);
+  let away = 0;
+  mini.addEventListener('click', () => { foldDock(false); const cur = $('.dkey.cur', dock); if (cur) cur.focus({ preventScroll: true }); });
+  dock.addEventListener('pointerenter', (e) => { clearTimeout(away); if (e.pointerType === 'mouse') foldDock(false); });
+  dock.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') away = setTimeout(() => foldDock(true), 500); });
+  dock.addEventListener('keydown', (e) => { if (e.key === 'Escape') { foldDock(true); mini.focus({ preventScroll: true }); } });
+  dock.addEventListener('focusout', (e) => { if (e.relatedTarget && !dock.contains(e.relatedTarget)) foldDock(true); });
+  document.addEventListener('pointerdown', (e) => { if (!dock.contains(e.target)) foldDock(true); });
+  addEventListener('scroll', () => { if (Math.abs(scrollY - openedAt) > 40) foldDock(true); }, { passive: true });
+}
+let openedAt = 0;
+function foldDock(folded) {
+  if (dock.classList.contains('min') === folded) return;
+  openedAt = scrollY;
+  dock.classList.toggle('min', folded);
+  $('.minibar', dock).setAttribute('aria-expanded', String(!folded));
 }
 
 function paintDock() {
@@ -852,19 +789,20 @@ function paintDock() {
     b.classList.toggle('cur', cur);
     if (cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   });
-  dock.classList.add('open');
+  const here = DEST.find((d) => d.id === S.view);
+  if (here) $('.minibar .where', dock).textContent = here.t;
+  dock.classList.add('open', 'min');
   syncDockSpacer();
 }
 
 function syncDockSpacer() {
-  if (!dock.hidden) dockSpacer.style.height = dock.offsetHeight + 'px';
+  if (!dock.hidden) dockSpacer.style.height = '46px';
 }
 
 function enterSection(id) {
-  closeLog();
   S.view = id;
   setSky(id);
-  if (id === 'story') setTimeout(wireVault, 0);
+  if (id === 'story') setTimeout(wireTour, 0);
   clearTimeout(autoTimer); clearTimeout(holoTimer);
   main.innerHTML = SECTION[id]();
   dock.hidden = false; dockSpacer.hidden = false;
