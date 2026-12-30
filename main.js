@@ -138,7 +138,7 @@ const SLOTS = [
     ['The impact', 'Mentee selection fell from 20+ days to about 10, and the whole team now works in one system instead of one spreadsheet.']
   ], tags: ['0-to-1 product', 'Prioritization', 'Workflow automation', 'Claude Code', 'Codex', 'Vercel'], href: 'wif-mentorship-crm.html', cta: 'View demo' },
   { thumb: 'lyrics', n: 'PROJECT 02', t: 'Fill the Lyrics: a YouTube lyrics game', d: 'A game that plays a song from YouTube and blanks out words in its synced lyrics for the player to fill in by typing or by voice. Built through weekly build-test-fix cycles: she tuned difficulty (one blank per two lines up to 3–4 per line), cut repeated words, and added scoring and language filters.', tags: ['YouTube', 'Lyrics sync', 'Voice input', 'Game design', 'Vercel'], href: 'https://lyrics-game-two.vercel.app/' },
-  { thumb: 'ledger', n: 'PROJECT 03 · IN PROGRESS', t: 'Buddi: personal and shared money, in one ledger', d: 'A phone-first app for tracking personal spending and money shared with friends, who stay names in the ledger and never need an account. She wrote the MVP spec: one-tap phone sign-in, a split-bill flow that gets the accounting right (repayments never count as income or spending), and AI that drafts entries from voice, text or receipt photos but never saves without her review.', tags: ['PWA', 'Supabase', 'PostgreSQL + RLS', 'Gemini', 'Product spec'], href: 'https://amayouriol.github.io/buddi-finance/', cta: 'View app' }
+  { thumb: 'ledger', n: 'PROJECT 03', t: 'Buddi: personal and shared money, in one ledger', d: 'A phone-first app for tracking personal spending and money shared with friends, who stay names in the ledger and never need an account. She specced and launched it: one-tap phone sign-in, a split-bill flow that gets the accounting right (repayments never count as income or spending), and AI that drafts entries from voice, text or receipt photos but never saves without her review.', tags: ['PWA', 'Supabase', 'PostgreSQL + RLS', 'Gemini', 'Product spec'], href: 'https://amayouriol.github.io/buddi-finance/', cta: 'View app' }
 ];
 const ORBIT = [{ label: 'Business', a: -125, r: 50 }, { label: 'Technology', a: -25, r: 34 }, { label: 'People', a: 60, r: 50 }, { label: 'Data', a: 155, r: 34 }];
 
@@ -247,7 +247,7 @@ function thumb(kind) {
       + bar(219, 92, 66, 6, W) + bar(219, 102, 40, 6, W) + R(219, 116, 66, 16, { rx: 8, fill: 'rgba(101,185,208,.22)' }) + T(226, 126.5, 'CONFIRM', { size: 6, fill: B, ls: 0.8 }) + P('M270 124 l3.5 3.5 l7 -8', { stroke: GN, sw: 2, cls: 'hpop' }));
   }
   const art = `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">${g}</svg>`;
-  return `<div class="holo"><i class="holo-floor"></i><i class="holo-cone"></i><i class="holo-emit"></i><div class="holo-3d"><div class="holo-ghost">${art}</div><div class="holo-front">${art}</div></div><span class="holo-sweep"></span><span class="holo-tag"><i></i>${HOLO_LABEL[kind] || ''}</span><i class="hc tl"></i><i class="hc tr"></i><i class="hc bl"></i><i class="hc br"></i></div>`;
+  return `<div class="holo">${art}<span class="holo-tag"><i></i>${HOLO_LABEL[kind] || ''}</span><i class="hc tl"></i><i class="hc tr"></i><i class="hc bl"></i><i class="hc br"></i></div>`;
 }
 
 /* small fighter-style ships crossing at three depths (far = tiny, slow, dim; near = larger, faster, bright) */
@@ -380,36 +380,7 @@ function wireTour() {
     return true;
   };
 
-  // one wheel or trackpad gesture turns one screen (its momentum tail is ignored)
-  let sum = 0, last = 0, locked = 0;
-  stage.addEventListener('wheel', (e) => {
-    if (e.ctrlKey) return;
-    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    const now = performance.now(), fresh = now - last > 180; last = now;
-    const inside = (d > 0 && goal < n - 1) || (d < 0 && goal > 0);
-    if (inside || !fresh) e.preventDefault();
-    if (now < locked) return;
-    if (fresh) sum = 0;
-    sum += d * (e.deltaMode === 1 ? 30 : 1);
-    if (Math.abs(sum) < 30) return;
-    if (go(goal + Math.sign(sum))) locked = now + 750;
-    sum = 0;
-  }, { passive: false });
-  let sx = null, sy = 0;
-  stage.addEventListener('pointerdown', (e) => { if (!e.button && !e.target.closest('button,a')) { sx = e.clientX; sy = e.clientY; } });
-  stage.addEventListener('pointerup', (e) => {
-    if (sx === null) return;
-    const dx = e.clientX - sx, dy = e.clientY - sy, d = Math.abs(dx) > Math.abs(dy) ? dx : dy; sx = null;
-    if (Math.abs(d) > 40) go(goal - Math.sign(d));
-  });
-  stage.addEventListener('pointercancel', () => { sx = null; });
-  const keys = (e) => {
-    if (!root.isConnected) { removeEventListener('keydown', keys); return; }
-    if (dock.contains(e.target)) return;
-    const dir = e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp' ? -1 : 0;
-    if (dir && go(goal + dir)) e.preventDefault();
-  };
-  addEventListener('keydown', keys);
+  wireSteps(stage, (dir) => (dir > 0 ? goal < n - 1 : goal > 0), (dir) => go(goal + dir));
   dots.forEach((el, i) => el.addEventListener('click', () => go(i)));
   const onResize = () => { if (!root.isConnected) { removeEventListener('resize', onResize); return; } size(); place(); };
   addEventListener('resize', onResize);
@@ -526,17 +497,98 @@ ${planetHeader('repeating-linear-gradient(174deg,rgba(100,135,160,.2) 0 12px,tra
 </section>`;
 }
 
+/* One-screen sections: one wheel, trackpad, swipe or arrow-key gesture moves one step.
+   go(dir) returns false at either end, so a short window can still scroll the page there. */
+function wireSteps(stage, can, go) {
+  let sum = 0, last = 0, locked = 0;
+  stage.addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    const now = performance.now(), fresh = now - last > 180; last = now;   // ignore a trackpad's momentum tail
+    if (can(Math.sign(d)) || !fresh) e.preventDefault();
+    if (now < locked) return;
+    if (fresh) sum = 0;
+    sum += d * (e.deltaMode === 1 ? 30 : 1);
+    if (Math.abs(sum) < 30) return;
+    if (go(Math.sign(sum))) locked = now + 750;
+    sum = 0;
+  }, { passive: false });
+  let sx = null, sy = 0;
+  stage.addEventListener('pointerdown', (e) => { if (!e.button && !e.target.closest('button,a')) { sx = e.clientX; sy = e.clientY; } });
+  stage.addEventListener('pointerup', (e) => {
+    if (sx === null) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy, d = Math.abs(dx) > Math.abs(dy) ? dx : dy; sx = null;
+    if (Math.abs(d) > 40) go(-Math.sign(d));
+  });
+  stage.addEventListener('pointercancel', () => { sx = null; });
+  const keys = (e) => {
+    if (!stage.isConnected) { removeEventListener('keydown', keys); return; }
+    if (dock.contains(e.target)) return;
+    const dir = e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp' ? -1 : 0;
+    if (dir && go(dir)) e.preventDefault();
+  };
+  addEventListener('keydown', keys);
+}
+
+/* Portfolio: an overview, then one project per screen. Moving forward flies the camera through the
+   current screen while the next one grows out of the distance. */
+function wireZoom() {
+  const stage = $('#portfolio'); if (!stage) return;
+  const slides = $$('.zs', stage), dots = $$('.tour-dots button', stage), sky = $('.ph-space', stage), n = slides.length;
+  let shown = 0, goal = 0, raf = 0;
+  const place = () => {
+    slides.forEach((el, i) => {
+      const d = i - shown, a = Math.abs(d), still = reduced();
+      const scale = still ? 1 : d > 0 ? Math.max(0.25, 1 - 0.62 * d) : 1 - 1.5 * d;   // far away, or past the camera
+      const op = Math.max(0, 1 - a * 1.35);
+      el.style.transform = `scale(${scale.toFixed(3)})`;
+      el.style.opacity = op.toFixed(3);
+      el.style.filter = a < 0.01 ? 'none' : `blur(${Math.min(9, a * 9).toFixed(1)}px)`;
+      el.style.visibility = op > 0 ? 'visible' : 'hidden';
+      el.style.zIndex = String(d < 0 ? 3 : 2);
+      el.inert = i !== goal;
+    });
+    sky.style.transform = reduced() ? '' : `scale(${(1 + shown * 0.07).toFixed(3)})`;
+    dots.forEach((el, i) => el.setAttribute('aria-current', String(i === goal)));
+  };
+  let from = 0, t0 = 0;                       // timed, so the flight lasts the same on slow and fast screens
+  const tick = (now) => {
+    if (!stage.isConnected) return;
+    const t = Math.min(1, Math.max(0, (now - t0) / 950)), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
+    shown = from + (goal - from) * e;
+    place();
+    raf = t < 1 ? requestAnimationFrame(tick) : 0;
+  };
+  const to = (k) => {
+    const next = Math.max(0, Math.min(n - 1, k));
+    if (next === goal) return false;
+    goal = next; from = shown; t0 = performance.now();
+    if (reduced()) { shown = goal; place(); } else if (!raf) raf = requestAnimationFrame(tick);
+    return true;
+  };
+  wireSteps(stage, (dir) => (dir > 0 ? goal < n - 1 : goal > 0), (dir) => to(goal + dir));
+  dots.forEach((el, i) => el.addEventListener('click', () => to(i)));
+  $$('[data-go]', stage).forEach((el) => el.addEventListener('click', () => to(+el.dataset.go)));
+  place();
+}
+
 function portfolioHTML() {
-  const slots = SLOTS.map((s) => s.d
-    ? `<article style="grid-column:1/-1;background:#111516;border:1px solid #242928;display:flex;flex-wrap:wrap;min-height:190px"><div class="thumb" style="flex:1 1 260px;max-width:100%;min-height:170px;border-right:1px solid #242928">${thumb(s.thumb)}</div><div style="flex:3 1 340px;padding:26px 24px;display:flex;flex-direction:column;gap:14px"><span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.16em;color:#E39B36">${s.n}</span><h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.025em;line-height:1.1">${s.t}</h3>${Array.isArray(s.d) ? `<div style="display:flex;flex-direction:column;gap:12px">${s.d.map(([k, v]) => `<div style="display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline"><span style="flex:0 0 108px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#65B9D0">${k}</span><span style="flex:1 1 240px;font-size:15.5px;line-height:1.6;color:#b8bbb6">${v}</span></div>`).join('')}</div>` : `<p style="margin:0;font-size:15.5px;line-height:1.6;color:#b8bbb6">${s.d}</p>`}<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto">${s.href ? `<a class="hbtn" href="${s.href}" target="_blank" rel="noopener" style="margin-right:8px;color:#E8C943">${s.cta || 'Play it'} ↗</a>` : ''}${s.tags.map((t) => `<span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.06em;border:1px solid #3a403e;color:#c4c6c1;padding:5px 9px">${t}</span>`).join('')}</div></div></article>`
-    : `<div style="border:1px dashed #666B68;padding:26px 22px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:24px"><span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.16em;color:#E39B36">${s.n}</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:22px;letter-spacing:-.02em">${s.t}</span></div>`).join('');
-  return `<section id="portfolio" aria-label="Portfolio" style="padding:0 24px clamp(40px,6vw,80px);${GRID_BG}">
+  const names = ['Women in Finance', 'Fill the Lyrics', 'Buddi'];
+  const peek = SLOTS.map((s, i) => `<button type="button" class="pk" data-go="${i + 1}" aria-label="Zoom into ${esc(names[i])}">${thumb(s.thumb)}<span>${names[i]} →</span></button>`).join('');
+  const projects = SLOTS.map((s) => `<article class="zs zs-proj" aria-label="${esc(s.t)}"><div class="zs-card"><div class="zs-media">${thumb(s.thumb)}</div><div class="zs-text">
+<span class="zs-n">${s.n}</span><h3>${s.t}</h3>
+${Array.isArray(s.d) ? `<dl>${s.d.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : `<p>${s.d}</p>`}
+<div class="zs-foot"><a class="hbtn" href="${s.href}" target="_blank" rel="noopener">${s.cta || 'Play it'} ↗</a>${s.tags.map((t) => `<span>${t}</span>`).join('')}</div>
+</div></div></article>`).join('');
+  return `<section id="portfolio" class="pf1" aria-label="Portfolio" style="${GRID_BG}">
 ${planetHeader('repeating-linear-gradient(170deg,rgba(101,185,208,.14) 0 10px,transparent 10px 44px),radial-gradient(ellipse 80% 30vh at 50% 0,#33808a 0,#1f5663 25%,#133a46 50%,#0c242d 76%,#080A0B 100%)', '0 -2px 12px rgba(101,185,208,.6),0 -18px 60px rgba(101,185,208,.2)', '#080A0B', 'THE WORKBENCH')}
-<div style="max-width:1180px;margin:0 auto;padding-top:clamp(36px,5vw,64px)">
-<h2 style="${H2};max-width:820px">Personal projects &amp; experiments.</h2>
-<p style="margin:0 0 48px;font-size:clamp(16px,2vw,19px);line-height:1.65;color:#b8bbb6;max-width:640px">A home for prototypes, apps, games, and experiments built while learning about product development, AI, and technology.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px">${slots}</div>
+<div class="zoom">
+<div class="zs zs-intro"><h2>Personal projects &amp; experiments.</h2>
+<p>A home for prototypes, apps, games, and experiments built while learning about product development, AI, and technology.</p>
+<div class="zs-peek">${peek}</div></div>
+${projects}
 </div>
+<div class="tour-hud"><span class="tour-dots">${['Overview', ...names].map((t) => `<button type="button" aria-label="${esc(t)}"></button>`).join('')}</span><span class="tour-hint" aria-hidden="true">SCROLL TO ZOOM</span></div>
 </section>`;
 }
 
@@ -836,6 +888,7 @@ function enterSection(id) {
   S.view = id;
   setSky(id);
   if (id === 'story') setTimeout(wireTour, 0);
+  if (id === 'portfolio') setTimeout(wireZoom, 0);
   clearTimeout(autoTimer); clearTimeout(holoTimer);
   main.innerHTML = SECTION[id]();
   dock.hidden = false; dockSpacer.hidden = false;
