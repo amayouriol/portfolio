@@ -8,7 +8,7 @@ The site is a small space-ship journey. A Star Wars-style crawl introduces Andre
 
 | Section | What it shows |
 |---|---|
-| **Her Story** | The path from finance to product and strategy, as an orbital diagram and a horizontal four-chapter route |
+| **Her Story** | The path from finance to product and strategy, as an orbital diagram and a spinning archive of four chapters that open into full-screen logs |
 | **How She Works** | Four anonymized case studies with metrics and a Problem → Impact flow |
 | **Experience** | A role timeline with short bullets (confirmed Story Bank numbers), skills on a holo-projector, volunteering and education |
 | **Portfolio** | Personal projects: a recruiting CRM, a Spotify lyrics game, and Buddi |

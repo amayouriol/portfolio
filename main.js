@@ -302,66 +302,171 @@ function planetHeader(planetBg, shadow, fade, label) {
 </div>`;
 }
 
-/* Her Story layout switch: 'route' = short horizontal chapters, 'readme' = compact README panel. */
-const STORY = { variant: 'route', orbit: false };
+/* Her Story layout switch: 'vault' = the spinning chapter archive, 'readme' = compact README panel. */
+const STORY = { variant: 'vault', orbit: false };
 function readmeHTML() {
   const col = (h, items) => `<div><h3>${h}</h3><ul>${items.map((t) => `<li><i></i><span>${t}</span></li>`).join('')}</ul></div>`;
   return `<div class="rd"><div class="rd-head"><span>PERSONAL README · ANDREA MAYO</span><span class="rd-live"><i></i>LIVE</span></div>
 <div class="rd-grid">${col('Who she is', ['Peruvian. Asking “why?” since she was little.', 'Economics, then banking at EY, BBVA and BCP.', 'Now at Berkeley Haas, looking for 2027 internships in Product, Strategy &amp; Ops.'])}${col('What she cares about', ['Client obsession.', 'Seeing the direct impact of her work.', 'A culture that questions the status quo.'])}${col('How she works', ['Asks before assuming.', 'Adapts fast, keeps order.', 'Builds for the people who use it.', 'Moves from insight to action.'])}</div></div>`;
 }
 
-/* Her Story chapters as a horizontal "mission route":a progress line with four stops above a sideways
-   track of cards; the active card lights up. Small holographic glyphs echo the Portfolio screens. */
-function routeHTML() {
-  const C = '#65B9D0', B = '#bfeaf5', A = '#E8C943';
-  const starPts = (cx, cy, ro, ri) => Array.from({ length: 10 }, (_, k) => { const a = (-90 + 36 * k) * Math.PI / 180, r = k % 2 ? ri : ro; return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
-  const GLYPH = {
-    ask: `<circle cx="32" cy="32" r="24" fill="none" stroke="${C}" stroke-width="1.4" stroke-dasharray="3 5" class="hf"/><path d="M25 26 q0 -9 8 -9 q8 0 8 7 q0 5 -6 8 q-3 2 -3 6" fill="none" stroke="${B}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="46" r="1.8" fill="${A}"/><g class="rorb"><circle cx="32" cy="3" r="3" fill="${A}"/></g>`,
-    adapt: `<path d="M6 46 Q32 -2 58 46" fill="none" stroke="${C}" stroke-width="1.4" stroke-dasharray="4 4" class="hf"/>${[[6, 46], [19, 28], [32, 22], [45, 28], [58, 46]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="3.6" fill="${i === 4 ? A : 'rgba(101,185,208,.25)'}" stroke="${i === 4 ? A : B}" stroke-width="1.4" class="hp" style="--d:${(i * 0.35).toFixed(2)}s"/>`).join('')}`,
-    connect: `<g stroke="${C}" stroke-width="1.4" fill="none" stroke-dasharray="4 4" class="hf"><path d="M12 48 L32 12 L52 48 Z"/><path d="M32 12 L32 34 M12 48 L32 34 M52 48 L32 34"/></g>${[[12, 48], [32, 12], [52, 48]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="4" fill="rgba(101,185,208,.25)" stroke="${B}" stroke-width="1.5" class="hp" style="--d:${(i * 0.4).toFixed(1)}s"/>`).join('')}<circle cx="32" cy="34" r="4.6" fill="${A}" stroke="${A}" stroke-width="1.4" class="hp"/>`,
-    why: `<circle cx="32" cy="32" r="26" fill="none" stroke="${C}" stroke-width="1.2" stroke-dasharray="2 6" class="hf"/><polygon points="${starPts(32, 32, 17, 7)}" fill="rgba(232,201,67,.22)" stroke="${A}" stroke-width="1.6" stroke-linejoin="round" class="hp"/>${[[32, 4, 32, 9], [32, 55, 32, 60], [4, 32, 9, 32], [55, 32, 60, 32]].map(([a, b, c, d]) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${B}" stroke-width="1.6" stroke-linecap="round"/>`).join('')}`
+/* Her Story: a data archive aboard a ship landed on a desert planet. A curved rack of cartridges that you
+   spin, drag or swipe; the four chapters are the lit ones, and the one in front turns to show its cover.
+   Opening it slides out its data disc and floods the screen with that chapter's colour. */
+const VAULT = { slots: 28, step: 7 };
+const CART = [ // one look per chapter: hull colour, ink on it, and the tint of its open log
+  { c: '#b4621f', ink: '#fff4e2', tint: '#f4e6d2', deep: '#5a2c0c' },
+  { c: '#1f6f66', ink: '#e8fffa', tint: '#dcebe6', deep: '#0c3833' },
+  { c: '#2c4f8f', ink: '#eef4ff', tint: '#dfe6f2', deep: '#12264c' },
+  { c: '#14284b', ink: '#FDB515', tint: '#f3ead1', deep: '#0a1529' }
+];
+const FILLER = ['#3b4240', '#6f6a5e', '#2a2f2e', '#8a6a4a', '#4d5a62', '#5c3f36', '#9a978c', '#33403c'];
+
+function glyph(kind) {
+  const C = 'currentColor';
+  const dot = (x, y, r = 3.6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C}"/>`;
+  const g = {
+    ask: `<circle cx="32" cy="32" r="26" stroke-dasharray="3 5"/><path d="M24 26q0-10 9-10t9 8q0 6-7 9-3 2-3 7"/>${dot(32, 48, 2.4)}`,
+    adapt: `<path d="M6 46Q32-2 58 46" stroke-dasharray="4 4"/><path d="M6 54h52"/>${[[6, 46], [19, 28], [32, 22], [45, 28], [58, 46]].map(([x, y]) => dot(x, y)).join('')}`,
+    connect: `<path d="M12 48 32 12 52 48ZM32 12v22M12 48l20-14M52 48 32 34"/>${[[12, 48], [32, 12], [52, 48], [32, 34]].map(([x, y]) => dot(x, y, 4.2)).join('')}`,
+    why: `<circle cx="32" cy="32" r="27" stroke-dasharray="2 6"/><path d="m32 14 5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1Z"/>`
   };
-  const nodes = CHAPTERS.map((c, i) => `<button type="button" class="rnode${i === 0 ? ' on' : ''}" data-go="${i}" aria-label="Go to chapter ${c.n}: ${esc(c.t)}"><b>${c.n}</b><span>${c.k}</span></button>`).join('');
-  const cards = CHAPTERS.map((c, i) => `<article class="stop${i === 0 ? ' on' : ''}" aria-label="Chapter ${c.n}: ${esc(c.t)}"><i class="sc"></i>
-<div class="stop-top"><span class="stop-no" aria-hidden="true">${c.n}</span><svg class="stop-glyph" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${GLYPH[c.g]}</svg></div>
-<div class="stop-kick">Chapter ${c.n} / ${String(CHAPTERS.length).padStart(2, '0')}</div>
-<h3>${c.t}</h3>
-<p>${c.p}</p>
-<span class="stop-tag">${c.l}</span></article>`).join('');
-  return `<div class="route" id="route">
-<div class="route-bar">${nodes}</div>
-<div class="route-ctl"><span class="route-count" aria-live="polite">01 / ${String(CHAPTERS.length).padStart(2, '0')}</span><button type="button" class="rbtn" data-dir="-1" aria-label="Previous chapter">←</button><button type="button" class="rbtn" data-dir="1" aria-label="Next chapter">→</button></div>
-<div class="route-track" tabindex="0" role="group" aria-label="Chapters. Scroll sideways or use the arrow keys.">${cards}</div>
+  return `<svg viewBox="0 0 64 64" fill="none" stroke="${C}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${g[kind]}</svg>`;
+}
+
+function vaultHTML() {
+  const n = CHAPTERS.length;
+  const items = Array.from({ length: VAULT.slots }, (_, i) => {
+    const k = i % VAULT.step === 0 ? (i / VAULT.step) % n : -1, ch = CHAPTERS[k];
+    const code = 'AM-' + String(i + 1).padStart(3, '0');
+    const look = k < 0 ? `--c:${FILLER[(i * 5) % FILLER.length]};--ink:#d9ddd6` : `--c:${CART[k].c};--ink:${CART[k].ink}`;
+    const front = k < 0 ? `<span class="cv-top">ARCHIVE · ${code}</span><span class="cv-sealed">SEALED</span>`
+      : `<span class="cv-top">CHAPTER ${ch.n}<b>${code}</b></span><span class="cv-title">${ch.t}</span><span class="cv-art">${glyph(ch.g)}</span><span class="cv-foot">OPEN LOG ›</span>`;
+    return `<div class="cart${k < 0 ? ' filler' : ''}" data-i="${i}"${k < 0 ? '' : ` data-ch="${k}"`} style="${look}">
+<div class="face cv">${front}</div>
+<div class="face sp"><i></i><span>${k < 0 ? code : ch.k}</span><i></i></div>
+<div class="face lid"></div></div>`;
+  }).join('');
+  const ruler = Array.from({ length: 96 }, (_, i) => `<i style="height:${5 + ((i * 37) % 11)}px"></i>`).join('');
+  return `<div class="vault" id="vault">
+<div class="vt-head"><span>ARCHIVE BAY 02</span><span class="vt-now"><i></i>ON THE HOLOTABLE — <b id="vtNow"></b></span><span class="vt-help">DRAG TO BROWSE</span></div>
+<div class="vt-stage" tabindex="0" role="group" aria-label="Chapter archive. Drag, or use the left and right arrow keys, then press Enter to open.">
+<div class="vt-view" aria-hidden="true"><i class="sun a"></i><i class="sun b"></i><i class="dune d1"></i><i class="dune d2"></i><i class="dune d3"></i><i class="strut s1"></i><i class="strut s2"></i></div>
+<svg class="vt-rail" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><path class="bed" d="M-20 12Q500 82 1020 12"/><path class="teeth" d="M-20 12Q500 82 1020 12"/></svg>
+<div class="vt-rack">${items}</div>
+</div>
+<div class="vt-ctl">
+<button type="button" class="vt-btn" data-dir="-1" aria-label="Previous chapter">←</button>
+<div class="vt-cap" aria-live="polite"><span id="vtKick"></span><strong id="vtTitle"></strong><button type="button" id="vtOpen" class="vt-open">Open log</button></div>
+<button type="button" class="vt-btn" data-dir="1" aria-label="Next chapter">→</button>
+</div>
+<div class="vt-ruler"><div class="vt-ticks" aria-hidden="true">${ruler}<b class="vt-mark"></b></div>
+<div class="vt-labels">${CHAPTERS.map((c, i) => `<button type="button" data-ch="${i}">${c.k}</button>`).join('')}</div></div>
 </div>`;
 }
-function wireRoute() {
-  const root = $('#route'); if (!root) return;
-  const track = $('.route-track', root), stops = $$('.stop', track), nodes = $$('.rnode', root), count = $('.route-count', root), bar = $('.route-bar', root);
-  let cur = -1;
-  const update = () => {
-    const max = track.scrollWidth - track.clientWidth, p = max > 0 ? track.scrollLeft / max : 0;
-    bar.style.setProperty('--p', p.toFixed(3));
-    let i = 0;
-    if (max > 0 && track.scrollLeft >= max - 4) i = stops.length - 1;
-    else { let best = 1e9; stops.forEach((s, k) => { const d = Math.abs(s.offsetLeft - track.scrollLeft); if (d < best) { best = d; i = k; } }); }
-    if (i === cur) return;
-    cur = i;
-    stops.forEach((s, k) => s.classList.toggle('on', k === i));
-    nodes.forEach((n, k) => { n.classList.toggle('on', k === i); n.classList.toggle('done', k < i); });
-    count.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(stops.length).padStart(2, '0');
+
+let logEl = null;
+function closeLog() { if (logEl) { logEl.remove(); logEl = null; document.body.style.overflow = ''; removeEventListener('keydown', logKeys); } }
+function logKeys(e) {
+  if (e.key === 'Escape') { const back = logEl.from; closeLog(); back.focus(); }
+  else if (e.key === 'Tab') { e.preventDefault(); $('.lg-back', logEl).focus(); }
+}
+function openLog(k, from) {
+  closeLog();
+  const c = CHAPTERS[k], look = CART[k];
+  logEl = document.createElement('div');
+  logEl.className = 'log'; logEl.setAttribute('role', 'dialog'); logEl.setAttribute('aria-modal', 'true'); logEl.setAttribute('aria-label', c.t);
+  logEl.style.cssText = `--c:${look.c};--ink:${look.ink};--tint:${look.tint};--deep:${look.deep}`;
+  logEl.innerHTML = `<div class="lg-top"><button type="button" class="lg-back">× Back to the archive</button><span>SHIP’S LOG — CH-${c.n}</span></div>
+<span class="lg-num" aria-hidden="true">${c.n}</span>
+<div class="lg-body">
+<div class="lg-text"><div class="lg-kick">● Chapter ${c.n} / ${String(CHAPTERS.length).padStart(2, '0')}</div><h3>${c.t}</h3><p>${c.p}</p><div class="lg-rule"><span>Operating principle</span><strong>${c.l}</strong></div></div>
+<div class="lg-art" aria-hidden="true"><div class="lg-disc">${glyph(c.g)}</div><div class="lg-cover"><span class="cv-top">CHAPTER ${c.n}</span><span class="cv-title">${c.t}</span><span class="cv-art">${glyph(c.g)}</span></div></div>
+</div>`;
+  logEl.from = from;
+  document.body.appendChild(logEl); document.body.style.overflow = 'hidden';
+  addEventListener('keydown', logKeys);
+  const back = $('.lg-back', logEl);
+  back.addEventListener('click', () => { closeLog(); from.focus(); });
+  back.focus();
+}
+
+function wireVault() {
+  const root = $('#vault'); if (!root) return;
+  const stage = $('.vt-stage', root), rack = $('.vt-rack', root), carts = $$('.cart', rack), n = CHAPTERS.length, N = VAULT.slots, S_ = VAULT.step;
+  const mod = (v, m) => ((v % m) + m) % m;
+  let pos = -S_ * 0.9, target = 0, shown = -1, raf = 0, W = 260, H = 320, D = 48;
+  const size = () => {
+    const small = root.clientWidth < 640;
+    H = small ? 250 : 330; W = Math.round(H * 0.76); D = small ? 30 : 50;
+    rack.style.cssText = `--w:${W}px;--h:${H}px;--d:${D}px`;
   };
-  const go = (i) => { i = Math.max(0, Math.min(stops.length - 1, i)); track.scrollTo({ left: stops[i].offsetLeft, behavior: reduced() ? 'auto' : 'smooth' }); };
-  track.addEventListener('scroll', update, { passive: true });
+  const place = () => {
+    const half = stage.clientWidth / 2, first = W / 2 + D / 2 + 26;
+    for (const el of carts) {
+      const d = mod(+el.dataset.i - pos + N / 2, N) - N / 2, a = Math.abs(d), sg = Math.sign(d), near = Math.min(1, a);
+      const x = a < 1 ? d * first : sg * (first + (a - 1) * (D + 3));
+      const z = Math.pow(x / 640, 2) * 110 + (1 - near) * 70;
+      el.style.transform = `translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${(90 * near - x * 0.016).toFixed(2)}deg)`;
+      el.style.visibility = Math.abs(x) > half + W ? 'hidden' : 'visible';
+      el.classList.toggle('front', a < 0.5);
+    }
+    const k = mod(Math.round(pos / S_), n);
+    $('.vt-mark', root).style.left = (((mod(pos / S_ + 0.5, n)) / n) * 100).toFixed(2) + '%';
+    if (k !== shown) {
+      shown = k; const c = CHAPTERS[k];
+      $('#vtNow', root).textContent = `CH-${c.n} ${c.k.toUpperCase()}`;
+      $('#vtKick', root).textContent = `● CHAPTER ${c.n} — ${c.l.toUpperCase()}`;
+      $('#vtTitle', root).textContent = c.t;
+      root.style.setProperty('--accent', CART[k].c);
+      $$('.vt-labels button', root).forEach((b, i) => b.setAttribute('aria-current', String(i === k)));
+    }
+  };
+  const tick = () => {
+    if (!root.isConnected) return;
+    pos += (target - pos) * 0.11;
+    if (Math.abs(target - pos) < 0.004) pos = target;
+    place();
+    raf = pos === target ? 0 : requestAnimationFrame(tick);
+  };
+  const run = () => { if (reduced()) { pos = target; place(); } else if (!raf) raf = requestAnimationFrame(tick); };
+  const goSlot = (t) => { target = t; run(); };
+  const goCh = (k) => { const now = Math.round(target / S_); let d = mod(k - now, n); if (d > n / 2) d -= n; goSlot((now + d) * S_); };
+  const current = () => mod(Math.round(target / S_), n);
+  const open = () => openLog(current(), stage);
+
+  let sx = 0, sp = 0, moved = 0, down = false, hit = null;
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    down = true; moved = 0; sx = e.clientX; sp = pos; hit = e.target.closest('.cart');
+    stage.setPointerCapture(e.pointerId); cancelAnimationFrame(raf); raf = 0;
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!down) return;
+    const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx));
+    if (moved > 6) { pos = target = sp - dx / 38; place(); }
+  });
+  const up = (e) => {
+    if (!down) return; down = false;
+    if (moved > 6) { const flick = pos - sp; let t = Math.round(pos / S_); if (t === Math.round(sp / S_) && Math.abs(flick) > 1) t += Math.sign(flick); goSlot(t * S_); return; }
+    run();
+    if (e.type !== 'pointerup' || !hit || hit.dataset.ch === undefined) return;
+    if (+hit.dataset.ch === current() && hit.classList.contains('front')) open(); else goCh(+hit.dataset.ch);
+  };
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  stage.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); goSlot(target + S_); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); goSlot(target - S_); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+  });
   root.addEventListener('click', (e) => {
-    const n = e.target.closest('[data-go]'); if (n) { go(+n.dataset.go); return; }
-    const b = e.target.closest('[data-dir]'); if (b) go(cur + +b.dataset.dir);
+    const b = e.target.closest('[data-dir]'); if (b) goSlot(target + S_ * +b.dataset.dir);
+    const l = e.target.closest('.vt-labels [data-ch]'); if (l) goCh(+l.dataset.ch);
   });
-  track.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
-  });
-  const onResize = () => { if (!root.isConnected) { removeEventListener('resize', onResize); return; } update(); };
+  $('#vtOpen', root).addEventListener('click', (e) => openLog(current(), e.currentTarget));
+  const onResize = () => { if (!root.isConnected) { removeEventListener('resize', onResize); return; } size(); place(); };
   addEventListener('resize', onResize);
-  update();
+  size(); place(); run();
 }
 
 function storyHTML() {
@@ -371,7 +476,7 @@ function storyHTML() {
     const dot = st({ width: 10, height: 10, borderRadius: '50%', background: i % 2 ? '#E39B36' : '#65B9D0', display: 'block' });
     return `<div style="${pos}"><i style="${dot}"></i><span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:#F1F0EA;padding:2px 5px;white-space:nowrap">${o.label}</span></div>`;
   }).join('');
-  const chapters = STORY.variant === 'readme' ? readmeHTML() : routeHTML();
+  const chapters = STORY.variant === 'readme' ? readmeHTML() : vaultHTML();
   return `<section id="story" aria-label="Her Story" style="background:radial-gradient(ellipse 420px 240px at 10% 700px,rgba(227,155,54,.11),transparent 70%),radial-gradient(ellipse 520px 280px at 90% 1000px,rgba(201,120,58,.10),transparent 70%),radial-gradient(ellipse 360px 220px at 28% 1500px,rgba(227,155,54,.09),transparent 70%),radial-gradient(ellipse 480px 260px at 80% 1900px,rgba(201,120,58,.08),transparent 70%),repeating-linear-gradient(165deg,transparent 0 260px,rgba(201,120,58,.08) 260px 261px,transparent 261px 400px),repeating-linear-gradient(112deg,transparent 0 420px,rgba(201,120,58,.06) 420px 421px,transparent 421px 640px);color:#161918;padding:0 24px clamp(40px,6vw,80px)">
 ${planetHeader('repeating-linear-gradient(172deg,rgba(176,98,40,.16) 0 12px,transparent 12px 54px),radial-gradient(ellipse 80% 30vh at 50% 0,#e6cfa6 0,#d9bd90 28%,#cdb48e 52%,#e3d6bf 80%,#F1F0EA 100%)', '0 -2px 12px rgba(230,150,80,.45),0 -18px 60px rgba(215,125,60,.18)', '#F1F0EA', 'ORIGIN')}
 <div style="max-width:1120px;margin:0 auto;padding-top:clamp(36px,5vw,64px)">
@@ -699,6 +804,7 @@ function startCrawl() {
 }
 
 function enterHome({ instant }) {
+  closeLog();
   S.view = 'home';
   setSky('home');
   main.innerHTML = homeHTML();
@@ -755,9 +861,10 @@ function syncDockSpacer() {
 }
 
 function enterSection(id) {
+  closeLog();
   S.view = id;
   setSky(id);
-  if (id === 'story') setTimeout(wireRoute, 0);
+  if (id === 'story') setTimeout(wireVault, 0);
   clearTimeout(autoTimer); clearTimeout(holoTimer);
   main.innerHTML = SECTION[id]();
   dock.hidden = false; dockSpacer.hidden = false;
