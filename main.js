@@ -88,7 +88,7 @@ const PROJECTS = [
       ['Her role', 'Led a 7-person team over 6 to 8 months and set what success meant: faster reporting and zero complaints about the data.'],
       ['Solution', 'One dashboard built to earn trust, with closed records locked so the numbers could not change afterwards.'],
       ['Impact', 'The monthly performance report takes 5 days instead of 60, with 80+ users across 12 credit teams, from analysts to Deputy Managers.'],
-      ['Recognition', 'Received a division award, and users gave the dashboard an internal NPS of 94.']] },
+      ['Feedback', 'The people using it gave the dashboard an internal NPS of 94.']] },
   { thumb: 'engine', title: 'Self-Service Decision Engine', summary: 'Most invoice financing requests sent to credit were approved anyway. She turned that pattern into rules so sales could disburse smaller deals on their own, while defaults stayed below target.',
     metrics: [{ v: '85%', t: 'of requests historically approved' }, { v: '80%', t: 'of requests under the $40K threshold' }, { v: '2.8%', t: 'defaults vs a 3.5% target' }],
     tags: ['Decision systems', '0-to-1 delivery', 'Risk'],
@@ -102,40 +102,34 @@ const PROJECTS = [
 
 const JOBS = [
   { logo: 'bcp', org: 'BCP · 2025–2026', role: 'Deputy Manager, Credit Risk', items: [
-    'Raised the need in user research, then owned a new cash flow module end to end with a team of 4 over ~10 months. ~2,500 people used it, covering 50% of the loan book.',
-    'As product owner, defined 4 AI agents and led 5 engineers through 10+ test rounds. A 3-month pilot with 20 officers cut client response time from 15 days to 5.',
-    'Designed a staged funding plan that let a fintech in the group launch its first credit card. The CFO approved it as funding grew from $7M to $150M.',
-    'Turned 70+ client conversations into an early-warning flag that reached 30 at-risk clients before they asked. None has defaulted.',
-    'Set the growth strategy for a $365M portfolio: lending up 38% in a year, bad loans down from 6.54% to 2.96%.'
+    ['AI agents for credit reports', 'Clients were waiting while analysts drafted each financial analysis by hand. As product owner, defined what 4 AI agents had to deliver and what good looked like, then led 5 engineers to build them. In a 3-month controlled pilot, response time fell from 15 days to 5.'],
+    ['A faster way to test repayment', 'Checking whether a borrower could repay meant building cash flows manually. Used focus groups to shape a first version and its roadmap, then rolled it out through 15 champions. About 2,500 staff used it, and a case took 3 hours instead of 10.'],
+    ['Funding a fintech’s first credit card', 'A Chilean fintech wanted all its funding upfront. Showed the CFO three scenarios, proposed releasing money in stages as the card business grew and aligned 10+ teams behind the plan. It was approved, and funding grew 20x to $150M.'],
+    ['Reaching clients before El Niño', 'More than 70 conversations with finance leaders became an early warning built from climate signals and financial ratios. It led to $40M in credit lines for 30 exposed fishing clients before they asked. None has defaulted.']
   ] },
   { logo: 'bcp', org: 'BCP · 2023–2025', role: 'Assistant Manager, Credit Risk', items: [
-    'Led 7 people to ship a dashboard that replaced team spreadsheets. Reporting went from 60 days to 5, with 80+ users and an internal NPS of 94.',
-    'Redesigned the CRM with a UX designer and IT, shipping 15 fixes. Real-time logging rose from 20% to 50% in the first month.',
-    'Gave every client a dedicated analyst across a 100-person credit division, cutting analysis time by 7 days.',
-    'Wrote lending criteria for digital companies with no credit history. The segment tripled with no material defaults.'
+    ['One dashboard instead of 12 spreadsheets', 'The monthly performance report took 60 days because every team kept its own numbers. Interviewed planners and team leads to understand why, then led 7 people to build one live dashboard. The report went down to 5 days.'],
+    ['A CRM people actually use', 'Few evaluations were logged on time, and the cause was typing the same data twice. Ranked 50 requests by impact and effort and shipped the first 10 fixes: logging went from 15 minutes to 3, and real-time use rose from 20% to 50% in a month.'],
+    ['Lending without a credit history', 'Fintech, e-commerce and gig-economy companies did not fit the usual rules. Studied what really drives each business, such as payment volume, and built the criteria around it. The segment grew from 160 to 500 clients.']
   ] },
   { logo: 'bcp', org: 'BCP · 2021–2023', role: 'Deputy Assistant Manager', items: [
-    'Built rules on 7 variables so sales could approve deals under $40K on their own. Volume grew 2.5x and defaults stayed at 2.8% against a 3.5% target.',
-    'Rewrote a 10-page approval policy with sales, data, legal and product. Monthly volume grew 41% the following year.',
-    'The only analyst to win approval authority, which moved responses from next-day to same-day.',
-    'Designed and taught a week-long financial analysis course for commercial teams.'
+    ['Letting sales say yes to small deals', 'Small invoice financing requests waited for a credit review, though most were approved anyway. Built simple rules so sales could approve them on the spot: 80% of requests stopped needing manual review, volume grew 2.5x and defaults fell to 2.8%.'],
+    ['A 10-page policy made clear', 'Approvals took 24 hours because the policy was hard to follow. Worked with sales, data, product, credit and legal to turn it into 3 pages and an interactive table. Monthly volume grew 41% the next year.']
   ] },
   { logo: 'bcp', org: 'BCP · 2020–2021', role: 'Analyst', items: [
-    'Named best analyst of the semester three months into the role.',
-    'Spotted a mismatch between 12-month debt and a client’s 3-year contracts before it showed in the financials, then restructured the debt.'
+    ['Finding who needed green financing', 'To launch a new green product, combined surveys with SQL queries on usage data to rank 15,000 clients and pick the 97 most promising ones, worth about $25M.']
   ] },
   { logo: 'bbva', org: 'BBVA · 2020', role: 'Business Analyst', items: [
-    'Raced a capped government relief pool by modeling cash flows live on client calls, structuring loans for 10 clients who then placed all their financing with the bank.'
+    ['Relief loans against the clock', 'Government relief money was limited and running out fast. Modeled cash flows live on client calls and structured loans for 10 clients, who then moved all their financing to the bank.']
   ] },
   { logo: 'ey', org: 'EY · 2018–2020', role: 'Transfer Pricing', items: [
-    'Built transfer pricing documentation for some of Peru’s largest economic groups and multinationals.',
-    'Learned to structure ambiguous questions, analyze businesses and communicate clear conclusions.'
+    ['Making complex questions clear', 'Prepared transfer pricing studies for some of Peru’s largest groups and multinationals, learning to take an open question, study the business behind it and explain a clear answer.']
   ] }
 ];
 const CAPS = ['Problem framing', 'Analytical thinking', 'Cross-functional leadership', 'Execution', 'Building with AI', 'Executive communication'];
 const VOLUNTEER = [
   { logo: 'assets/logos/wif.png', org: 'Women in Finance', role: 'Product Manager, Volunteer', when: '2025–2026',
-    text: 'Built a recruiting portal for a 12-person nonprofit with AI coding tools. Applications, reviews, interviews and mentor matching now run in one place, and mentee selection went from 20+ days to about 10.'
+    text: 'Mentorship applications lived in one shared spreadsheet where reviewers blocked each other. Wrote the product brief, ranked what mattered most and built a portal with Claude Code, so reviews happen in parallel and choosing mentees dropped from 20+ days to 10. Also launched the nonprofit’s first merchandise line, which sold out at a 40% margin.'
   }
 ];
 const EDU = [
@@ -491,7 +485,7 @@ ${tabbed(secs.map((s) => s[0]), secs.map((s) => `<p>${esc(s[1])}</p>`), 'Case st
 
 /* Experience: a timeline that lights up as you scroll, with skills in their own column beside it. */
 function experienceHTML() {
-  const bullets = (items) => `<ul class="pts">${items.map((t) => `<li>${t}</li>`).join('')}</ul>`;
+  const bullets = (items) => `<ul class="pts">${items.map(([h, t]) => `<li><b>${h}</b>${t}</li>`).join('')}</ul>`;
   const item = (badge, body) => `<div class="tl-item"><span class="tl-node">${badge}</span><div class="xp-card">${body}</div></div>`;
   const part = (k, t, rows) => `<section class="tl-part" id="xp-${k}" aria-labelledby="xp-${k}-h"><h3 class="xp-h" id="xp-${k}-h">${t}</h3>${rows}</section>`;
   const beside = (badge, body) => `<div class="side-item"><span class="dot">${badge}</span><div class="xp-card">${body}</div></div>`;
