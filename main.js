@@ -149,11 +149,11 @@ const SLOTS = [
     ['The solution', 'One portal for the full cycle: applicant profiles with AI summaries, reviews and interviews in parallel, automatic reviewer assignment and mentor matching, plus the calendar, tasks and a director dashboard.'],
     ['What changes', 'Volunteers spend their time getting to know applicants instead of untangling rows, and selection dropped from 20+ days to about 10.']
   ], tags: ['Mentor matching', 'AI profile summaries', 'Parallel reviews', 'Director dashboard', 'Claude Code', 'Codex'], href: 'wif-mentorship-crm.html', cta: 'View demo' },
-  { thumb: 'lyrics', n: 'PROJECT 02', t: 'Fill the Lyrics: play the songs you love', d: [
-    ['The idea', 'People sing along to songs without really catching the words. This game turns listening to music into a challenge.'],
-    ['How it plays', 'A song plays from YouTube, some words go blank in its synced lyrics, and you fill them in by typing or singing them out, with a score at the end.'],
-    ['What it is for', 'Training your ear and picking up vocabulary, in the language you choose, at a level that moves from relaxed to demanding.']
-  ], tags: ['Listening practice', 'Synced lyrics', 'Voice input', 'Difficulty levels', 'Language filters', 'YouTube'], href: 'https://lyrics-game-two.vercel.app/' },
+  { thumb: 'lyrics', n: 'PROJECT 02', t: 'Lyric Drop: can you sing the missing words?', d: [
+    ['The idea', 'It is easy to hum a song you love and never really catch its words. Lyric Drop turns any YouTube song into karaoke where parts of the lyrics disappear.'],
+    ['How it plays', 'Add a song, choose to type or sing, and pick a level, from a few hidden words to several on every line where spelling matters.'],
+    ['What it is for', 'Training your ear and learning lyrics for real: it keeps your songs and progress, and shows the words you keep missing so you can go after them.']
+  ], tags: ['Karaoke', 'Listening practice', 'Type or sing', 'Difficulty levels', 'Progress tracking', 'YouTube'], href: 'https://lyrics-game-two.vercel.app/' },
   { thumb: 'ledger', n: 'PROJECT 03', t: 'Buddi: your budget, with a buddy', d: [
     ['The problem', 'Personal money is spread across cards, cash and currencies, while shared dinners, rent and trips live in another app or a group chat. It is hard to know what you really have.'],
     ['The solution', 'For people putting their finances in order: monthly budgets and a safe-to-spend amount for today, next to group expenses that show who owes whom, so settling up is easy. Friends do not need an account.'],
@@ -201,7 +201,7 @@ function logoBadge(key, size = 40, round = true) {
    projections with scanlines and small looping animations, so each thumbnail plays like a tiny video.
    Conceptual only (no real data or client screens). Motion classes (hd, hg, hgx, hf, hfill, hseq, hp,
    heq, hrow, hpop) live in styles.css and are disabled under prefers-reduced-motion. */
-const HOLO_LABEL = { cashflow: 'Cash flow', agents: 'Agent feed', dash: 'Live dashboard', engine: 'Decision rules', crm: 'Mentee pipeline', lyrics: 'Fill the lyrics', ledger: 'Buddi app' };
+const HOLO_LABEL = { cashflow: 'Cash flow', agents: 'Agent feed', dash: 'Live dashboard', engine: 'Decision rules', crm: 'Mentee pipeline', lyrics: 'Lyric drop', ledger: 'Buddi app' };
 function thumb(kind) {
   const C = '#65B9D0', B = '#bfeaf5', A = '#E8C943', D = 'rgba(101,185,208,.42)', W = 'rgba(101,185,208,.2)', GN = '#7FAF7B', RD = '#C7594F';
   const x = (o) => `${o.cls ? ` class="${o.cls}"` : ''}${o.d != null ? ` style="--d:${o.d}s"` : ''}${o.cls && o.cls.includes('hd') ? ' pathLength="1"' : ''}`;
@@ -635,7 +635,7 @@ function wireZoom(id) {
 }
 
 function portfolioHTML() {
-  const names = ['Women in Finance', 'Fill the Lyrics', 'Buddi'];
+  const names = ['Women in Finance', 'Lyric Drop', 'Buddi'];
   const tiles = SLOTS.map((p, i) => `${thumb(p.thumb)}<span>${names[i]} →</span>`);
   const screens = SLOTS.map((p) => `<div class="zs-media">${thumb(p.thumb)}</div><div class="zs-text">
 <div class="zs-top"><span class="zs-n">${p.n}</span><!--back--></div><h3>${p.t}</h3>
