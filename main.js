@@ -145,12 +145,20 @@ const EDU = [
 ];
 const SLOTS = [
   { thumb: 'crm', n: 'PROJECT 01', t: 'Women in Finance: one portal for the whole mentorship cycle', d: [
-    ['The problem', 'A 12-person nonprofit ran its mentorship applications out of one shared spreadsheet. Coordinators blocked each other, comments broke the rows, and picking mentees took 20+ days.'],
-    ['What she built', 'She scoped and shipped a team portal that runs the cycle end to end: applicant profiles with AI summaries, reviews and interviews done in parallel, automatic reviewer assignment, mentor matching, and the event calendar, task board and director dashboard around it.'],
-    ['The impact', 'Mentee selection fell from 20+ days to about 10, and the whole team now works in one system instead of one spreadsheet.']
-  ], tags: ['0-to-1 product', 'Prioritization', 'Workflow automation', 'Claude Code', 'Codex', 'Vercel'], href: 'wif-mentorship-crm.html', cta: 'View demo' },
-  { thumb: 'lyrics', n: 'PROJECT 02', t: 'Fill the Lyrics: a YouTube lyrics game', d: 'A game that plays a song from YouTube and blanks out words in its synced lyrics for the player to fill in by typing or by voice. Built through weekly build-test-fix cycles: she tuned difficulty (one blank per two lines up to 3–4 per line), cut repeated words, and added scoring and language filters.', tags: ['YouTube', 'Lyrics sync', 'Voice input', 'Game design', 'Vercel'], href: 'https://lyrics-game-two.vercel.app/' },
-  { thumb: 'ledger', n: 'PROJECT 03', t: 'Buddi: personal and shared money, in one ledger', d: 'A phone-first app for tracking personal spending and money shared with friends, who stay names in the ledger and never need an account. She specced and launched it: one-tap phone sign-in, a split-bill flow that gets the accounting right (repayments never count as income or spending), and AI that drafts entries from voice, text or receipt photos but never saves without her review.', tags: ['PWA', 'Supabase', 'PostgreSQL + RLS', 'Gemini', 'Product spec'], href: 'https://amayouriol.github.io/buddi-finance/', cta: 'View app' }
+    ['The problem', 'A 12-person nonprofit ran its mentorship applications in one shared spreadsheet. Coordinators blocked each other, comments broke the rows, and picking mentees took 20+ days.'],
+    ['The solution', 'One portal for the full cycle: applicant profiles with AI summaries, reviews and interviews in parallel, automatic reviewer assignment and mentor matching, plus the calendar, tasks and a director dashboard.'],
+    ['What changes', 'Volunteers spend their time getting to know applicants instead of untangling rows, and selection dropped from 20+ days to about 10.']
+  ], tags: ['Mentor matching', 'AI profile summaries', 'Parallel reviews', 'Director dashboard', 'Claude Code', 'Codex'], href: 'wif-mentorship-crm.html', cta: 'View demo' },
+  { thumb: 'lyrics', n: 'PROJECT 02', t: 'Fill the Lyrics: play the songs you love', d: [
+    ['The idea', 'People sing along to songs without really catching the words. This game turns listening to music into a challenge.'],
+    ['How it plays', 'A song plays from YouTube, some words go blank in its synced lyrics, and you fill them in by typing or singing them out, with a score at the end.'],
+    ['What it is for', 'Training your ear and picking up vocabulary, in the language you choose, at a level that moves from relaxed to demanding.']
+  ], tags: ['Listening practice', 'Synced lyrics', 'Voice input', 'Difficulty levels', 'Language filters', 'YouTube'], href: 'https://lyrics-game-two.vercel.app/' },
+  { thumb: 'ledger', n: 'PROJECT 03', t: 'Buddi: your budget, with a buddy', d: [
+    ['The problem', 'Personal money is spread across cards, cash and currencies, while shared dinners, rent and trips live in another app or a group chat. It is hard to know what you really have.'],
+    ['The solution', 'For people putting their finances in order: monthly budgets and a safe-to-spend amount for today, next to group expenses that show who owes whom, so settling up is easy. Friends do not need an account.'],
+    ['Made to be quick', 'Snap a receipt, say the expense or import a spreadsheet. AI drafts the entry and nothing is saved until you confirm it.']
+  ], tags: ['Budgets', 'Split bills', 'Trips & groups', 'Receipt scan', 'Voice entry', 'Multi-currency'], href: 'https://amayouriol.github.io/buddi-finance/', cta: 'View app' }
 ];
 const ORBIT = [{ label: 'Business', a: -125, r: 50 }, { label: 'Technology', a: -25, r: 34 }, { label: 'People', a: 60, r: 50 }, { label: 'Data', a: 155, r: 34 }];
 
